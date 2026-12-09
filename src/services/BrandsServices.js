@@ -7,7 +7,7 @@ import {
   setDoc,
   where,
 } from "firebase/firestore";
-import { db } from "./firestoreConfig";
+import { db } from "./FirestoreConfig";
 
 export const getBrandName = async (pro_id) => {
   const docRef = doc(collection(db, "brands"), String(pro_id));

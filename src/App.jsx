@@ -1,33 +1,32 @@
+import Cart_popup from "@/components/cart/CartPopup";
+import QuickViewPopup from "@/components/layout/quick-view/QuickViewPopup";
+import UserProfilePopup from "@/components/layout/user-profile/UserProfilePopup";
+import Custom_message_toast from "@/components/ui/coming-soon/CustomMessageToast";
+import LoadingScreen from "@/components/ui/loading/LoadingScreen";
+import Scroll_button from "@/components/ui/scroll-button/ScrollButton";
+import { useAuthContext } from "@/context/AuthContext";
+import Checkout_provider from "@/context/CheckoutProvider";
+import AboutUs from "@/pages/about-us-page/AboutUs";
+import Customers from "@/pages/admin/Customers";
+import Dashboard from "@/pages/admin/Dashboard";
+import OrderDetails from "@/pages/admin/OrderDetails";
+import Orders from "@/pages/admin/Orders";
+import NewProductForm from "@/pages/admin/product-form-components/NewProductForm";
+import ProductsAdmin from "@/pages/admin/ProductsAdmin";
+import Auth_popup from "@/pages/auth-popup/AuthPopup";
+import CategoriesPage from "@/pages/categories-page/CategoriesPage";
+import CategoriesProvider from "@/pages/categories-page/context/CategoriesProvider";
+import Checkout_page from "@/pages/checkout/CheckoutPage";
+import Shop_page from "@/pages/collection/ShopPage";
+import Contact_page from "@/pages/contact-page/ContactPage";
+import Home from "@/pages/home/Home.jsx";
+import AdminLayout from "@/pages/layout/AdminLayout";
+import MainLayout from "@/pages/layout/MainLayout";
+import OrderSuccessfull from "@/pages/order-successful/OrderSuccessful";
+import ProductDetailsPage from "@/pages/product-details/ProductDetailsPage";
+import WishlistPage from "@/pages/wishlist/WishlistPage";
 import { Route, Routes } from "react-router-dom";
-import Home from "./Pages/Home/Home.jsx";
-import Scroll_button from "./Components/ui/scroll-button/Scroll_button.jsx";
 import { ToastContainer } from "react-toastify";
-import "react-toastify/ReactToastify.css";
-import Cart_popup from "./Components/Cart/Cart_popup.jsx";
-import Custom_message_toast from "./Components/ui/coming-soon/Custom_message_toast.jsx";
-import Wishlist_page from "./Pages/Wishlist/Wishlist_page.jsx";
-import About_us from "./Pages/about-us-page/About_us.jsx";
-import Contact_page from "./Pages/contact-page/Contact_page.jsx";
-import Shop_page from "./Pages/Colliction/Shop_page.jsx";
-import Checkout_page from "./Pages/Checkout/Checkout_page.jsx";
-import MainLayout from "./Pages/Layout/MainLayout.jsx";
-import Order_successfull from "./Pages/order-seccessfull/Order_successfull.jsx";
-import Auth_popup from "./Pages/auth-popup/Auth_popup.jsx";
-import AdminLayout from "./Pages/Layout/AdminLayout.jsx";
-import Dashboard from "./Pages/Admin/Dashboard.jsx";
-import Orders from "./Pages/Admin/Orders.jsx";
-import ProductsAdmin from "./Pages/Admin/ProductsAdmin.jsx";
-import Customers from "./Pages/Admin/Customers.jsx";
-import ProductDetailsPage from "./Pages/product-details/ProductDetailsPage.jsx";
-import NewProductForm from "./Pages/Admin/product-form-components/NewProductForm.jsx";
-import QuickViewPopup from "./Components/layout/quick-view/QuickViewPopup.jsx";
-import CategoriesPage from "./Pages/categories-page/CategoriesPage.jsx";
-import { useAuthContext } from "./Context/AuthContext.js";
-import LoadingScreen from "./Components/ui/Loading/LoadingScreen.jsx";
-import UserProfilePopup from "./Components/layout/user-profile/UserProfilePopup.jsx";
-import Checkout_provider from "./Context/CheckoutProvider.jsx";
-import OrderDetails from "./Pages/Admin/OrderDetails.jsx";
-import CategoriesProvider from "./Pages/categories-page/context/CategoriesProvicer.jsx";
 
 const App = () => {
   const { is_loading } = useAuthContext();
@@ -51,8 +50,8 @@ const App = () => {
             path="/product_detials/:productSlug"
             element={<ProductDetailsPage />}
           />
-          <Route path="/wishlist" element={<Wishlist_page />} />
-          <Route path="/about-us" element={<About_us />} />
+          <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact-us" element={<Contact_page />} />
           <Route path="/shop" element={<Shop_page />} />
           <Route
@@ -72,7 +71,7 @@ const App = () => {
             }
           />
 
-          <Route path="/order-success" element={<Order_successfull />} />
+          <Route path="/order-success" element={<OrderSuccessfull />} />
         </Route>
 
         <Route path="/admin" element={<AdminLayout />}>

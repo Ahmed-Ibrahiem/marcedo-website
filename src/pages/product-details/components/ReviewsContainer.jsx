@@ -1,0 +1,25 @@
+import React from "react";
+import ReviewsGrid from "./ReviewsGrid";
+import { useReviewsContext } from "../../../context/ReviewsContext";
+
+const ReviewsContainer = () => {
+  const { productReviews } = useReviewsContext();
+
+  return (
+    <>
+      <div className="lg:col-span-8 p-5 shadow-[0_5px_10px_var(--color-gray-300)] h-fit rounded-sm border border-border">
+        {/* when number of review is zero */}
+        {productReviews.length === 0 && (
+          <p className="text-gray text-center">
+            No reviews yet, lead the way and share your thoughts
+          </p>
+        )}
+
+        {/* when there are any reviews */}
+        {productReviews.length > 0 && <ReviewsGrid reviews={productReviews} />}
+      </div>
+    </>
+  );
+};
+
+export default React.memo(ReviewsContainer);
