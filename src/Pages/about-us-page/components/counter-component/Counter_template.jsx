@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import style from "./Counter_template.module.css";
 import { motion } from "framer-motion";
 
@@ -14,7 +14,7 @@ const Section = ({ data, counter_ref }) => {
   const [count, set_count] = useState(0);
 
   // Function that handles the counter animation logic
-  const counter_func = () => {
+  const counter_func = useCallback(() => {
     is_counter_done.current = true;
 
     // Target number to reach
@@ -46,17 +46,18 @@ const Section = ({ data, counter_ref }) => {
         clearInterval(timer);
       }
     }, frame);
-  };
+  }, [data.count]);
 
   // Scroll handler to trigger counter when section becomes visible
-  const handle_event = () => {
+  const handle_event = useCallback(() => {
     if (
+      counter_ref.current &&
       window.scrollY >= counter_ref.current.offsetTop - 400 &&
       !is_counter_done.current
     ) {
       counter_func();
     }
-  };
+  }, [counter_func, counter_ref]);
 
   // Attach scroll event listener once
   useEffect(() => {
@@ -67,7 +68,7 @@ const Section = ({ data, counter_ref }) => {
 
     // Cleanup function to remove the event listener
     return () => window.removeEventListener("scroll", handle_event);
-  }, []);
+  }, [handle_event]);
 
   return (
     <div className={style.section}>

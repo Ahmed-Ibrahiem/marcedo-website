@@ -1,6 +1,4 @@
-import React, { useEffect, useReducer, useState } from "react";
-import { useQuickViewPopupContext } from "../../../Context/QuickViewPopupsProvider";
-import { brands, categories, products } from "../../../services/MokeData";
+import { useEffect, useReducer, useState } from "react";
 import CreateStarsOfRating from "../../product/create-stars-of-rating/CreateStarsOfRating";
 import { FaMinus, FaPlus, FaXmark } from "react-icons/fa6";
 import { useCartContext } from "../../../Context/CartMenuContext";
@@ -13,6 +11,7 @@ import ProductVariants from "../../../Pages/product-details/components/ProductVa
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import useProductVariants from "../../../Hooks/useProductVariants";
+import { useQuickViewPopupContext } from "../../../Context/QuickViewPopupsContext";
 
 const initialInfo = {
   proCategories: undefined,
@@ -42,7 +41,6 @@ const reducer = (state, action) => {
 };
 
 const QuickViewPopup = () => {
-  const { cartItemsData } = useCartContext();
   const { isQuickViewOpen, setIsQuickViewOpen, productData } =
     useQuickViewPopupContext();
   const [countSelected, setCountSelected] = useState(1);
@@ -92,7 +90,7 @@ const QuickViewPopup = () => {
   // when the variants change get the default options
   useEffect(() => {
     if (proInfo.proVariants) getDefaultOptions();
-  }, [proInfo.proVariants]);
+  }, [proInfo.proVariants, getDefaultOptions]);
 
   return (
     <>

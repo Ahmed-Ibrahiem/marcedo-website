@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { FaAngleRight, FaArrowLeft, FaXmark } from "react-icons/fa6";
+import { FaAngleRight, FaArrowLeft } from "react-icons/fa6";
 import { FiUpload } from "react-icons/fi";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
+import { useReviewsContext } from "../../../Context/ReviewsContext";
+import { useReviewsUIContext } from "../../../Context/ReviewsUIContext";
+
 const ReviewStepFour = () => {
-  const { setIsOpenReviewForm, productData } = useReviewsContext();
+  const { productData } = useReviewsContext();
   const { setCurrentStep } = useReviewsUIContext();
 
   const inputRef = useRef(null);
@@ -96,7 +97,8 @@ const ReviewStepFour = () => {
                   <img
                     src={media.src}
                     className="max-w-[90%] object-contain max-h-[90%]"
-                    alt="" loading="lazy"
+                    alt=""
+                    loading="lazy"
                   />
                 </div>
               );
@@ -110,7 +112,7 @@ const ReviewStepFour = () => {
             if (e.target === e.currentTarget) setIsDropDown((prev) => !prev);
           }}
         >
-          <p onClick={(e) => setIsDropDown((prev) => !prev)}>
+          <p onClick={() => setIsDropDown((prev) => !prev)}>
             {selectedTags.length === 0
               ? "select your tags..."
               : selectedTags.join(", ")}

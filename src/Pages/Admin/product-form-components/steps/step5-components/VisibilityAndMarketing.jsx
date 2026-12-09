@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { GrCircleAlert } from "react-icons/gr";
 

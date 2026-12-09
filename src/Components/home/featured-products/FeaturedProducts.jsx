@@ -3,8 +3,9 @@ import CustomSwiper from "../custom-swiper/CustomSwiper.jsx";
 import { SwiperSlide } from "swiper/react";
 import { motion } from "framer-motion";
 import ProductCard from "../../product/product-item/ProductCard.jsx";
+import SkeletonCard from "../../product/product-item/SkeletonCard.jsx";
 
-const FeaturedProducts = ({ bestSellerProducts }) => {
+const FeaturedProducts = ({ bestSellerProducts, isLoading }) => {
   return (
     <motion.div
       initial={{ y: 50, opacity: 0 }}
@@ -39,32 +40,37 @@ const FeaturedProducts = ({ bestSellerProducts }) => {
           initial={{ x: 50, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1, transition: { delay: 0.6 } }}
           viewport={{ amount: 0.2, once: true }}
-          className=" w-full sm:max-w-[80%] lg:max-w-[50%]"
+          className="w-full sm:max-w-[80%] lg:max-w-[50%]"
         >
-          {bestSellerProducts && (
-            <CustomSwiper
-              className="max-w-full!"
-              loop={bestSellerProducts.length > 2}
-              breakpoints={{
-                320: {
-                  slidesPerView: 1,
-                },
-                720: {
-                  slidesPerView: 2,
-                },
-              }}
-              pagination={{ type: "fraction" }}
-            >
-              {bestSellerProducts.map((product_data, index) => {
-                if (index < 4) {
-                  return (
-                    <SwiperSlide key={product_data.id}>
-                      <ProductCard product={product_data} />
-                    </SwiperSlide>
-                  );
-                }
-              })}
-            </CustomSwiper>
+          {isLoading ? (
+            <div className="w-full grid grid-cols-1 min-[720px]:grid-cols-2 gap-4">
+              <SkeletonCard />
+              <div className="hidden min-[720px]:block">
+                <SkeletonCard />
+              </div>
+            </div>
+          ) : (
+            bestSellerProducts && (
+              <CustomSwiper
+                className="max-w-full!"
+                loop={bestSellerProducts.length > 2}
+                breakpoints={{
+                  320: {
+                    slidesPerView: 1,
+                  },
+                  720: {
+                    slidesPerView: 2,
+                  },
+                }}
+                pagination={{ type: "fraction" }}
+              >
+                {bestSellerProducts.slice(0, 4).map((product_data) => (
+                  <SwiperSlide key={product_data.id}>
+                    <ProductCard product={product_data} />
+                  </SwiperSlide>
+                ))}
+              </CustomSwiper>
+            )
           )}
         </motion.div>
       </div>

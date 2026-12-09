@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState, memo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 import { getProductsByCategories } from "../../../../../services/ProductsServices";
@@ -10,7 +10,7 @@ import Success_Toast from "../../../../../Components/ui/confirm-message/Success_
 
 const RelatedProducts = () => {
   const [products, setProducts] = useState([]);
-  const { getValues, setValue, control } = useFormContext();
+  const { getValues, control } = useFormContext();
   const categoriesId = getValues("category_ids");
   const [productLoading, setProductLoading] = useState(false);
 

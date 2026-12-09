@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import ProductLevelPricing from "./step4-components/ProductLevelPricing";
 import ProductLevelInventory from "./step4-components/ProductLevelInventory";

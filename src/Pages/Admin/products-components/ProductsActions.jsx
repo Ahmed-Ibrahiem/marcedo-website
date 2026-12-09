@@ -1,5 +1,5 @@
-import React, { useEffect, useReducer, useState, memo } from "react";
-import { FaMagnifyingGlass, FaListUl, FaAngleDown } from "react-icons/fa6";
+import React, { useEffect, useState } from "react";
+import { FaMagnifyingGlass, FaListUl } from "react-icons/fa6";
 import { getAllBrands } from "../../../services/ProductsDashboardServices";
 import DropDownList from "../components/DropDownList";
 import { CiFilter, CiGrid41 } from "react-icons/ci";
@@ -122,7 +122,7 @@ const ProductsActions = ({
       <div className="flex-start gap-2.5">
         <button
           onClick={() => setTableMode(true)}
-          className={` table ${gridBtnStyle} ${tableMode ? "bg-orange! text-white!" : "bg-white! text-black"}`}
+          className={` ${gridBtnStyle} ${tableMode ? "bg-orange! text-white!" : "bg-white! text-black"}`}
         >
           <FaListUl />
         </button>

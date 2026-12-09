@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaStar, FaXmark } from "react-icons/fa6";
-import { motion, AnimatePresence } from "framer-motion";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
+import { motion } from "framer-motion";
+import { useReviewsContext } from "../../../Context/ReviewsContext";
+import { useReviewsUIContext } from "../../../Context/ReviewsUIContext";
+
 const ReviewStepOne = () => {
   const { productData } = useReviewsContext();
 
@@ -43,7 +44,8 @@ const ReviewStepOne = () => {
           <img
             src={productData.thumbnail}
             alt=""
-            className="max-w-[80%] max-h-[80%]!" loading="lazy"
+            className="max-w-[80%] max-h-[80%]!"
+            loading="lazy"
           />
         </div>
 

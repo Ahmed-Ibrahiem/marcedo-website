@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import style from "../Css/Credit_card_form.module.css";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
 import Form_errors_message from "../../../Components/ui/Errors/Form_errors_message";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 
 const Credit_card_form = () => {
-  const { payment_form } = use_checkout_context();
+  const { payment_form } = useCheckoutContext();
   const {
     register,
     formState: { errors },

@@ -1,7 +1,5 @@
-import { createContext, useContext, useState } from "react";
-
-// contexts/ReviewsUIContext.jsx
-const ReviewsUIContext = createContext(null);
+import { useState } from "react";
+import { ReviewsUIContext } from "./ReviewsUIContext";
 
 const ReviewsUIProvider = ({ children }) => {
   const [userRated, setUserRated] = useState(-1);
@@ -28,17 +26,6 @@ const ReviewsUIProvider = ({ children }) => {
       {children}
     </ReviewsUIContext.Provider>
   );
-};
-
-export const useReviewsUIContext = () => {
-  const context = ReviewsUIContext;
-  if (!context) {
-    throw new Error(
-      "reviewsUIContext context must culled in ReviewsUIProvider",
-    );
-  }
-
-  return useContext(context);
 };
 
 export default ReviewsUIProvider;

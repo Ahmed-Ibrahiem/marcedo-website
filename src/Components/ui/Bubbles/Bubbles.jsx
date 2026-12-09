@@ -1,8 +1,8 @@
 import { useLocation } from "react-router-dom";
-import { use_pagination_context } from "../../../Context/PaginationProvider";
 import "./Bubbles.css";
 import { FaCaretRight } from "react-icons/fa6";
 import { FaCaretLeft } from "react-icons/fa";
+import { usePavigationContext } from "../../../Context/PaginationContext";
 
 // Pagination bubbles component (used for navigating between pages)
 const Bubbles = () => {
@@ -15,7 +15,7 @@ const Bubbles = () => {
     set_current_package_index,
     number_of_packages,
     display_data,
-  } = use_pagination_context();
+  } = usePavigationContext();
 
   // Alias variables for better readability
   const current_bubbles_index = current_package_index;

@@ -1,20 +1,17 @@
-import Reviews_Provider from "../../Context/Reviews_Provider";
 import ReviewsUIProvider from "../../Context/ReviewsUIProvider";
 import FeaturesSection from "./components/FeaturesSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ProductDetails from "./ProductDetails";
 import ProductInfo from "./ProductInfo";
 import ProductMedia from "./ProductMedia";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import CreateReviewForm from "./components/CreateReviewForm";
 import RecommendedProducts from "./components/RecommendedProducts";
-import {
-  getProductById,
-  getProductBySlug,
-} from "../../services/ProductsServices.js";
+import { getProductBySlug } from "../../services/ProductsServices.js";
 import { Link, useParams } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
 import ProductDetailsProvider from "../../Context/ProductDetailsProvider.jsx";
+import ReviewsProvider from "../../Context/ReviewsProvider.jsx";
 
 const ProductDetailsPage = () => {
   const [productData, setProductData] = useState(null);
@@ -83,13 +80,13 @@ const ProductDetailsPage = () => {
 
           {/* Start Reviews Section */}
           {productData && (
-            <Reviews_Provider productData={productData}>
+            <ReviewsProvider productData={productData}>
               <ReviewsUIProvider>
                 <ReviewsSection />
                 {/* Start CreateReviewForm Popup */}
                 <CreateReviewForm />
               </ReviewsUIProvider>
-            </Reviews_Provider>
+            </ReviewsProvider>
           )}
 
           {/* Recommended Products Section  */}

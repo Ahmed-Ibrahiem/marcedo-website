@@ -1,5 +1,3 @@
-import { useState } from "react";
-import StatsCards from "./components/StatsCards.jsx";
 import SalesOverview from "./components/statistics-area/SalesOverview.jsx";
 import OrderOverview from "./components/statistics-area/OrderOverview.jsx";
 import LowStockProducts from "./components/statistics-area/LowStockProducts.jsx";

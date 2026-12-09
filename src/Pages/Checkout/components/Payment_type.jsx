@@ -1,12 +1,12 @@
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 import style from "../Css/Payment_type.module.css";
 import Credit_card_form from "./Credit_card_form";
 import image from "/assets/images/credit_card.svg";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
 import { useWatch } from "react-hook-form";
 
 const Payment_type = () => {
   // Get the payment form instance from checkout context
-  const { payment_form } = use_checkout_context();
+  const { payment_form } = useCheckoutContext();
 
   // Destructure register and setValue from the form
   const { register, setValue } = payment_form;
@@ -47,7 +47,7 @@ const Payment_type = () => {
             {...register("payment_type")}
           />
           <label htmlFor="credit_card">Credit card</label>
-          <img src={image} className={style.payment_image} loading="lazy"/>
+          <img src={image} className={style.payment_image} loading="lazy" />
         </section>
 
         {/* Credit card form — only visible when credit_card option is selected */}

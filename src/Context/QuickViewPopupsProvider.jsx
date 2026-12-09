@@ -1,6 +1,5 @@
-import React, { createContext, useContext, useState } from "react";
-
-const quickViewPopupContext = createContext();
+import { useState } from "react";
+import { QuickViewPopupContext } from "./QuickViewPopupsContext";
 
 const QuickViewPopupsProvider = ({ children }) => {
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
@@ -13,12 +12,10 @@ const QuickViewPopupsProvider = ({ children }) => {
     setProductData,
   };
   return (
-    <quickViewPopupContext.Provider value={value}>
+    <QuickViewPopupContext.Provider value={value}>
       {children}
-    </quickViewPopupContext.Provider>
+    </QuickViewPopupContext.Provider>
   );
 };
-
-export const useQuickViewPopupContext = () => useContext(quickViewPopupContext);
 
 export default QuickViewPopupsProvider;

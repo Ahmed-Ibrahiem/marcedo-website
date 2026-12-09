@@ -1,10 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { NotificationContext } from "./NotificationContext";
 
 // Create notification context
-const Notification_context = createContext();
 
 // Provider component to manage notifications globally
-const Notification_provider = ({ children }) => {
+const NotificationProvider = ({ children }) => {
   // Flag to indicate if there is any active message
   const [there_is_message, set_there_is_message] = useState(false);
 
@@ -42,15 +42,10 @@ const Notification_provider = ({ children }) => {
   };
 
   return (
-    <Notification_context.Provider value={value}>
+    <NotificationContext.Provider value={value}>
       {children}
-    </Notification_context.Provider>
+    </NotificationContext.Provider>
   );
 };
 
-// Custom hook to use notification context بسهولة
-export const use_notification_context = () => {
-  return useContext(Notification_context);
-};
-
-export default Notification_provider;
+export default NotificationProvider;

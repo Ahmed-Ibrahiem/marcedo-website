@@ -1,10 +1,10 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { PaginationContext } from "./PaginationContext";
 
 // Create pagination context
-const pagination_context = createContext();
 
 // Pagination Provider component to manage pagination logic globally
-const Pagination_provider = ({ children }) => {
+const PaginationProvider = ({ children }) => {
   // Store the full dataset that needs pagination
   const [pagination_data, set_pagination_data] = useState([]);
 
@@ -67,15 +67,10 @@ const Pagination_provider = ({ children }) => {
   };
 
   return (
-    <pagination_context.Provider value={value}>
+    <PaginationContext.Provider value={value}>
       {children}
-    </pagination_context.Provider>
+    </PaginationContext.Provider>
   );
 };
 
-// Custom hook to easily access pagination context
-export const use_pagination_context = () => {
-  return useContext(pagination_context);
-};
-
-export default Pagination_provider;
+export default PaginationProvider;

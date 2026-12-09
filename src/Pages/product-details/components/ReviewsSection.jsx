@@ -1,4 +1,4 @@
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
+import { useReviewsContext } from "../../../Context/ReviewsContext";
 import RatingsContainer from "./RatingsContainer";
 import ReviewsContainer from "./ReviewsContainer";
 

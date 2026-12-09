@@ -1,4 +1,4 @@
-import React, { useState, memo } from "react";
+import React, { useState } from "react";
 import { BsPlayBtn } from "react-icons/bs";
 import { FiTrash2 } from "react-icons/fi";
 import ErrorMessageFrom from "../../../../../Components/ui/ErrorMessageFrom";

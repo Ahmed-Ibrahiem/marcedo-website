@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import style from "../Css/Address_box.module.css";
-import axios from "axios";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
 import Form_errors_message from "../../../Components/ui/Errors/Form_errors_message";
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 
 const Suggestions_part = () => {
   // --- State Management ---
   const [is_user_closed_menu, set_is_user_closed_menu] = useState(false); // Flag to manually hide the suggestion dropdown
-  const { payment_form, suggestions } = use_checkout_context();
+  const { payment_form, suggestions } = useCheckoutContext();
   const {
     register,
     watch,

@@ -1,10 +1,9 @@
-import { use_auth_context } from "../../../Context/AuthProvider";
-import React, { memo } from "react";
+import React from "react";
 import { FaRegUser } from "react-icons/fa6";
+import { useAuthContext } from "../../../Context/AuthContext";
 
 const Auth_menu_btn = () => {
-  const { setProfileOpen, set_auth_open } = use_auth_context();
-  const { user } = use_auth_context();
+  const { setProfileOpen, set_auth_open, user } = useAuthContext();
 
   return (
     <>
@@ -13,7 +12,11 @@ const Auth_menu_btn = () => {
           className="flex-center gap-2.5 cursor-pointer"
           onClick={() => set_auth_open((prev) => !prev)}
         >
-          <img src={"/assets/images/account.png"} loading="lazy" className="w-6.25" />
+          <img
+            src={"/assets/images/account.png"}
+            loading="lazy"
+            className="w-6.25"
+          />
           <div className="text-sm text-gray hidden! lg:block!">
             <span>Sign In</span>
             <p>Account</p>

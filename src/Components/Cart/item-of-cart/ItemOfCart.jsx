@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useCartContext } from "../../../Context/CartMenuContext";
-import Skeleton from "react-loading-skeleton";
 import { FaMinus, FaPlus, FaTrashAlt } from "react-icons/fa";
+import Skeleton from "react-loading-skeleton";
 
 const ItemOfCart = ({ item_data }) => {
   const { addItem, removeItem, decrementItemCount } = useCartContext();
@@ -9,14 +9,18 @@ const ItemOfCart = ({ item_data }) => {
 
   return (
     <div className="w-full flex items-center gap-5 relative">
-      <div className="min-w-20 w-20  h-22.5  bg-gray-light rounded-sm flex-center">
-        <img
-          className="max-w-[80%] max-h-[90%] object-contain"
-          loading="lazy"
-          onLoad={() => setLoaded(true)}
-          src={item_data.thumbnail}
-          alt={`The Image Of Product ${item_data.id}`}
-        />
+      <div className="min-w-20 w-20  h-22.5 bg-gray-light rounded-sm flex-center">
+        {loaded ? (
+          <Skeleton height={90} width={80} />
+        ) : (
+          <img
+            className="max-w-[80%] max-h-[90%] object-contain"
+            loading="lazy"
+            onLoad={() => setLoaded(false)}
+            src={item_data.thumbnail}
+            alt={`The Image Of Product ${item_data.id}`}
+          />
+        )}
       </div>
       {/* Item Inof */}
       <div className="flex-start-col gap-1.5 max-w-50 text-sm!">
@@ -28,8 +32,7 @@ const ItemOfCart = ({ item_data }) => {
         {/* Item Variants */}
         <div className="text-xs font-semibold flex-start-col gap-1.5">
           {item_data.variants &&
-            Object.values(item_data.variants.attributes).join(" - ")
-            }
+            Object.values(item_data.variants.attributes).join(" - ")}
         </div>
 
         {/* item price & actions */}
@@ -39,7 +42,7 @@ const ItemOfCart = ({ item_data }) => {
             {item_data.quantity} x{" "}
             {+item_data.variants
               ? item_data.variants.price
-              : item_data.current_price} {" "}
+              : item_data.current_price}{" "}
             {item_data.currency}
           </div>
           {/* item Actions */}

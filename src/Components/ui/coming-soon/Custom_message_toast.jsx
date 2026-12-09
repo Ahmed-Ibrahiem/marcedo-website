@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import style from "./Coming_soon.module.css";
-import { use_notification_context } from "../../../Context/NotificationProvider";
+import { useNotificationContext } from "../../../Context/NotificationContext";
+
 const Custom_message_toast = () => {
-  const { all_message, there_is_message } = use_notification_context();
+  const { all_message, there_is_message } = useNotificationContext();
 
   return (
     there_is_message && (

@@ -1,6 +1,6 @@
 // SelectionCheckbox.jsx
 import React from "react";
-import { useProductsTableControlContext } from "../context/ProductsTableControl";
+import { useProductsTableControlContext } from "../context/ProductsTableContext";
 
 const SelectionCheckbox = ({ productId, style }) => {
   const { handleSelectedProducts, selectedProductsIds } =

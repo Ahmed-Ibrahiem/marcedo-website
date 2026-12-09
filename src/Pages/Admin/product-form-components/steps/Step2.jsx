@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import MainImage from "./step2-components/MainImage";
 import GallaryImages from "./step2-components/GallaryImages";

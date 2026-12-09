@@ -1,12 +1,9 @@
 import {
   collection,
-  doc,
-  getCountFromServer,
   getDocs,
   limit,
   orderBy,
   query,
-  startAfter,
   where,
 } from "firebase/firestore";
 import { db } from "./firestoreConfig";
@@ -33,35 +30,30 @@ export const getProductsStats = async () => {
   if (products.length > 0) {
     return [
       {
-        id: 0,
         title: "Total Products",
         value: products.length,
         change: 8.2,
         id: "total-products",
       },
       {
-        id: 1,
         title: "In Stock",
         value: in_stock.length,
         change: 6.5,
         id: "in-stock",
       },
       {
-        id: 2,
         title: "In Discount",
         value: inDiscount.length,
         change: 12.4,
         id: "in-discount",
       },
       {
-        id: 3,
         title: "Out Stock",
         value: outStock.length,
         change: 2.1,
         id: "out-of-stock",
       },
       {
-        id: 4,
         title: "Avg. Ratings",
         value: avgRatings,
         change: 0.3,
@@ -132,13 +124,13 @@ export const getProductsWithPaginations = async (filterOptions) => {
     constraints.push(orderBy("sold_count", "asc"));
   else if (filterOptions.sort.id === "a-to-z")
     constraints.push(orderBy("name", "asc"));
-  else if (filterOptions.sort.id === "a-to-z")
+  else if (filterOptions.sort.id === "z-to-a")
     constraints.push(orderBy("name", "desc"));
 
   // Get Produts Count
-  const countQuery = query(collection(db, "products"), ...constraints);
-  const countSnapshot = await getCountFromServer(countQuery);
-  const totalProducts = countSnapshot.data().count;
+  // const countQuery = query(collection(db, "products"), ...constraints);
+  // const countSnapshot = await getCountFromServer(countQuery);
+  // const totalProducts = countSnapshot.data().count;
 
   // Get Products
   const productsQuery = query(collection(db, "products"), ...constraints);

@@ -1,4 +1,4 @@
-import React, { useEffect, useReducer, useState } from "react";
+import { useEffect, useState } from "react";
 import FormProgress from "./components/FormProgress";
 import Step1 from "./steps/Step1";
 import StepsControl from "./steps/StepsControl";
@@ -17,23 +17,19 @@ import {
   step5Schema,
 } from "./utils/reducerData.js";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { DevTool } from "@hookform/devtools";
 import Step3 from "./steps/Step3.jsx";
 import Step4 from "./steps/Step4.jsx";
 import Step5 from "./steps/Step5.jsx";
 import { toast } from "react-toastify";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import Success_Toast from "../../../Components/ui/confirm-message/Success_Toast.jsx";
-import { data, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import {
   getProductForEdit,
   publishProduct,
   updateProduct,
 } from "./services/productFormServices.js";
-import {
-  uploadImageToCloudinary,
-  uploadMaltiIMageToCloudinary,
-} from "../../../services/cloudinaryServices.js";
+import { uploadImageToCloudinary } from "../../../services/cloudinaryServices.js";
 import UploadProgressBar from "../../../Components/ui/UploadProgressBar.jsx";
 
 const variants = {
@@ -107,7 +103,6 @@ const NewProductForm = () => {
   const [currentStep, setCurrentStep] = useState(1);
   const [openCategoryPopup, setOpenCategoryPopup] = useState(false);
   const [openBrandPopup, setOpenBrandPopup] = useState(false);
-  const [stepOneInfo, setStepOneInfo] = useState({ name: "" });
   const [allBrands, setAllBrands] = useState([]);
   const [allCategories, setAllCategories] = useState([]);
   const [hasVariants, setHasVariants] = useState(false);
@@ -126,7 +121,7 @@ const NewProductForm = () => {
     mode: "onTouched",
   });
 
-  const { control, handleSubmit, reset } = methods;
+  const { handleSubmit, reset } = methods;
 
   useEffect(() => {
     const getData = async () => {
@@ -162,7 +157,7 @@ const NewProductForm = () => {
       }
     };
     loadProduct();
-  }, [productId]);
+  }, [productId, isEditMode, reset]);
 
   const handleNextStep = async () => {
     const valid = await methods.trigger();
@@ -226,9 +221,7 @@ const NewProductForm = () => {
       setCurrentStep(1);
       setHasVariants(false);
       toast(
-        <Success_Toast
-          message={`"${cleanData.name}" Product Saved Successfully!`}
-        />,
+        <Success_Toast message={`#${proId}" Product Saved Successfully!`} />,
       );
     } catch (err) {
       console.error("Failed to publish product:", err);

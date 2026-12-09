@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo } from "react";
+import React, { useState } from "react";
 import { FaAngleUp } from "react-icons/fa6";
 
 const StockSection = ({ stockStatus, activeFilters, setActiveFilters }) => {

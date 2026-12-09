@@ -1,6 +1,6 @@
 import { useState } from "react";
 import style from "../Css/Country_box.module.css";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 import Form_errors_message from "../../../Components/ui/Errors/Form_errors_message";
 import { FaAngleRight } from "react-icons/fa6";
 
@@ -9,7 +9,7 @@ const Country_box = () => {
   const [is_menu_open, set_is_menu_open] = useState(false);
 
   // Get the payment form instance from checkout context
-  const { payment_form } = use_checkout_context();
+  const { payment_form } = useCheckoutContext();
 
   // Destructure setValue (to update field), watch (to read field value), and errors
   const {

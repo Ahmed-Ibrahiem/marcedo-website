@@ -1,10 +1,8 @@
-import { createContext,  useContext, useEffect, useState } from "react";
-import {  getUserById } from "../services/usersServices";
+import { useEffect, useState } from "react";
+import { getUserById } from "../services/usersServices";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../services/firestoreConfig";
-
-// Create a context for authentication
-const auth_context = createContext();
+import { AuthContext } from "./AuthContext";
 
 function getErrorMessage(code) {
   switch (code) {
@@ -44,7 +42,7 @@ const Auth_provider = ({ children }) => {
         try {
           if (currentUser) {
             const userData = await getUserById(currentUser.uid);
-            
+
             setUser(userData);
           } else {
             setUser(null);
@@ -74,14 +72,7 @@ const Auth_provider = ({ children }) => {
     setProfileOpen,
   };
 
-  return (
-    <auth_context.Provider value={value}>{children}</auth_context.Provider>
-  );
-};
-
-// Custom hook to access auth context
-export const use_auth_context = () => {
-  return useContext(auth_context);
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export default Auth_provider;

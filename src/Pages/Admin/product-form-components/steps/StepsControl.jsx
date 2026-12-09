@@ -1,5 +1,3 @@
-import React from "react";
-import { useWatch } from "react-hook-form";
 import { FaSave } from "react-icons/fa";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
 
@@ -7,7 +5,6 @@ const StepsControl = ({
   currentStep,
   onNext,
   onBack,
-  formId,
   handleFinalSubmit,
   isSubmitting,
   isEditMode,

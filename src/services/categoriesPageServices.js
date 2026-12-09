@@ -3,7 +3,6 @@ import {
   doc,
   getDoc,
   getDocs,
-  orderBy,
   query,
   where,
 } from "firebase/firestore";
@@ -11,21 +10,20 @@ import { getCategoryBySlug } from "./CategoriesServices";
 import {
   getProductsByBrand,
   getProductsByCategories,
-  getProductsByCategoryOrBrandId,
 } from "./ProductsServices";
 import { db } from "./firestoreConfig";
 import { getBrandNameBySlug } from "./BrandsServices";
 
 // Create function to chunk the products to the maximium limit of query number (becouse in operator has max limit "30")
-const chunkArray = (array, size) => {
-  const result = [];
+// const chunkArray = (array, size) => {
+//   const result = [];
 
-  for (let i = 0; i < array.length; i += size) {
-    result.push(array.slice(i, i + size));
-  }
+//   for (let i = 0; i < array.length; i += size) {
+//     result.push(array.slice(i, i + size));
+//   }
 
-  return result;
-};
+//   return result;
+// };
 
 export const getCategoriesPageInfo = async (slug) => {
   const category = await getCategoryBySlug(slug);
@@ -91,62 +89,62 @@ export const getCategoriesPageInfo = async (slug) => {
 /* ========================================================
    Create function to get the variant option and it's values
    ========================================================= */
-const getVariantsOptions = async (products) => {
-  /* =====================
-  Get variants of products
-  ======================== */
-  const productsId = products.map((pro) => pro.id);
-  const productsIdsChunk = chunkArray(productsId, 30);
-  const varaintsSnap = await Promise.all(
-    productsIdsChunk.map((chunk) =>
-      getDocs(
-        query(
-          collection(db, "product-variants"),
-          where("product_id", "in", chunk),
-        ),
-      ),
-    ),
-  );
+// const getVariantsOptions = async (products) => {
+//   /* =====================
+//   Get variants of products
+//   ======================== */
+//   const productsId = products.map((pro) => pro.id);
+//   const productsIdsChunk = chunkArray(productsId, 30);
+//   const varaintsSnap = await Promise.all(
+//     productsIdsChunk.map((chunk) =>
+//       getDocs(
+//         query(
+//           collection(db, "product-variants"),
+//           where("product_id", "in", chunk),
+//         ),
+//       ),
+//     ),
+//   );
 
-  const allVariants = varaintsSnap.flatMap((snap) =>
-    snap.docs.map((doc) => doc.data()),
-  );
+//   const allVariants = varaintsSnap.flatMap((snap) =>
+//     snap.docs.map((doc) => doc.data()),
+//   );
 
-  /* =======================
-  Get the Option of variaint
-  ========================= */
+//   /* =======================
+//   Get the Option of variaint
+//   ========================= */
 
-  const allOptions = allVariants.flatMap((variant) => variant.options);
+//   const allOptions = allVariants.flatMap((variant) => variant.options);
 
-  const productsOptions = [...new Set(allOptions.flatMap((v) => v.key))];
+//   const productsOptions = [...new Set(allOptions.flatMap((v) => v.key))];
 
-  const optionsValues = productsOptions.map((option) => {
-    if (option !== "color") {
-      return {
-        key: [option],
-        values: [
-          ...new Set(
-            allOptions
-              .filter((op) => op.key === option)
-              .flatMap((op) => [...op.values]),
-          ),
-        ],
-      };
-    } else {
-      const colorObjects = allOptions
-        .filter((op) => op.key === "color")
-        .flatMap((op) => op.values);
+//   const optionsValues = productsOptions.map((option) => {
+//     if (option !== "color") {
+//       return {
+//         key: [option],
+//         values: [
+//           ...new Set(
+//             allOptions
+//               .filter((op) => op.key === option)
+//               .flatMap((op) => [...op.values]),
+//           ),
+//         ],
+//       };
+//     } else {
+//       const colorObjects = allOptions
+//         .filter((op) => op.key === "color")
+//         .flatMap((op) => op.values);
 
-      const uniqueColors = Object.values(
-        Object.fromEntries(colorObjects.map((c) => [c.label, c])),
-      );
+//       const uniqueColors = Object.values(
+//         Object.fromEntries(colorObjects.map((c) => [c.label, c])),
+//       );
 
-      return { key: "color", values: uniqueColors };
-    }
-  });
+//       return { key: "color", values: uniqueColors };
+//     }
+//   });
 
-  return { optionsValues, allVariants };
-};
+//   return { optionsValues, allVariants };
+// };
 
 /* ===================================================
    Create function to get the brands of these products
@@ -233,39 +231,39 @@ export const getFilterProducts = async (
 
   if (!variantsProducts) return brandsFiltered;
 
-  const resetVariants = variantsProducts.map((item) => ({
-    products_id: item.product_id,
-    variants: Object.fromEntries(
-      item.options.map((option) => {
-        if (option.key === "color")
-          return [[option.key], [...option.values.map((val) => val.label)]];
-        else return [[option.key], [...option.values]];
-      }),
-    ),
-  }));
+  // const resetVariants = variantsProducts.map((item) => ({
+  //   products_id: item.product_id,
+  //   variants: Object.fromEntries(
+  //     item.options.map((option) => {
+  //       if (option.key === "color")
+  //         return [[option.key], [...option.values.map((val) => val.label)]];
+  //       else return [[option.key], [...option.values]];
+  //     }),
+  //   ),
+  // }));
 
-  const finallyProducts = filteredProducts.filter((product) => {
-    const productVariant = resetVariants.find(
-      (variant) => variant.products_id === product.id,
-    );
+  // const finallyProducts = filteredProducts.filter((product) => {
+  //   const productVariant = resetVariants.find(
+  //     (variant) => variant.products_id === product.id,
+  //   );
 
-    // 2. التحقق من باقي الـ variants filters (ديناميكي زي قبل كده)
-    if (activeFilter.variants) {
-      // first redesign activeFilter variants to array of objects
-      const resetFilterVariants = Object.entries(activeFilter.variants);
+  //   // 2. التحقق من باقي الـ variants filters (ديناميكي زي قبل كده)
+  //   if (activeFilter.variants) {
+  //     // first redesign activeFilter variants to array of objects
+  //     const resetFilterVariants = Object.entries(activeFilter.variants);
 
-      // check the activeFilter Variant matches with products variants or not
-      const matchesVariants = resetFilterVariants.every(([key, values]) => {
-        const productsValues = productVariant.variants[key];
+  //     // check the activeFilter Variant matches with products variants or not
+  //     const matchesVariants = resetFilterVariants.every(([key, values]) => {
+  //       const productsValues = productVariant.variants[key];
 
-        if (!productsValues) return false;
+  //       if (!productsValues) return false;
 
-        return values.some((value) => productsValues.includes(value));
-      });
+  //       return values.some((value) => productsValues.includes(value));
+  //     });
 
-      return matchesVariants;
-    } else return true;
-  });
+  //     return matchesVariants;
+  //   } else return true;
+  // });
 
   return brandsFiltered;
 };

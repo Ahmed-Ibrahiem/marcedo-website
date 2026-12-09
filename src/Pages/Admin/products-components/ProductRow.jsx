@@ -1,17 +1,9 @@
-import React, { useEffect, useState } from "react";
-import {
-  getProductBrands,
-  getProductCategories,
-  getProductStock,
-} from "../../../services/productDetailsServices";
-import { FaArrowTrendUp, FaEye, FaTrashCan } from "react-icons/fa6";
-import { FaPen, FaStar } from "react-icons/fa";
+import { FaArrowTrendUp, FaTrashCan } from "react-icons/fa6";
+import { FaStar } from "react-icons/fa";
 import { CiEdit } from "react-icons/ci";
-import { BsThreeDots } from "react-icons/bs";
-import { useProductsTableControlContext } from "../context/ProductsTableControl";
-import { getProductForEdit } from "../product-form-components/services/productFormServices";
 import { useNavigate } from "react-router-dom";
 import SelectionCheckbox from "./SelectionCheckbox";
+import { useProductsTableControlContext } from "../context/ProductsTableContext";
 
 const ProductRow = ({ product, brand, categories, stock }) => {
   const category = categories.reduce(

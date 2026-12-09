@@ -3,13 +3,13 @@ import { loginWithGoogle } from "../../services/authServices";
 import styles from "./Auth_popup.module.css";
 import { RiLoader4Line } from "react-icons/ri";
 import Form_errors_message from "../../Components/ui/Errors/Form_errors_message";
-import { use_auth_context } from "../../Context/AuthProvider";
+import { useAuthContext } from "../../Context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 const LoginWithGoogleBtn = ({ formLoading, setFormLoading }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const { auth_open, set_auth_open } = use_auth_context();
+  const { auth_open, set_auth_open } = useAuthContext();
   const navigate = useNavigate();
 
   const handleClick = async () => {

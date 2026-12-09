@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState, memo } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import style from "../Shop_page.module.css";
-import { use_pagination_context } from "../../../Context/PaginationProvider";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -9,13 +8,15 @@ import { RiArrowRightUpLongLine } from "react-icons/ri";
 import { getAllCategories } from "../../../services/CategoriesServices";
 import LoadingScreen from "../../../Components/ui/Loading/LoadingScreen";
 import { FaBoxOpen } from "react-icons/fa6";
+import ErrorPage from "../../../Components/ui/ErrorPage";
+import { usePavigationContext } from "../../../Context/PaginationContext";
 
 export const Collections_grid = () => {
   const [loaded, setLoaded] = useState(false);
 
   // Destructure functions and data from pagination context
   const { set_pagination_data, display_data, set_number_of_items_in_package } =
-    use_pagination_context();
+    usePavigationContext();
 
   // State to store all collections data
   const [all_collections, set_all_collections] = useState([]);
@@ -64,11 +65,13 @@ export const Collections_grid = () => {
 
     // Define how many items to show per page
     set_number_of_items_in_package(9);
-  }, [all_collections]);
+  }, [all_collections, set_pagination_data, set_number_of_items_in_package]);
 
   if (loading) {
     return <LoadingScreen />;
   }
+
+  if (isError) return <ErrorPage />;
 
   if (all_collections?.length === 0) {
     return (

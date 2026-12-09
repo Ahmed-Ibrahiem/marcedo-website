@@ -1,11 +1,11 @@
 import Contact_box from "./Contact_box";
 import Delivery_box from "./Delivery_box";
 import Address_box from "./Address_box";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 import { useWatch } from "react-hook-form";
 
 const Checkout_form = () => {
-  const { payment_form } = use_checkout_context();
+  const { payment_form } = useCheckoutContext();
 
   const delivery_type = useWatch({
     name: "delivery_type",

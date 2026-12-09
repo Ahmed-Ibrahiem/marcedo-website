@@ -1,7 +1,6 @@
-import React, { useEffect, useState, memo } from "react";
+import React, { useEffect, useState } from "react";
 import StatsCards from "./StatsCards";
-import { FaDollarSign, FaRegUser } from "react-icons/fa6";
-import { FiShoppingBag, FiShoppingCart } from "react-icons/fi";
+import { FiShoppingBag } from "react-icons/fi";
 import { HiOutlineCube, HiOutlineUserGroup } from "react-icons/hi";
 import { MdOutlineLocalOffer } from "react-icons/md";
 import { getProductsStats } from "../../../services/ProductsDashboardServices";
@@ -34,7 +33,6 @@ const cardsStyle = [
 ];
 
 const ProductStatsCards = () => {
-  const [dropDownOpen, setDropDownOpen] = useState(false);
   const [cards, setCards] = useState(null);
 
   useEffect(() => {

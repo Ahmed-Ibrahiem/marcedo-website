@@ -1,8 +1,7 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { UpdateCartItemsStorage } from "../services/UpdateLocalStorage";
 import { toast } from "react-toastify";
-import Success_Toast from "../Components/ui/confirm-message/Success_Toast";
-const CartContext = createContext();
+import { CartContext } from "./CartMenuContext";
 
 const CartMenuProvider = ({ children }) => {
   // Set initialvalue to favoriteItems
@@ -96,8 +95,9 @@ const CartMenuProvider = ({ children }) => {
     const data_id = data.variants ? data.variants.id : data.id;
 
     setCartItemsData((prev) => {
-      const { [data_id]: removeItem, ...rest } = prev;
-      return rest;
+      const nextCart = { ...prev };
+      delete nextCart[data_id];
+      return nextCart;
     });
   };
 
@@ -128,7 +128,3 @@ const CartMenuProvider = ({ children }) => {
 };
 
 export default CartMenuProvider;
-
-export const useCartContext = () => {
-  return useContext(CartContext);
-};

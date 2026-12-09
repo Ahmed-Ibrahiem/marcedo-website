@@ -1,14 +1,12 @@
-import React, { memo, useEffect, useState } from "react";
+import React from "react";
 
 import SocialMediaActions from "./components/SocialMediaActions";
 import ProductBasicInfo from "./components/ProductBasicInfo";
 import OurFeatures from "./components/OurFeatures";
-import { LiaShippingFastSolid } from "react-icons/lia";
-import { TbPackage } from "react-icons/tb";
 import ProductVariants from "./components/ProductVariants";
 import ProductShipping from "./components/ProductShipping";
 import ProductActions from "./components/ProductActions";
-import { useProductDetailsContext } from "../../Context/ProductDetailsProvider";
+import { useProductDetailsContext } from "../../Context/ProductDetailsContext";
 
 const ProductInfo = ({ productData }) => {
   const {

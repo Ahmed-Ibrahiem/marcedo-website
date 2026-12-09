@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, memo } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import { useFormContext, useWatch } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import ErrorMessageFrom from "../../../../Components/ui/ErrorMessageFrom";
 import AddBrandDropDown from "./step1-components/AddBrandDropDown";
 import AddCategories from "./step1-components/AddCategories";
@@ -19,7 +19,6 @@ const Step1 = ({
 }) => {
   const {
     register,
-    setValue,
     formState: { errors },
   } = useFormContext();
 

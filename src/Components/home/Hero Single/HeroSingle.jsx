@@ -1,8 +1,8 @@
-import { use_notification_context } from "../../../Context/NotificationProvider";
+import { useNotificationContext } from "../../../Context/NotificationContext";
 import "./HeroSingle.css";
 
 const HeroSingle = ({ activeIndex, index, slider }) => {
-  const { add_message } = use_notification_context();
+  const { add_message } = useNotificationContext();
   return (
     <div
       style={{ backgroundImage: `url(${slider.background})` }}
@@ -17,7 +17,7 @@ const HeroSingle = ({ activeIndex, index, slider }) => {
         Shop Now
       </button>
       <div className="img_box">
-        <img src={slider.img} alt=""  loading="lazy"/>
+        <img src={slider.img} alt="" loading="lazy" />
       </div>
     </div>
   );

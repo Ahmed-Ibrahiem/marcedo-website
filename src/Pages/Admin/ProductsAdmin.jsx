@@ -1,16 +1,15 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { useCallback, useEffect, useReducer, useState } from "react";
 import ProductAdminHead from "./components/ProductAdminHead";
 import ProductStatsCards from "./components/ProductStatsCards";
 import {
   getAllBrandsMap,
-  getLimitedProducts,
   getProductsWithPaginations,
 } from "../../services/ProductsDashboardServices";
 import ProductsActions from "./products-components/ProductsActions";
 import ProductsTable from "./products-components/ProductsTable";
 import TableControlsBtns from "./products-components/TableControlsBtns";
 import ProductsGrid from "./products-components/ProductsGrid";
-import { useProductsTableControlContext } from "./context/ProductsTableControl";
+import { useProductsTableControlContext } from "./context/ProductsTableContext";
 import SelectedProductsContorls from "./products-components/SelectedProductsContorls";
 import { exportAllProductsToExcel } from "../../Utils/excelExport";
 import { getAllCategoriesMap } from "../../services/CategoriesServices";
@@ -87,7 +86,7 @@ const ProductsAdmin = () => {
 
     setSelectedProductsIds([]);
     getProducts();
-  }, [filterOptions]);
+  }, [filterOptions, setSelectedProductsIds]);
 
   useEffect(() => {
     const getProductsInfo = async () => {
@@ -100,13 +99,13 @@ const ProductsAdmin = () => {
       setProductsInfoMap({ categories, brands, stocks });
     };
     getProductsInfo();
-  }, []);
+  }, [setProductsInfoMap]);
 
   useEffect(() => {
     if (filterProducts) {
       handleAllSelectedProducts(filterProducts);
     }
-  }, [selectedAllProducts, filterProducts]);
+  }, [selectedAllProducts, filterProducts, handleAllSelectedProducts]);
 
   const handleExportSelectedProducts = useCallback(async () => {
     const products = filterProducts.filter((pro) =>
@@ -119,6 +118,7 @@ const ProductsAdmin = () => {
     try {
       await exportAllProductsToExcel(products);
     } catch (error) {
+      console.error(error);
     } finally {
       setLoading(false);
     }
@@ -129,6 +129,7 @@ const ProductsAdmin = () => {
     try {
       await exportAllProductsToExcel(filterProducts);
     } catch (error) {
+      console.error(error);
     } finally {
       setLoading(false);
     }

@@ -1,5 +1,5 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { signUpSchema } from "../../lib/schema/signUpSchema";
 import Form_errors_message from "../../Components/ui/Errors/Form_errors_message";
@@ -7,14 +7,14 @@ import styles from "./Auth_popup.module.css";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { RiLoader4Line } from "react-icons/ri";
 import { signUP } from "../../services/authServices";
-import { use_auth_context } from "../../Context/AuthProvider";
+import { useAuthContext } from "../../Context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 const SignUpForm = ({ formLoading, setFormLoading }) => {
   const [show_password, set_show_password] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const { set_auth_open, getErrorMessage, auth_open } = use_auth_context();
+  const { set_auth_open, getErrorMessage, auth_open } = useAuthContext();
   const navigate = useNavigate();
 
   const form = useForm({
@@ -65,7 +65,7 @@ const SignUpForm = ({ formLoading, setFormLoading }) => {
   useEffect(() => {
     form.reset();
     setError("");
-  }, [auth_open]);
+  }, [auth_open, form]);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>

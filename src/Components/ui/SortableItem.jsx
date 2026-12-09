@@ -1,7 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { RxDragHandleDots2 } from "react-icons/rx";
-import React, { memo } from "react";
+import React from "react";
 
 const SortableItem = ({ customStyle, id, children }) => {
   const { attributes, listeners, setNodeRef, transform, transition } =

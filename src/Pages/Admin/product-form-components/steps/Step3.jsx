@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useFormContext, useWatch } from "react-hook-form";
 import { getAttributesByCategoriesId } from "../../../../services/categoriesPageServices";
@@ -42,11 +42,7 @@ const Step3 = ({ setHasVariants, ...props }) => {
     message: "",
   });
 
-  const {
-    getValues,
-    setValue,
-    formState: { errors },
-  } = useFormContext();
+  const { getValues, setValue } = useFormContext();
 
   const variants = useWatch({ name: "variants" });
   const colorPalette = useWatch({ name: "colorPalette" });
@@ -62,33 +58,37 @@ const Step3 = ({ setHasVariants, ...props }) => {
     setAttributesList(handleAttribute);
   };
 
+  const getAttributesData = useCallback(async () => {
+    setIsErrors(false);
+    try {
+      const categories = getValues("category_ids") || [];
+      let deepestCategories = [];
+
+      const level1 = [...categories.filter((cat) => cat.level === 1)];
+      const level2 = [...categories.filter((cat) => cat.level === 2)];
+
+      if (level2.length > 0) deepestCategories = level2.map((cat) => cat.id);
+      else deepestCategories = level1.map((cat) => cat.id);
+
+      if (deepestCategories.length === 0) return;
+
+      const req = await getAttributesByCategoriesId(deepestCategories[0]);
+
+      setAttributes(req || []);
+      setDefaultvariant(req || []);
+    } catch (errors) {
+      console.error(errors);
+      setIsErrors(true);
+    }
+  }, [getValues]);
+
   useEffect(() => {
-    const getAttributesData = async () => {
-      try {
-        const categories = getValues("category_ids");
-        let deepestCategories = [];
-
-        const level1 = [...categories.filter((cat) => cat.level === 1)];
-        const level2 = [...categories.filter((cat) => cat.level === 2)];
-
-        if (level2.length > 0) deepestCategories = level2.map((cat) => cat.id);
-        else deepestCategories = level1.map((cat) => cat.id);
-
-        const req = await getAttributesByCategoriesId(deepestCategories[0]);
-
-        setAttributes(req);
-        setDefaultvariant(req);
-      } catch (errors) {
-        console.log(errors);
-        setIsErrors(true);
-      }
-    };
     getAttributesData();
-  }, []);
+  }, [getAttributesData]);
 
   useEffect(() => {
     setHasVariants(variants.length > 0);
-  }, [variants]);
+  }, [variants, setHasVariants]);
 
   const handleAddVaraints = () => {
     const {
@@ -103,7 +103,7 @@ const Step3 = ({ setHasVariants, ...props }) => {
     } = draft;
 
     const areThereVariant = Object.fromEntries(
-      Object.entries(attributiesList).filter(([key, value]) => value.trim()),
+      Object.entries(attributiesList).filter(([, value]) => value.trim()),
     );
 
     const isColorSelect = prodColor.label.trim();
@@ -187,7 +187,7 @@ const Step3 = ({ setHasVariants, ...props }) => {
 
     setValue("variants", [...variants, productVariant]);
     setAttributesList((prev) =>
-      Object.fromEntries(Object.entries(prev).map(([key, value]) => [key, ""])),
+      Object.fromEntries(Object.keys(prev).map((key) => [key, ""])),
     );
 
     // Reset the whole draft in one go instead of 8 separate setters
@@ -199,7 +199,7 @@ const Step3 = ({ setHasVariants, ...props }) => {
     if (!attributiesList) return;
 
     const areThereVariant = Object.fromEntries(
-      Object.entries(attributiesList).filter(([key, value]) => value.trim()),
+      Object.entries(attributiesList).filter(([, value]) => value.trim()),
     );
 
     if (
@@ -223,7 +223,7 @@ const Step3 = ({ setHasVariants, ...props }) => {
     updateDraft({
       sku: `${proName}-${variantsValue}${colorName ? `-${colorName}` : ""}`.toUpperCase(),
     });
-  }, [draft.prodColor.label, attributiesList]);
+  }, [draft.prodColor.label, attributiesList, getValues]);
 
   useEffect(() => {
     setMissingMessage({ message: "", type: "" });
@@ -256,7 +256,7 @@ const Step3 = ({ setHasVariants, ...props }) => {
                         <DropDownList
                           listStyle={`justify-between! `}
                           opionsStyle={"w-full! relative!"}
-                          list={attribute.values.map(({ label, value }, i) => ({
+                          list={attribute.values.map(({ label }, i) => ({
                             id: i,
                             name: label,
                           }))}
@@ -348,8 +348,25 @@ const Step3 = ({ setHasVariants, ...props }) => {
               )}
             </div>
           )}
+
+          {/* Error State */}
+          {isError && (
+            <div className="w-full p-4 border border-red-200 bg-red-50/60 rounded-sm flex-between gap-3 text-xs">
+              <span className="text-red-600 font-semibold">
+                Failed to load category attributes.
+              </span>
+              <button
+                type="button"
+                onClick={getAttributesData}
+                className="px-3 py-1.5 bg-orange text-white rounded-sm font-semibold hover:opacity-90"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
           {/* Skeleton Loading */}
-          {attributes.length === 0 && (
+          {!isError && attributes.length === 0 && (
             <div className="relative flex flex-col sm:grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 min-[900px]:grid-cols-4 2xl:grid-cols-4  w-full gap-5">
               <SkeletonLoading />
               <SkeletonLoading />

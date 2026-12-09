@@ -4,13 +4,13 @@ import Checkout_header from "./components/Checkout_header";
 import Payment_type from "./components/Payment_type";
 import Pay_now_btn from "./components/Pay_now_btn";
 import User_items_view from "./components/User_items_view";
-import { use_checkout_context } from "../../Context/CheckoutProvider";
+import { useCheckoutContext } from "../../Context/CheckoutContext";
 import { useNavigate } from "react-router-dom";
 import { useCartContext } from "../../Context/CartMenuContext";
 import { useEffect } from "react";
 
 const Checkout_page = () => {
-  const { payment_form, onSubmit } = use_checkout_context();
+  const { payment_form, onSubmit } = useCheckoutContext();
   const { handleSubmit } = payment_form;
   const navigate = useNavigate();
   const { cartItemsData } = useCartContext();

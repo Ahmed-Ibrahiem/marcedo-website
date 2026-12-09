@@ -87,14 +87,14 @@ const SalesOverview = () => {
         <div
           ref={menuRef}
           className="text-sm! drop-down-list min-w-25 justify-between! "
-          onClick={(e) => setDropDownOpen((prev) => !prev)}
+          onClick={() => setDropDownOpen((prev) => !prev)}
         >
           <p className="current_option ">{period.label}</p>
           <FaAngleDown className={`${dropDownOpen ? "-rotate-90!" : ""}`} />
           {dropDownOpen && (
             <div className="options fade-in-aminate z-20 fade-in-animate">
               {periods.map((p) => (
-                <span onClick={(e) => setPeriod(p)} key={p.key}>
+                <span onClick={() => setPeriod(p)} key={p.key}>
                   {p.label}
                 </span>
               ))}

@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { UpdateFavoriteStorage } from "../services/UpdateLocalStorage.js";
 import { toast } from "react-toastify";
 import Success_Toast from "../Components/ui/confirm-message/Success_Toast.jsx";
-const favoriteContext = createContext([]);
+import { FavoriteContext } from "./FavoriteMenuContext";
 
 const FavoriteProvider = ({ children }) => {
   // Set initialvalue to favoriteItems
@@ -56,15 +56,11 @@ const FavoriteProvider = ({ children }) => {
 
   return (
     <>
-      <favoriteContext.Provider value={value}>
+      <FavoriteContext.Provider value={value}>
         {children}
-      </favoriteContext.Provider>
+      </FavoriteContext.Provider>
     </>
   );
 };
 
 export default FavoriteProvider;
-
-export const useFavoriteContext = () => {
-  return useContext(favoriteContext);
-};

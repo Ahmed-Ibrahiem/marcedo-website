@@ -1,11 +1,5 @@
-import React, {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
-const productsTableControlContext = createContext(null);
+import { useCallback, useMemo, useState } from "react";
+import { ProductsTableControlContext } from "./ProductsTableContext";
 
 const ProductsTableControl = ({ children }) => {
   const [selectedAllProducts, setSelectedAllProducts] = useState(false);
@@ -24,7 +18,7 @@ const ProductsTableControl = ({ children }) => {
   const handleAllSelectedProducts = useCallback(
     (productsData) => {
       if (selectedAllProducts) {
-        const selectedProsId = [...productsData.map((data) => data.id)];
+        const selectedProsId = productsData.map((data) => data.id);
         setSelectedProductsIds(selectedProsId);
       } else {
         setSelectedProductsIds([]);
@@ -70,14 +64,10 @@ const ProductsTableControl = ({ children }) => {
   );
 
   return (
-    <productsTableControlContext.Provider value={value}>
+    <ProductsTableControlContext.Provider value={value}>
       {children}
-    </productsTableControlContext.Provider>
+    </ProductsTableControlContext.Provider>
   );
-};
-
-export const useProductsTableControlContext = () => {
-  return useContext(productsTableControlContext);
 };
 
 export default ProductsTableControl;

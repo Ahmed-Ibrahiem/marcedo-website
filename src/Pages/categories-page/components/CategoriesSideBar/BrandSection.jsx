@@ -1,4 +1,4 @@
-import React, { useEffect, memo, useState } from "react";
+import React, { useState } from "react";
 import { FaAngleUp } from "react-icons/fa6";
 
 const BrandSection = ({
@@ -40,7 +40,7 @@ const BrandSection = ({
         className={`flex-start-col gap-2.5 my-5 overflow-y-hidden`}
         style={{ maxHeight: isMenuOpen ? "320px" : "0" }}
       >
-        {brands.map((brand, index) => {
+        {brands.map((brand) => {
           const isChecked = activeFilters.brands?.includes(brand.id) || false;
           return (
             <li key={brand.id} className="flex-start gap-2.5 cursor-pointer ">

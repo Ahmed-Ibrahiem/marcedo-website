@@ -1,8 +1,6 @@
 import React from "react";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { FaStar } from "react-icons/fa";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
 import ReviewsGrid from "./ReviewsGrid";
+import { useReviewsContext } from "../../../Context/ReviewsContext";
 
 const ReviewsContainer = () => {
   const { productReviews } = useReviewsContext();

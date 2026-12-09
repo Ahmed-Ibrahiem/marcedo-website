@@ -1,19 +1,13 @@
-import React from "react";
 import { FaHeart } from "react-icons/fa";
 import { FiMinus, FiPlus } from "react-icons/fi";
-import { useProductDetailsContext } from "../../../Context/ProductDetailsProvider";
-import { useFavoriteContext } from "../../../Context/favoriteMenuContext";
 import { Link } from "react-router-dom";
 import { useCartContext } from "../../../Context/CartMenuContext";
+import { useFavoriteContext } from "../../../Context/FavoriteMenuContext";
+import { useProductDetailsContext } from "../../../Context/ProductDetailsContext";
 
 const ProductActions = ({ productData }) => {
-  const {
-    selectedOptions,
-    setSelectedOptions,
-    addProductToCart,
-    selectedCount,
-    setSelectedCount,
-  } = useProductDetailsContext();
+  const { addProductToCart, selectedCount, setSelectedCount } =
+    useProductDetailsContext();
 
   const { handleFavoriteItems, favoriteItems } = useFavoriteContext();
   const { setIsOpenCart } = useCartContext();
@@ -23,7 +17,10 @@ const ProductActions = ({ productData }) => {
         <div className="flex-between p-3.5 gap-2.5 col-span-3 sm:col-span-2 text-gray lg:col-span-3 2xl:col-span-2 border border-border rounded-sm">
           <button
             className="hover:text-orange"
-            onClick={() => setSelectedCount((prev) => prev + 1)}
+            onClick={() => {
+              if (selectedCount < productData.stock)
+                setSelectedCount((prev) => prev + 1);
+            }}
           >
             <FiPlus />
           </button>
@@ -31,7 +28,7 @@ const ProductActions = ({ productData }) => {
           <button
             className="hover:text-orange"
             onClick={() => {
-              if (count >= 2) setSelectedCount((prev) => prev - 1);
+              if (selectedCount >= 2) setSelectedCount((prev) => prev - 1);
             }}
           >
             <FiMinus />

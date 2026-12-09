@@ -1,6 +1,5 @@
 import { FiCheck } from "react-icons/fi";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
+import { useReviewsUIContext } from "../../../Context/ReviewsUIContext";
 
 const ReviewStepFive = () => {
   const { setUserRated, setCurrentStep, setIsUserRated, setIsOpenReviewForm } =
@@ -22,7 +21,7 @@ const ReviewStepFive = () => {
       </div>
       <button
         onClick={() => {
-          setCurrentStep((prev) => 1);
+          setCurrentStep(1);
           setIsOpenReviewForm(false);
           setUserRated(-1);
           setIsUserRated(true);

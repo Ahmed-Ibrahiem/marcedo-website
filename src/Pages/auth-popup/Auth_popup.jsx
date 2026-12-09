@@ -1,5 +1,5 @@
 import styles from "./Auth_popup.module.css";
-import { use_auth_context } from "../../Context/AuthProvider";
+import { useAuthContext } from "../../Context/AuthContext";
 import SignInForm from "./SignInForm";
 import SignUpForm from "./SignUpForm";
 import { FaXmark } from "react-icons/fa6";
@@ -8,7 +8,7 @@ import { useState } from "react";
 
 const Auth_popup = () => {
   const { sign_mode, set_sign_mode, auth_open, set_auth_open } =
-    use_auth_context();
+    useAuthContext();
 
   const [formLoading, setFormLoading] = useState(false);
 

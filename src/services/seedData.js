@@ -1,20 +1,6 @@
 import { collection, doc, writeBatch } from "firebase/firestore";
 import { db } from "./firestoreConfig";
-import {
-  brands,
-  categories,
-  category_default_options,
-  details,
-  global_attributes,
-  media,
-  pricing,
-  products,
-  ratings,
-  reviews,
-  shipping,
-  stocks,
-  variants,
-} from "./MokeData";
+import { global_attributes } from "./MokeData";
 
 const seedCollection = async (collectionName, data = []) => {
   const batch = writeBatch(db);

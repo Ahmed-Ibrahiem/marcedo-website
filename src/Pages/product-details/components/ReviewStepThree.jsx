@@ -1,9 +1,7 @@
-import { FaArrowLeft, FaStar, FaXmark } from "react-icons/fa6";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
+import { FaArrowLeft,} from "react-icons/fa6";
+import { useReviewsUIContext } from "../../../Context/ReviewsUIContext";
 
 const ReviewStepThree = () => {
-  const { setIsOpenReviewForm, productData } = useReviewsContext();
   const { setCurrentStep } = useReviewsUIContext();
   return (
     <div className="review-content w-full flex flex-col justify-between pt-7.5 pb-1.5  gap-5 h-full fade-in-animate">

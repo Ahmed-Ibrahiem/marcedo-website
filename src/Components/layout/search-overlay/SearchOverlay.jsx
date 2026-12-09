@@ -1,5 +1,5 @@
-import { FaMagnifyingGlass, FaSellcast, FaXmark } from "react-icons/fa6";
-import React, { memo, useEffect, useRef, useState } from "react";
+import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
+import React, { useEffect, useRef, useState } from "react";
 import { getProductsByName } from "../../../services/ProductsServices";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
@@ -34,6 +34,7 @@ const SearchOverlay = ({ isSearchOverlayOpen, setIsSearchOverlayOpen }) => {
         const products = await getProductsByName(debounceQuery);
         setResult(products);
       } catch (error) {
+        console.error(error);
         setIsError(true);
       } finally {
         setIsLoading(false);
@@ -143,9 +144,15 @@ const SearchOverlay = ({ isSearchOverlayOpen, setIsSearchOverlayOpen }) => {
               </div>
             )}
 
-            {!isLoading && result.length <= 0 && (
+            {!isLoading && !isError && result.length <= 0 && (
               <div className="w-full text-center">
                 <p>----- No Result (enter correct name)-----</p>
+              </div>
+            )}
+
+            {!isLoading && isError && (
+              <div className="w-full text-center">
+                <p> ----- Something went wrong happen when get data ----- </p>
               </div>
             )}
           </div>

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { use_notification_context } from "../../../Context/NotificationProvider";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { GoArrowUpRight } from "react-icons/go";
@@ -50,21 +49,22 @@ const valueAtPercentage = ({ from, to, percentage }) =>
 const STICKY_TOP = 40;
 
 export const Collection = () => {
-  const { add_message } = use_notification_context();
-
   const containerRef = useRef(null);
   const cardRefs = useRef([]);
   const innerRefs = useRef([]);
 
   useEffect(() => {
-    const cards = cardRefs.current;
-    const inners = innerRefs.current;
     const container = containerRef.current;
+    const cards = cardRefs.current.filter(Boolean);
+    const inners = innerRefs.current.filter(Boolean);
 
+    if (!container || cards.length === 0) return;
+
+    let isMounted = true;
     let ticking = false;
 
     const recalculateGrid = () => {
-      const cardHeight = cards[0]?.clientHeight || 0;
+      if (!container || cards.length === 0) return;
       container.style.setProperty("--cards-count", cards.length);
       container.style.setProperty("--card-height", `520px`);
     };
@@ -75,14 +75,19 @@ export const Collection = () => {
     });
 
     const update = () => {
+      if (!isMounted) return;
+
       cards.forEach((card, index) => {
         // The last card has no next card to react to, so skip it
         if (index === cards.length - 1) return;
 
-        const offsetTop = STICKY_TOP + 20 + index * 20;
-        const offsetBottom = window.innerHeight - card.clientHeight;
         const nextCard = cards[index + 1];
         const inner = inners[index];
+
+        if (!card || !nextCard || !inner) return;
+
+        const offsetTop = STICKY_TOP + 20 + index * 20;
+        const offsetBottom = window.innerHeight - card.clientHeight;
         const toScale = 1 - (cards.length - 1 - index) * 0.1;
 
         const rect = nextCard.getBoundingClientRect();
@@ -120,6 +125,7 @@ export const Collection = () => {
 
     // Initial measurement — wait for fonts to be ready first
     const init = () => {
+      if (!isMounted) return;
       recalculateGrid();
       update();
     };
@@ -180,9 +186,15 @@ export const Collection = () => {
             personal style effortlessly.
           </motion.p>
 
+          {(() => {
+            cardRefs.current = [];
+            innerRefs.current = [];
+            return null;
+          })()}
+
           <div
             ref={containerRef}
-            className="w-full mx-auto grid gap-x-0 gap-y-40 max-[960px]:gap-y-10 grid-rows-[repeat(var(--cards-count),var(--card-height))]"
+            className="w-full mx-auto grid gap-x-0 gap-y-40 max-lg:gap-y-10 grid-rows-[repeat(var(--cards-count),var(--card-height))]"
           >
             {collections.map((item, index) => (
               <motion.div
@@ -190,7 +202,7 @@ export const Collection = () => {
                   opacity: index === 0 ? 0 : 1,
                   y: index === 0 ? 30 : 0,
                 }}
-                whileInView={{ opacity: 1 , y: 0}}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ amount: 0.5, once: true }}
                 className="card sticky top-10 "
                 key={index}

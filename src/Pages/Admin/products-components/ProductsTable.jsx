@@ -1,11 +1,10 @@
-import React, { useEffect, useStat, memo } from "react";
+import React from "react";
 import ProductRow from "./ProductRow";
-import { useProductsTableControlContext } from "../context/ProductsTableControl";
+import { useProductsTableControlContext } from "../context/ProductsTableContext";
 
 const ProductsTable = ({ productsData }) => {
   const { selectedAllProducts, setSelectedAllProducts, productsInfoMap } =
     useProductsTableControlContext();
-
 
   return (
     <table className="w-full min-w-225 xl:min-w-auto ">

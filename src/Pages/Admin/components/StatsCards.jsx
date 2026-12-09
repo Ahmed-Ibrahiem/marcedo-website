@@ -1,15 +1,5 @@
-import {
-  FaDollarSign,
-  FaCube,
-  FaRegUser,
-  FaArrowUpLong,
-} from "react-icons/fa6";
-import { FiShoppingCart, FiUser } from "react-icons/fi";
-import { HiOutlineCube } from "react-icons/hi";
+import { FaArrowUpLong } from "react-icons/fa6";
 import LineChart from "../../../Components/ui/LineChart";
-import { useState } from "react";
-import DashboardHead from "./DashboardHead";
-import { FaArrowUp } from "react-icons/fa";
 
 const StatsCards = ({ cards, cardsStyle, style, cardStyle, timePeriod }) => {
   return (

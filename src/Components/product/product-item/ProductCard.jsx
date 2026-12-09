@@ -1,18 +1,17 @@
-import React, { useEffect, useRef, useState, memo } from "react";
-import { FaRegHeart, FaStar, FaCartPlus, FaEye } from "react-icons/fa";
+import React, { useEffect, useRef, useState } from "react";
+import { FaRegHeart, FaStar, FaEye } from "react-icons/fa";
 import { IoCart } from "react-icons/io5";
 import { Link } from "react-router-dom";
-import { useFavoriteContext } from "../../../Context/favoriteMenuContext";
 import { useCartContext } from "../../../Context/CartMenuContext";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { useQuickViewPopupContext } from "../../../Context/QuickViewPopupsProvider";
-import DropDownList from "../../../Pages/Admin/components/DropDownList";
 import { FaXmark } from "react-icons/fa6";
 import { getProductVariants } from "../../../services/productDetailsServices";
 import DropList from "../../ui/DropList";
 import useOutside_click from "../../../Hooks/Outside_click";
 import useProductVariants from "../../../Hooks/useProductVariants";
+import { useFavoriteContext } from "../../../Context/FavoriteMenuContext";
+import { useQuickViewPopupContext } from "../../../Context/QuickViewPopupsContext";
 
 const ProductCard = ({ product, cardHeight }) => {
   const { handleFavoriteItems, favoriteItems } = useFavoriteContext();
@@ -47,7 +46,7 @@ const ProductCard = ({ product, cardHeight }) => {
 
   useEffect(() => {
     getDefaultOptions();
-  }, [proVariants]);
+  }, [getDefaultOptions]);
 
   const addToCart = () => {
     const variants = getSelectedVariants();

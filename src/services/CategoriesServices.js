@@ -1,5 +1,4 @@
 import {
-  addDoc,
   collection,
   doc,
   getDoc,
@@ -135,7 +134,6 @@ export const addNewCategory = async (categoryName, parentId, iconFile) => {
     const categoryData = {
       id: newDocRef.id,
       name: categoryName,
-      slug: categoryName.toLowerCase().trim(),
       parent_id: parent ? parent.id : null,
       level: parent ? parent.level + 1 : 1,
       slug: categoryName.trim().toLowerCase().split(" ").join("-"),

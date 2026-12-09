@@ -1,20 +1,13 @@
-import React, { useEffect, useState } from "react";
-import {
-  getProductBrands,
-  getProductCategories,
-  getProductStock,
-} from "../../../services/productDetailsServices";
-import { FaEye, FaStar } from "react-icons/fa";
+import { FaStar } from "react-icons/fa";
 import { HiMiniArrowTrendingUp } from "react-icons/hi2";
 import { CiEdit } from "react-icons/ci";
-import { BsThreeDots } from "react-icons/bs";
-import { useProductsTableControlContext } from "../context/ProductsTableControl";
 import { useNavigate } from "react-router-dom";
 import { FaTrashCan } from "react-icons/fa6";
 import SelectionCheckbox from "./SelectionCheckbox";
+import { useProductsTableControlContext } from "../context/ProductsTableContext";
 
 const ProductCardAdmin = ({ productsData, brand, categories, stock }) => {
-  const { selectedProductsIds, handleSelectedProducts, requestDelete } =
+  const { handleSelectedProducts, requestDelete } =
     useProductsTableControlContext();
 
   const category = categories.reduce(

@@ -6,14 +6,14 @@ import Form_errors_message from "../../Components/ui/Errors/Form_errors_message"
 import styles from "./Auth_popup.module.css";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { signIn } from "../../services/authServices";
-import { use_auth_context } from "../../Context/AuthProvider";
+import { useAuthContext } from "../../Context/AuthContext";
 import { RiLoader4Line } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 
 const SignInForm = ({ formLoading, setFormLoading }) => {
   const [show_password, set_show_password] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { getErrorMessage, set_auth_open, auth_open } = use_auth_context();
+  const { getErrorMessage, set_auth_open, auth_open } = useAuthContext();
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -53,7 +53,7 @@ const SignInForm = ({ formLoading, setFormLoading }) => {
   useEffect(() => {
     form.reset();
     setError("");
-  }, [auth_open]);
+  }, [auth_open, form]);
 
   return (
     <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>

@@ -1,10 +1,7 @@
-import React from "react";
 import { FaTrash } from "react-icons/fa";
-import { MdPublish } from "react-icons/md";
-import { TiExport } from "react-icons/ti";
-import { useProductsTableControlContext } from "../context/ProductsTableControl";
+import { useProductsTableControlContext } from "../context/ProductsTableContext";
 
-const SelectedProductsContorls = ({ exportProductsToExcel }) => {
+const SelectedProductsContorls = () => {
   const { requestDelete, selectedProductsIds } =
     useProductsTableControlContext();
   return (
@@ -16,7 +13,10 @@ const SelectedProductsContorls = ({ exportProductsToExcel }) => {
         <button
           onClick={(e) => {
             e.stopPropagation();
-            requestDelete(selectedProductsIds , `"${selectedProductsIds.length} Products"`)
+            requestDelete(
+              selectedProductsIds,
+              `"${selectedProductsIds.length} Products"`,
+            );
           }}
           className={actionBtnSytle}
         >

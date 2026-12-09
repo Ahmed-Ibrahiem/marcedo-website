@@ -1,13 +1,11 @@
-import { AnimatePresence, motion } from "framer-motion";
-import React from "react";
-import { FaArrowLeft, FaStar, FaXmark } from "react-icons/fa6";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
+import { FaArrowLeft, FaStar } from "react-icons/fa6";
+import { useReviewsContext } from "../../../Context/ReviewsContext";
+import { useReviewsUIContext } from "../../../Context/ReviewsUIContext";
 
 const ReviewStepTwo = () => {
-  const { setIsOpenReviewForm, productData } = useReviewsContext();
+  const { productData } = useReviewsContext();
 
-  const { userRated, setUserRated, setCurrentStep } = useReviewsUIContext();
+  const { userRated, setCurrentStep } = useReviewsUIContext();
 
   return (
     <div className="review-content w-full flex flex-col justify-between pt-7.5 pb-1.5  gap-5 h-full fade-in-animate">

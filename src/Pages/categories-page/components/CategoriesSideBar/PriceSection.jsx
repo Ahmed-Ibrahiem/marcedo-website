@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaAngleRight, FaAngleUp } from "react-icons/fa6";
 import { useCategoriesContext } from "../../context/CategoriesContext";
 
@@ -6,30 +6,27 @@ const PriceSection = () => {
   const { categoriesPageInfo, setActiveFilters, activeFilters } =
     useCategoriesContext();
   const price = categoriesPageInfo.price;
-  const { min, max } = price;
+  const { max } = price;
 
   const [is_menu_open, set_is_menu_open] = useState(false);
   const [progress_info, set_progress_width] = useState({ left: 0, width: 100 });
   const progress_ref = useRef(null);
 
-  const update_progress_UI = () => {
-    const min_price = activeFilters.price?.min ?? 0;
-    const max_price = activeFilters.price?.max ?? max;
-    const left = Math.ceil((min_price / max) * 100);
-    const diff = max_price - min_price;
-    const width = Math.round((diff / max) * 100);
-    set_progress_width((prev) => ({ ...prev, left, width }));
-  };
-
   useEffect(() => {
-    update_progress_UI();
     const min_price = activeFilters.price?.min ?? 0;
     const max_price = activeFilters.price?.max ?? max;
+
+    const left = max > 0 ? Math.ceil((min_price / max) * 100) : 0;
+    const diff = max_price - min_price;
+    const width = max > 0 ? Math.round((diff / max) * 100) : 0;
+
+    set_progress_width((prev) => ({ ...prev, left, width }));
+
     if (!progress_ref.current) return;
     if (+min_price > +max_price) {
       progress_ref.current.style.width = "0%";
     }
-  }, [activeFilters.price]);
+  }, [activeFilters.price, max]);
 
   return (
     <div className="flex flex-col w-full relative border-b border-border flex-wrap">
@@ -124,16 +121,10 @@ const PriceSection = () => {
                 type="number"
                 value={activeFilters.price?.max ?? max}
                 onChange={(e) => {
-                  if (+e.target.value > max) {
-                    setActiveFilters((prev) => ({
-                      ...prev,
-                      price: { ...prev.price, max: max },
-                    }));
-                  }
-
+                  const nextMax = +e.target.value > max ? max : +e.target.value;
                   setActiveFilters((prev) => ({
                     ...prev,
-                    price: { ...prev.price, max: +e.target.value },
+                    price: { ...prev.price, max: nextMax },
                   }));
                 }}
                 className="max-w-full py-3.75 px-6.25 border-none outline-none text-gray"
@@ -173,4 +164,5 @@ appearance-none bg-transparent pointer-events-none
 [&::-webkit-slider-thumb]:pointer-events-auto
 [&::-webkit-slider-thumb]:cursor-pointer
 `;
+
 export default React.memo(PriceSection);

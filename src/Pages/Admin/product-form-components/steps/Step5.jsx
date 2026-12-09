@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";

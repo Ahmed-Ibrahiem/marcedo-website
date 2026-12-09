@@ -1,12 +1,13 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import axios from "axios";
 import { useCartContext } from "./CartMenuContext";
 import { useNavigate } from "react-router-dom";
-import { use_auth_context } from "./AuthProvider";
+import { useAuthContext } from "./AuthContext";
 import { addNewOrder } from "../services/orderServices";
+import { CheckoutContext } from "./CheckoutContext";
 
 /**
  * Payment form validation schema using Yup
@@ -70,7 +71,6 @@ const payment_schema = (isLoggedIn) =>
  * Context object for checkout operations
  * Provides payment form state, suggestions, and pricing calculations
  **/
-const checkout_context = createContext(null);
 
 /**
  * Checkout Provider Component
@@ -80,7 +80,7 @@ const checkout_context = createContext(null);
 const Checkout_provider = ({ children }) => {
   const [suggestions, set_suggestinos] = useState([]);
   const { cartItemsData, SubtotalItemsPrice } = useCartContext();
-  const { user } = use_auth_context();
+  const { user } = useAuthContext();
   const navigate = useNavigate();
 
   /**
@@ -245,9 +245,9 @@ const Checkout_provider = ({ children }) => {
   };
 
   return (
-    <checkout_context.Provider value={value}>
+    <CheckoutContext.Provider value={value}>
       {children}
-    </checkout_context.Provider>
+    </CheckoutContext.Provider>
   );
 };
 
@@ -255,10 +255,5 @@ const Checkout_provider = ({ children }) => {
  * Custom hook to access checkout context
  * Throws error if used outside of Checkout_provider
  **/
-export const use_checkout_context = () => {
-  const context = useContext(checkout_context);
-  if (!context) throw new Error("This must be used in provider");
-  return context;
-};
 
 export default Checkout_provider;

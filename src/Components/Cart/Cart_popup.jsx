@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCartContext } from "../../Context/CartMenuContext";
 import ItemOfCart from "./item-of-cart/ItemOfCart";
-import styles from "./Cart_popup.module.css";
 import { FaXmark } from "react-icons/fa6";
 
 const Cart_popup = () => {

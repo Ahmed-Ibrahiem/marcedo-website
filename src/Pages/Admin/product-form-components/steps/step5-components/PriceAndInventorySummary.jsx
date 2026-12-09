@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import React from "react";
 import { useFormContext } from "react-hook-form";
 import VariantsSummary from "../step4-components/VariantsSummary";
 import { FaRegCircleXmark, FaRegCircleCheck, FaPencil } from "react-icons/fa6";
@@ -7,7 +7,6 @@ const PriceAndInventorySummary = ({ setCurrentStep }) => {
   const { getValues } = useFormContext();
   const variants = getValues("variants");
   const cost = getValues("cost_price");
-  const taxStatus = getValues("charge_tax");
   const finalPrice = getValues("current_price");
   const originalPrice = getValues("original_price");
   const shippingType = getValues("shipping_type");

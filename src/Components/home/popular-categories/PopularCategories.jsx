@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "./PopularCategories.css";
 import { motion } from "framer-motion";
+import { popular_categories } from "../../../data/data";
 
 const boxVeriants = {
   hidden: {
@@ -29,38 +30,7 @@ const containerVeriants = {
   },
 };
 
-export const popular_categories = [
-  {
-    category_name: "T-shirt",
-    img: "/assets/images/baby-boy-dress-stroke-rounded 1.png",
-    category_page: "/shop/t-shirt" ,
-  },
-  {
-    category_name: "Apple",
-    img: "/assets/images/apple-logo.png",
-    category_page: "/shop/apple" ,
-  },
-  {
-    category_name: "Dress",
-    img: "/assets/images/dress.png",
-    category_page: "/shop/dresses",
-  },
-  {
-    category_name: "Smart Watch",
-    img: "/assets/images/wristwatch.png",
-    category_page: "/shop/smartwatch" ,
-  },
-  {
-    category_name: "Parfum",
-    img: "/assets/images/perfume.png",
-    category_page: "/shop/parfum",
-  },
-  {
-    category_name: "Electronic",
-    img: "/assets/images/electronic.png",
-    category_page:"/shop/electronics" ,
-  },
-];
+
 
 const PopularCategories = () => {
   

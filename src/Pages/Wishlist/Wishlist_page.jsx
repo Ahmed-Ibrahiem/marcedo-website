@@ -1,10 +1,9 @@
-import { useFavoriteContext } from "../../Context/favoriteMenuContext";
 import { useLayoutEffect } from "react";
 import Our_banner from "../../Components/ui/our-banner/Our_banner";
-import ProductCard from "../../Components/product/product-item/ProductCard";
 import FavoriteItem from "./FavoriteItem";
 import { FaRegHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { useFavoriteContext } from "../../Context/FavoriteMenuContext";
 
 const Wishlist_page = () => {
   const { favoriteItems } = useFavoriteContext();

@@ -1,11 +1,10 @@
-import React, { memo } from "react";
+import React from "react";
 import ProductCard from "../../../Components/product/product-item/ProductCard";
 import { FaBoxOpen } from "react-icons/fa6";
 
 const ProductsGridOfCategories = ({
   products,
   gridMode,
-  setGridMode,
   setActiveFilters,
   categoriesPageInfo,
 }) => {

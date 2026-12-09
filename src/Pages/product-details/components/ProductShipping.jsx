@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { LiaShippingFastSolid } from "react-icons/lia";
 import { TbPackage } from "react-icons/tb";
 import { getProductShipping } from "../../../services/productDetailsServices";

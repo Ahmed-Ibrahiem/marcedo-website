@@ -1,15 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaXmark } from "react-icons/fa6";
 import ReviewStepOne from "./ReviewStepOne";
 import ReviewStepTwo from "./ReviewStepTwo";
 import ReviewStepThree from "./ReviewStepThree";
 import ReviewStepFour from "./ReviewStepFour";
 import ReviewStepFive from "./ReviewStepFive";
-import { useReviewsContext } from "../../../Context/Reviews_Provider";
-import { useReviewsUIContext } from "../../../Context/ReviewsUIProvider";
+import { useReviewsUIContext } from "../../../Context/ReviewsUIContext";
+
 const CreateReviewForm = () => {
-  const { productData } = useReviewsContext();
   const { currentStep, isOpenReviewForm } = useReviewsUIContext();
 
   return (

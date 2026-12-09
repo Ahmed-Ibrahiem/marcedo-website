@@ -1,11 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getProductVariants } from "../services/productDetailsServices";
 import { toast } from "react-toastify";
 import { useCartContext } from "./CartMenuContext";
 import Success_Toast from "../Components/ui/confirm-message/Success_Toast";
 import useProductVariants from "../Hooks/useProductVariants";
-
-const ProductDetailsContext = createContext(null);
+import { ProductDetailsContext } from "./ProductDetailsContext";
 
 const ProductDetailsProvider = ({ productData, children }) => {
   const [selectedCount, setSelectedCount] = useState(1);
@@ -33,21 +32,9 @@ const ProductDetailsProvider = ({ productData, children }) => {
   }, [productData]);
 
   useEffect(() => {
-    if (!productData) return;
-
-    const getVariants = async () => {
-      const variants = await getProductVariants(productData.id);
-      if (!variants) return;
-      setProductVariants(variants);
-    };
-
-    getVariants();
-  }, [productData]);
-
-  useEffect(() => {
     if (!productVariants) return;
     getDefaultOptions();
-  }, [productVariants]);
+  }, [productVariants, getDefaultOptions]);
 
   const addProductToCart = () => {
     const variants = getSelectedVariants();
@@ -80,8 +67,5 @@ const ProductDetailsProvider = ({ productData, children }) => {
   );
 };
 
-export const useProductDetailsContext = () => {
-  return useContext(ProductDetailsContext);
-};
 
 export default ProductDetailsProvider;

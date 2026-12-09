@@ -1,9 +1,8 @@
-import React, { memo, useState } from "react";
+import React from "react";
 import ErrorMessageFrom from "../../../../../Components/ui/ErrorMessageFrom";
 import { useFormContext, useWatch } from "react-hook-form";
 
 const ShortDescription = () => {
-  const [descContent, setDescContent] = useState("");
   const {
     register,
     formState: { errors },
@@ -19,7 +18,6 @@ const ShortDescription = () => {
       </label>
       <div className="relative">
         <textarea
-          
           {...register("short_description")}
           className={`input-form-style h-20`}
           placeholder="Enter short description"

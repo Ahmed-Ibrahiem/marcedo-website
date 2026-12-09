@@ -1,4 +1,4 @@
-import { use, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import Counter_template from "./components/counter-component/Counter_template";
 import Our_banner from "../../Components/ui/our-banner/Our_banner";
 import Our_video_component from "./components/our-video-component/Our_video_component";
@@ -11,18 +11,6 @@ import { FaPlay } from "react-icons/fa6";
 const About_us = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  const our_team = [
-    {
-      name: "Ahmed Ibrahiem",
-      job_desc: "Web Developer",
-      img: "/assets/developer.jpg",
-    },
-    {
-      name: "Mahmoud Amara",
-      job_desc: "UI/UX Designer",
-      img: "/assets/designer.jpg",
-    },
-  ];
   const counter_data = [
     {
       title: "Stores Nationwide",

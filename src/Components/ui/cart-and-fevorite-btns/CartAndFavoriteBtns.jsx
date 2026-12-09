@@ -1,8 +1,8 @@
-import React, { memo } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { useCartContext } from "../../../Context/CartMenuContext";
-import { useFavoriteContext } from "../../../Context/favoriteMenuContext";
 import { FaCartShopping, FaHeart } from "react-icons/fa6";
+import { useFavoriteContext } from "../../../Context/FavoriteMenuContext";
 
 const CartAndFavoriteBtns = () => {
   const { setIsOpenCart, cartItemsData } = useCartContext();
@@ -28,7 +28,9 @@ const CartAndFavoriteBtns = () => {
           setIsOpenCart((prev) => (prev ? false : true));
         }}
         className={`relative ${
-          Object.keys(cartItemsData).length > 0 ? "text-orange!" : "text-gray-300"
+          Object.keys(cartItemsData).length > 0
+            ? "text-orange!"
+            : "text-gray-300"
         }`}
       >
         <div
@@ -36,7 +38,7 @@ const CartAndFavoriteBtns = () => {
         >
           {Object.keys(cartItemsData).length}
         </div>
-        <FaCartShopping className="text-2xl "  />
+        <FaCartShopping className="text-2xl " />
       </button>
     </>
   );

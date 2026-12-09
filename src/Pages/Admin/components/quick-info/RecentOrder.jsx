@@ -1,4 +1,3 @@
-import React from "react";
 
 const RecentOrder = () => {
   const mokeData = [
@@ -32,7 +31,7 @@ const RecentOrder = () => {
             ${status === "Pending" && "text-pending bg-pending/20"}
             ${status === "Processing" && "text-processing bg-processing/20"}
             ${status === "Delivered" && "text-delivered bg-delivered/20"}
-            ${status === "Cancelled" && "text-Cancelled bg-Cancelled/20"}
+            ${status === "Cancelled" && "text-cancelled bg-cancelled/20"}
         `}
       >
         {status}
@@ -45,7 +44,7 @@ const RecentOrder = () => {
       {/* Header */}
       <div className="flex items-center justify-between p-2.5">
         <h2 className="text-base font-semibold text-gray-800">
-          Recent Products
+          Recent Orders
         </h2>
         <button className="view_all text-xs text-orange font-bold">
           View All (10)

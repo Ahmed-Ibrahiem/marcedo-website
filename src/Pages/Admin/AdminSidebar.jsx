@@ -1,8 +1,6 @@
-import React from "react";
-import { Link, NavLink, useLocation, useParams } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { IoMdHome } from "react-icons/io";
 import { HiOutlineCube } from "react-icons/hi";
-import { FaRegUser } from "react-icons/fa";
 import { MdOutlineShoppingCart } from "react-icons/md";
 
 const AdminSidebar = () => {

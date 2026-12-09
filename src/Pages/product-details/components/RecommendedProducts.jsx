@@ -1,17 +1,11 @@
-import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import CustomSwiper from "../../../Components/home/custom-swiper/CustomSwiper";
 import { SwiperSlide } from "swiper/react";
-import { IoCart } from "react-icons/io5";
-import { FaRegHeart, FaStar } from "react-icons/fa";
 import { getRelatedProducts } from "../../../services/productDetailsServices";
 import ProductCard from "../../../Components/product/product-item/ProductCard";
 
 const RecommendedProducts = ({ productData }) => {
   const [relatedProducts, setRelatedProducts] = useState(null);
-  const [imageLoaded, setImageLoaded] = useState(false);
-
-  const product = productData;
 
   useEffect(() => {
     if (!productData) return;
@@ -44,7 +38,7 @@ const RecommendedProducts = ({ productData }) => {
                 1550: { slidesPerView: 5 },
               }}
             >
-              {relatedProducts.map((product, index) => {
+              {relatedProducts.map((product) => {
                 return (
                   <SwiperSlide className="cursor-grab!">
                     <ProductCard product={product} />

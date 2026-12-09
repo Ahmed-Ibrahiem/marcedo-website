@@ -40,7 +40,7 @@ const Order_successfull = () => {
     };
 
     getOrder();
-  }, []);
+  }, [clearCartItems, navigate, orderId]);
 
   // Render nothing while order data is loading
   // if (!order) return null;

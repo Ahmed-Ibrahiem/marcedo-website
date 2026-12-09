@@ -1,23 +1,17 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import Our_banner from "../../Components/ui/our-banner/Our_banner";
-import { Link, useParams } from "react-router-dom";
-import { getCategoryBySlug } from "../../services/CategoriesServices";
-import { getProductsByCategories } from "../../services/ProductsServices";
-import {
-  getCategoriesPageInfo,
-  getFilterProducts,
-} from "../../services/categoriesPageServices";
+import { Link } from "react-router-dom";
 import LoadingScreen from "../../Components/ui/Loading/LoadingScreen";
 import CategoriesSideBar from "./components/CategoriesSideBar/CategoriesSideBar";
 import CategoriesContent from "./components/CategoriesContent/CategoriesContent";
-import { FaBoxesStacked, FaBoxOpen, FaBoxTissue } from "react-icons/fa6";
+import { FaBoxOpen } from "react-icons/fa6";
 import { useCategoriesContext } from "./context/CategoriesContext";
 
 const CategoriesPage = () => {
   const { isLoading, isError, categoriesPageInfo } = useCategoriesContext();
 
   useLayoutEffect(() => {
-    window.scrollTo({top: 0});
+    window.scrollTo({ top: 0 });
   }, []);
 
   return (

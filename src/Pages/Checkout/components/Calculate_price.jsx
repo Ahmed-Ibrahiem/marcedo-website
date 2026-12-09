@@ -1,26 +1,25 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useCartContext } from "../../../Context/CartMenuContext";
 import style from "../Css/Calculate_price.module.css";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
 import { useWatch } from "react-hook-form";
 import {
   address_15_shopping_cost,
   address_20_shopping_cost,
 } from "../../../assets/assets";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
+
+const DEFAULT_SHIPPING = "enter your shipping address";
 
 const Calculate_price = () => {
   // Get cart items and subtotal price from cart context
   const { cartItemsData, SubtotalItemsPrice } = useCartContext();
 
-  // Default shipping label shown before the user enters an address
-  const defaultShopping = "enter your shipping address";
-
   // Local state to display the shipping cost label in the UI
-  const [shopping, set_shopping] = useState(defaultShopping);
+  const [shopping, set_shopping] = useState(DEFAULT_SHIPPING);
 
   // Get payment form, address suggestions, shopping_cost setter, total, and discount info from checkout context
   const { payment_form, suggestions, set_shipping_cost, total, discount_info } =
-    use_checkout_context();
+    useCheckoutContext();
 
   // Watch the address field in real-time using react-hook-form
   const shopping_address = useWatch({
@@ -30,20 +29,20 @@ const Calculate_price = () => {
 
   // Recalculate shipping cost and shopping_cost whenever the address changes
   useEffect(() => {
-    if (shopping_address.trim() == "") {
+    const normalizedAddress = (shopping_address || "").trim().toLowerCase();
+
+    if (normalizedAddress === "") {
       // Empty address — reset shipping display and remove shopping_cost
-      set_shopping(defaultShopping);
+      set_shopping(DEFAULT_SHIPPING);
       set_shipping_cost(0);
     } else if (
       // Address matches 15% shopping_cost zone OR is not in the suggestions list (unknown address)
-      address_15_shopping_cost.includes(shopping_address.toLowerCase()) ||
-      !suggestions.includes(shopping_address.toLowerCase())
+      address_15_shopping_cost.includes(normalizedAddress) ||
+      !suggestions.includes(normalizedAddress)
     ) {
       set_shipping_cost(15);
       set_shopping("$15");
-    } else if (
-      address_20_shopping_cost.includes(shopping_address.toLowerCase())
-    ) {
+    } else if (address_20_shopping_cost.includes(normalizedAddress)) {
       // Address matches 20% shopping_cost zone
       set_shipping_cost(20);
       set_shopping("$20");
@@ -51,7 +50,7 @@ const Calculate_price = () => {
       // Address is valid and not in any shopping_cost zone — free shipping
       set_shopping("Free");
     }
-  }, [shopping_address]);
+  }, [shopping_address, set_shipping_cost, suggestions]);
 
   return (
     <div className={style.calculate_area}>

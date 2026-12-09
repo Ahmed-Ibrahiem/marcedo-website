@@ -1,7 +1,6 @@
-import React, { memo, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { display_image } from "../../../../assets/assets";
-import { use_products_grid_context } from "../../../../Context/ProductsGridProvider";
 import { FaFilter } from "react-icons/fa6";
 import { useCategoriesContext } from "../../context/CategoriesContext";
 

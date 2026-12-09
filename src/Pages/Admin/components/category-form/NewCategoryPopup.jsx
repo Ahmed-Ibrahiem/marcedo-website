@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FaAngleRight, FaXmark } from "react-icons/fa6";
 import { TbCube, TbUrgent } from "react-icons/tb";
-import { FiInfo } from "react-icons/fi";
 import { BsLayersFill } from "react-icons/bs";
 import { FaSitemap } from "react-icons/fa";
 import { LuHouse } from "react-icons/lu";
@@ -65,6 +64,7 @@ const NewCategoryPopup = ({ setOpenCategoryPopup, setAllCategories }) => {
     setParentWarning(false);
     setIconFile(null);
     setIconWarning(false);
+    setIsError(false);
   };
 
   const handleAddCategory = async () => {
@@ -82,6 +82,7 @@ const NewCategoryPopup = ({ setOpenCategoryPopup, setAllCategories }) => {
       return;
     }
 
+    setIsError(false);
     setLoading(true);
     try {
       const parentId = selectedLevelTwo
@@ -434,6 +435,49 @@ const NewCategoryPopup = ({ setOpenCategoryPopup, setAllCategories }) => {
               <AiOutlineLoading3Quarters className="loading-animate-1 text-4xl text-gray" />
               <p>Loading...</p>
             </div>
+          </div>
+        )}
+
+        {/* Error Message */}
+        {isError && (
+          <div className="absolute flex-center w-full h-full bg-black/20 rounded-sm inset-0 z-20">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                transition: { type: "tween", ease: "easeOut" },
+              }}
+              className="w-11/12 sm:w-1/2 min-h-56 p-6 bg-white shadow-sm rounded-sm flex-center-col gap-6 text-center"
+            >
+              <div className="flex-center-col gap-3">
+                <div className="w-14 h-14 rounded-full flex-center text-2xl text-red-500 bg-red-100">
+                  <TbUrgent />
+                </div>
+                <h3 className="font-bold text-base">Failed to Add Category</h3>
+                <p className="text-xs text-gray max-w-xs">
+                  Something went wrong while saving the category. Please check
+                  your connection and try again.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleClosePopup}
+                  className="border border-border px-4 py-2 text-sm rounded-sm font-semibold hover:bg-gray-light"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsError(false)}
+                  className="text-white bg-orange px-4 py-2 text-sm rounded-sm font-semibold hover:opacity-90"
+                >
+                  Try Again
+                </button>
+              </div>
+            </motion.div>
           </div>
         )}
       </form>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo } from "react";
+import React, { useEffect } from "react";
 import DropDownList from "../../../components/DropDownList";
 import { FaPercent } from "react-icons/fa";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
@@ -28,7 +28,7 @@ const ProductLevelPricing = () => {
   useEffect(() => {
     const price = originalPrice - (originalPrice * discountPercentage) / 100;
     setValue("current_price", price);
-  }, [originalPrice, discountPercentage]);
+  }, [originalPrice, discountPercentage, setValue]);
 
   return (
     <div className="w-full bg-white flex-start-col gap-2.5 rounded-sm shadow-sm  p-2.5">

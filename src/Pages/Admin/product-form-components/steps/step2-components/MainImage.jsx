@@ -1,4 +1,4 @@
-import React, { useState, memo } from "react";
+import React, { useState, } from "react";
 import { IoCloudUploadOutline } from "react-icons/io5";
 import { FaXmark } from "react-icons/fa6";
 import { useFormContext, useWatch } from "react-hook-form";

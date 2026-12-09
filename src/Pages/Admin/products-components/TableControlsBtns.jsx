@@ -1,4 +1,4 @@
-import React, { useState, memo, useMemo, useRef, useEffect } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { FaAngleDown, FaAngleLeft, FaAngleRight } from "react-icons/fa6";
 import useOutside_click from "../../../Hooks/Outside_click";
 
@@ -7,6 +7,10 @@ const TableControlsBtns = ({ filterProducts, setDisplayProducts }) => {
   const [dropDown, setDropDown] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [rowsNumber, setRowsNumber] = useState(5);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterProducts]);
 
   const paginationData = useMemo(() => {
     if (!filterProducts) return [1];
@@ -40,7 +44,7 @@ const TableControlsBtns = ({ filterProducts, setDisplayProducts }) => {
     const products = [...filterProducts.slice(start, end)];
 
     setDisplayProducts(products);
-  }, [currentPage, rowsNumber, filterProducts]);
+  }, [currentPage, rowsNumber, filterProducts, setDisplayProducts]);
 
   useOutside_click(dorpDownListRef, () => setDropDown(false));
 

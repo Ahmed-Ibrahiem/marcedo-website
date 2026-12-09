@@ -1,11 +1,4 @@
 import * as yup from "yup";
-import {
-  doc,
-  collection,
-  writeBatch,
-  serverTimestamp,
-} from "firebase/firestore";
-import { db } from "../../../../services/firestoreConfig";
 
 export const step1Schema = yup.object({
   name: yup.string().required("This field is required"),
@@ -123,5 +116,3 @@ export const step5Schema = yup.object({
   is_best_seller: yup.boolean(),
   related_ids: yup.array(),
 });
-
-

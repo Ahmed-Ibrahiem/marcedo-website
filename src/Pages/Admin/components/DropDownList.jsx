@@ -1,4 +1,4 @@
-import React, { useState, memo, useRef } from "react";
+import React, { useState, useRef } from "react";
 import { FaAngleDown } from "react-icons/fa6";
 import useOutside_click from "../../../Hooks/Outside_click";
 

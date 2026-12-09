@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import CategoriesSeciton from "./CategoriesSection";
 import PriceSection from "./PriceSection";
-import DynamicOptionsSection from "./DynamicOptionsSection";
-import React, { memo } from "react";
+import React from "react";
 import { FaXmark } from "react-icons/fa6";
 import StockSection from "../CategoriesContent/StockSection";
 import { useCategoriesContext } from "../../context/CategoriesContext";

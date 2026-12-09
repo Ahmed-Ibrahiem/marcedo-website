@@ -1,4 +1,4 @@
-import React, { useEffect, useState, memo } from "react";
+import React, { useEffect, useState } from "react";
 import {
   FaAngleDown,
   FaAngleUp,
@@ -138,7 +138,7 @@ const AddBlockPopup = ({ setOpenBlockPopup, addNewItem }) => {
         document.getElementById("block-content-input")?.focus();
       }
     }
-  }, [currentStep]);
+  }, [currentStep, selectedType]);
 
   // Add a new item to the list
   const addItem = () => {

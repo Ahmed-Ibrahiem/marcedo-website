@@ -11,7 +11,7 @@ const Deals = () => {
   const [currentImgColor, setCurrentImgColor] = useState("black");
 
   // The target date when the deal expires
-  const deals_event_day = "Dec , 30 , 2026 23:59:59";
+  const deals_event_day = "Dec , 8 , 2026 20:33:59";
 
   // Countdown timer states
   const [numberOfDays, setNumberOfDays] = useState(0);
@@ -21,30 +21,42 @@ const Deals = () => {
 
   // Calculate and update the countdown every second
   useEffect(() => {
-    // Convert the event date to milliseconds
     const event_day = new Date(deals_event_day).getTime();
 
-    let counter = setInterval(() => {
-      // Get the current time in milliseconds
+    const updateTimer = () => {
       const current_day = new Date().getTime();
-
-      // Calculate the difference between the event date and now
       const diff = event_day - current_day;
 
-      // Stop the counter when the deal has expired
       if (diff <= 0) {
-        clearInterval(counter);
+        setNumberOfDays(0);
+        setNumberOfHours(0);
+        setNumberOfMinutes(0);
+        setNumberOfSeconds(0);
+        return false;
       }
 
-      // Extract days, hours, minutes, and seconds from the difference
       setNumberOfDays(Math.floor(diff / (1000 * 60 * 60 * 24)));
       setNumberOfHours(
         Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
       );
       setNumberOfMinutes(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)));
       setNumberOfSeconds(Math.floor((diff % (1000 * 60)) / 1000));
+      return true;
+    };
+
+    // تحديث فوري عند التحميل بدون انتظار أول ثانية
+    const hasRemainingTime = updateTimer();
+    if (!hasRemainingTime) return;
+
+    const counter = setInterval(() => {
+      const stillRunning = updateTimer();
+      if (!stillRunning) {
+        clearInterval(counter);
+      }
     }, 1000);
-  }, [numberOfSeconds]);
+
+    return () => clearInterval(counter);
+  }, []);
 
   return (
     <div className="deals_section">

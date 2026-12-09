@@ -4,12 +4,11 @@ import "./index.css";
 import "./animations/custom-animation.css";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
-import FavoriteProvider from "./Context/favoriteMenuContext.jsx";
-import CartMenuProvider from "./Context/CartMenuContext.jsx";
-import Notification_provider from "./Context/NotificationProvider.jsx";
-import Categories_provider from "./Context/CategoriesProvider.jsx";
+import FavoriteProvider from "./Context/FavoriteMenuProvider.jsx";
+import CartMenuProvider from "./Context/CartMenuProvider.jsx";
 import Auth_provider from "./Context/AuthProvider.jsx";
 import QuickViewPopupsProvider from "./Context/QuickViewPopupsProvider.jsx";
+import NotificationProvider from "./Context/NotificationProvider.jsx";
 // import { seedAllData } from "./services/seedData.js";
 
 // seedAllData()
@@ -20,13 +19,11 @@ createRoot(document.getElementById("root")).render(
       <Auth_provider>
         <QuickViewPopupsProvider>
           <CartMenuProvider>
-            <Notification_provider>
+            <NotificationProvider>
               <FavoriteProvider>
-                <Categories_provider>
-                  <App />
-                </Categories_provider>
+                <App />
               </FavoriteProvider>
-            </Notification_provider>
+            </NotificationProvider>
           </CartMenuProvider>
         </QuickViewPopupsProvider>
       </Auth_provider>

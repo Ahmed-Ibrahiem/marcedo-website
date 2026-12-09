@@ -22,15 +22,15 @@ import ProductDetailsPage from "./Pages/product-details/ProductDetailsPage.jsx";
 import NewProductForm from "./Pages/Admin/product-form-components/NewProductForm.jsx";
 import QuickViewPopup from "./Components/layout/quick-view/QuickViewPopup.jsx";
 import CategoriesPage from "./Pages/categories-page/CategoriesPage.jsx";
-import { use_auth_context } from "./Context/AuthProvider.jsx";
+import { useAuthContext } from "./Context/AuthContext.js";
 import LoadingScreen from "./Components/ui/Loading/LoadingScreen.jsx";
 import UserProfilePopup from "./Components/layout/user-profile/UserProfilePopup.jsx";
-import CategoriesProvider from "./Pages/categories-page/context/CategoriesContext.jsx";
 import Checkout_provider from "./Context/CheckoutProvider.jsx";
 import OrderDetails from "./Pages/Admin/OrderDetails.jsx";
+import CategoriesProvider from "./Pages/categories-page/context/CategoriesProvicer.jsx";
 
 const App = () => {
-  const { is_loading } = use_auth_context();
+  const { is_loading } = useAuthContext();
 
   if (is_loading) {
     return <LoadingScreen />;
@@ -39,8 +39,6 @@ const App = () => {
   return (
     <div className="app">
       <ToastContainer position="top-right" autoClose={3000} />
-
-      {/* cover the Header And SearchOverlay By SearchProvider context  */}
 
       <Custom_message_toast />
       <QuickViewPopup />

@@ -1,12 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   getProductReviews,
   getProductRatings,
 } from "../services/productDetailsServices";
+import { ReviewsContext } from "./ReviewsContext";
 
-const reviewsContext = createContext(null);
-
-const Reviews_Provider = ({ productData, children }) => {
+const ReviewsProvider = ({ productData, children }) => {
   const [productReviews, setProductReviews] = useState(null);
   const [productRatings, setProductRatings] = useState(null);
 
@@ -35,17 +34,8 @@ const Reviews_Provider = ({ productData, children }) => {
   };
 
   return (
-    <reviewsContext.Provider value={value}>{children}</reviewsContext.Provider>
+    <ReviewsContext.Provider value={value}>{children}</ReviewsContext.Provider>
   );
 };
 
-export const useReviewsContext = () => {
-  const context = reviewsContext;
-  if (!context) {
-    throw new Error("reviewsContext context must culled in Reviews Provider");
-  }
-
-  return useContext(context);
-};
-
-export default Reviews_Provider;
+export default ReviewsProvider;

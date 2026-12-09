@@ -1,10 +1,10 @@
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
+import {useCheckoutContext } from "../../../Context/CheckoutContext";
 import style from "../Css/Address_box.module.css";
 
 const Save_to_next = () => {
   const {
     payment_form: { register },
-  } = use_checkout_context();
+  } = useCheckoutContext();
 
   return (
     <div className={style.save_to_next}>

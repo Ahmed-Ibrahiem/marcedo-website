@@ -3,7 +3,7 @@ import { AiOutlineQuestionCircle } from "react-icons/ai";
 import { MdMessage } from "react-icons/md";
 import React from "react";
 
-const SocialMediaActions = ({ colors }) => {
+const SocialMediaActions = () => {
   return (
     <div className="text-xs! sm:text-sm! font-bold flex-start gap-2.5 sm:gap-7.5">
       <a href="##" className="flex items-center gap-1 hover:text-orange!">

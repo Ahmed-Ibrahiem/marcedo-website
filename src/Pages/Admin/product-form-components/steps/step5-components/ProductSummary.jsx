@@ -1,12 +1,8 @@
-import React, { useEffect, useRef, useState, memo } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { getCategoryPath } from "../../../../../services/CategoriesServices";
 import { FaAngleRight, FaPencil } from "react-icons/fa6";
-import {
-  getBrandName,
-  getBrandNameByBrandId,
-} from "../../../../../services/BrandsServices";
-import { FaEdit } from "react-icons/fa";
+import { getBrandNameByBrandId } from "../../../../../services/BrandsServices";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
@@ -37,7 +33,9 @@ const ProductSummary = ({ setCurrentStep }) => {
         setCategoryPath(path);
         const brand = await getBrandNameByBrandId(brand_id);
         setBrandName(brand);
-      } catch (errors) {}
+      } catch (errors) {
+        console.error(errors);
+      }
     };
 
     getCategory();

@@ -1,4 +1,4 @@
-import React, { useEffect, memo } from "react";
+import React, { useEffect } from "react";
 import DropDownList from "../../../components/DropDownList";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
 
@@ -20,7 +20,7 @@ const ProductLevelShipping = () => {
     if (shippingType === "Express Shipping") days = { from: 1, to: 2 };
 
     setValue("estimated_delivery_days", days);
-  }, [shippingType]);
+  }, [shippingType, setValue]);
   return (
     <div className="w-full bg-white grow flex-start-col gap-2.5 rounded-sm shadow-sm  p-2.5">
       <h1 className="font-semibold">Inventory (Product-level)</h1>

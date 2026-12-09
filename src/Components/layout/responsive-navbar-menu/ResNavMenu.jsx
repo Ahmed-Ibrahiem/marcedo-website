@@ -2,30 +2,15 @@ import { Link, useLocation } from "react-router-dom";
 import Auth_menu_btn from "../../ui/auth-menu-btn/Auth_menu_btn";
 import CartAndFavoriteBtns from "../../ui/cart-and-fevorite-btns/CartAndFavoriteBtns";
 import React from "react";
-const nav_bar_data = [
-  {
-    title: "Home",
-    url: ["/home" , "/product_detials"],
-  },
-  {
-    title: "Shop",
-    url: ["/shop", "/categories"],
-  },
-  {
-    title: "Contact",
-    url: ["/contact-us"],
-  },
-  {
-    title: "About",
-    url: ["/about-us"],
-  },
-];
+import { nav_bar_data } from "../../../data/data";
 
-const ResNavMenu = ({ isresNavMenuActive, menu, setMenu }) => {
+const ResNavMenu = ({ isresNavMenuActive, setMenu }) => {
   const location = useLocation();
 
   const isActive = (paths) =>
-    paths.some((path) => location.pathname.startsWith(path));
+    paths.includes("/home") && location.pathname === "/"
+      ? true
+      : paths.some((path) => location.pathname.startsWith(path));
 
   return (
     <div

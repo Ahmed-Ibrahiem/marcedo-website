@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import "./Header.css";
-import { assets } from "../../../assets/assets";
 import ResNavMenu from "../responsive-navbar-menu/ResNavMenu";
 import CartAndFavoriteBtns from "../../ui/cart-and-fevorite-btns/CartAndFavoriteBtns";
 import Logo from "../../ui/Logo/Logo";

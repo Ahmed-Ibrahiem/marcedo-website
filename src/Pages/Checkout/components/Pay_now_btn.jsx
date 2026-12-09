@@ -1,11 +1,11 @@
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 
 const Pay_now_btn = () => {
   const {
     payment_form: {
       formState: { isValid, isSubmitting },
     },
-  } = use_checkout_context();
+  } = useCheckoutContext();
 
   return (
     <button

@@ -1,14 +1,12 @@
 import { FaXmark } from "react-icons/fa6";
 import styles from "./userProfile.module.css";
-import { use_auth_context } from "../../../Context/AuthProvider";
-import { getUserById } from "../../../services/usersServices";
 import { FaRegUser, FaSignOutAlt } from "react-icons/fa";
 import { logOut } from "../../../services/authServices";
 import { useNavigate } from "react-router-dom";
+import { useAuthContext } from "../../../Context/AuthContext";
 
 const UserProfilePopup = () => {
-  const { profileOpen, setProfileOpen, set_auth_open, user } =
-    use_auth_context();
+  const { profileOpen, setProfileOpen, user } = useAuthContext();
   const navigate = useNavigate();
 
   if (user)

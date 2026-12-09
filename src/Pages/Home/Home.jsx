@@ -9,6 +9,7 @@ import PopularCategories from "../../Components/home/popular-categories/PopularC
 import PreOrder from "../../Components/home/pre-order/PreOrder";
 import Testimonials from "../../Components/home/Testimonials/Testimonials";
 import { getBestSellerProducts } from "../../services/ProductsServices";
+import ErrorPage from "../../Components/ui/ErrorPage";
 
 const Home = () => {
   const [bestSellerProducts, setBestSellerProducts] = useState(null);
@@ -16,26 +17,41 @@ const Home = () => {
   const [isError, setIsError] = useState(false);
 
   useEffect(() => {
+    let ignore = false;
+
     const fetchData = async () => {
       try {
         setIsLoading(true);
+        setIsError(false);
         const data = await getBestSellerProducts();
-        if (data) {
+        if (!ignore && data) {
           setBestSellerProducts(data);
         }
       } catch (error) {
-        console.log(error);
-        setIsError(true);
+        if (!ignore) {
+          console.error(error);
+          setIsError(true);
+        }
       } finally {
-        setIsLoading(false);
+        if (!ignore) {
+          setIsLoading(false);
+        }
       }
     };
+
     fetchData();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0 });
   }, []);
+  if (isError) {
+    return <ErrorPage />;
+  }
 
   return (
     <div className="Home_page">
@@ -43,10 +59,16 @@ const Home = () => {
       <PopularCategories />
       <Deals />
       <PreOrder />
-      <BestSeller bestSellerProducts={bestSellerProducts} />
+      <BestSeller
+        bestSellerProducts={bestSellerProducts}
+        isLoading={isLoading}
+      />
       <Brands />
       <Collection />
-      <FeaturedProducts bestSellerProducts={bestSellerProducts} />
+      <FeaturedProducts
+        bestSellerProducts={bestSellerProducts}
+        isLoading={isLoading}
+      />
       <Testimonials />
     </div>
   );

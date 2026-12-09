@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MdOutlineStar } from "react-icons/md";
 import { IoMdCheckboxOutline } from "react-icons/io";
 import { MdOutlineInbox } from "react-icons/md";

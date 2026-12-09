@@ -1,5 +1,4 @@
-import { assets } from "../../../assets/assets";
-import { use_notification_context } from "../../../Context/NotificationProvider";
+import { useNotificationContext } from "../../../Context/NotificationContext";
 import "./Brands.css";
 import { motion } from "framer-motion";
 
@@ -25,7 +24,7 @@ const cardVariants = {
 };
 
 const Brands = () => {
-  const { add_message } = use_notification_context();
+  const { add_message } = useNotificationContext();
 
   return (
     <motion.div

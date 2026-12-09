@@ -1,10 +1,10 @@
 import Form_errors_message from "../../../Components/ui/Errors/Form_errors_message";
-import { use_checkout_context } from "../../../Context/CheckoutProvider";
+import { useCheckoutContext } from "../../../Context/CheckoutContext";
 import style from "../Css/Address_box.module.css";
 
 const Location_details = () => {
   // Get the payment form instance from checkout context
-  const { payment_form } = use_checkout_context();
+  const { payment_form } = useCheckoutContext();
 
   // Destructure register and errors from the form
   const {

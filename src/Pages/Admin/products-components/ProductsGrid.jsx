@@ -1,12 +1,6 @@
-import React, { useEffect, useState, memo } from "react";
-import ProductCard from "../../../Components/product/product-item/ProductCard";
-import {
-  getProductBrands,
-  getProductCategories,
-  getProductStock,
-} from "../../../services/productDetailsServices";
+import React from "react";
 import ProductCardAdmin from "./ProductCardAdmin";
-import { useProductsTableControlContext } from "../context/ProductsTableControl";
+import { useProductsTableControlContext } from "../context/ProductsTableContext";
 
 const ProductsGrid = ({ productsData }) => {
   const { selectedAllProducts, setSelectedAllProducts, productsInfoMap } =
