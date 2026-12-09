@@ -5,7 +5,7 @@ import LoadingScreen from "../../components/ui/loading/LoadingScreen";
 import CategoriesSideBar from "./components/categories-side-bar/CategoriesSideBar";
 import CategoriesContent from "./components/categories-content/CategoriesContent";
 import { FaBoxOpen } from "react-icons/fa6";
-import { useCategoriesContext } from "./Context/CategoriesContext";
+import { useCategoriesContext } from "./context/CategoriesContext";
 
 const CategoriesPage = () => {
   const { isLoading, isError, categoriesPageInfo } = useCategoriesContext();

@@ -4,7 +4,7 @@ import PriceSection from "./PriceSection";
 import React from "react";
 import { FaXmark } from "react-icons/fa6";
 import StockSection from "../categories-content/StockSection";
-import { useCategoriesContext } from "../../Context/CategoriesContext";
+import { useCategoriesContext } from "../../context/CategoriesContext";
 import BrandSection from "./BrandSection";
 
 const CategoriesSideBar = () => {

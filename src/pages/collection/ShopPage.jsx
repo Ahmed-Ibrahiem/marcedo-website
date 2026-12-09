@@ -3,7 +3,7 @@ import style from "./ShopPage.module.css";
 import Bubbles from "../../components/ui/bubbles/Bubbles";
 import { Collections_grid } from "./components/CollectionsGrid";
 import { useLayoutEffect } from "react";
-import PaginationProvider from "../../Context/PaginationProvider";
+import PaginationProvider from "../../context/PaginationProvider";
 
 const Shop_page = () => {
   useLayoutEffect(() => {

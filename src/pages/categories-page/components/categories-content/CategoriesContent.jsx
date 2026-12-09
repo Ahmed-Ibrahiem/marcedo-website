@@ -3,7 +3,7 @@ import CategoriesHead from "./CategoriesHead";
 import ProductsGridOfCategories from "../ProductsGridOfCategories";
 import PaginationBtns from "./PaginationBtns";
 import { sortProducts } from "../../../../services/CategoriesPageServices";
-import { useCategoriesContext } from "../../Context/CategoriesContext";
+import { useCategoriesContext } from "../../context/CategoriesContext";
 
 const CategoriesContent = () => {
   const { filteredProducts, setActiveFilters, categoriesPageInfo } =

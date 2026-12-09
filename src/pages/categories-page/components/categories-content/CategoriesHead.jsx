@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { display_image } from "../../../../assets/assets";
 import { FaFilter } from "react-icons/fa6";
-import { useCategoriesContext } from "../../Context/CategoriesContext";
+import { useCategoriesContext } from "../../context/CategoriesContext";
 
 const CategoriesHead = ({
   gridMode,

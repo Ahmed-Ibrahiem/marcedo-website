@@ -1,4 +1,4 @@
-import ReviewsUIProvider from "../../Context/ReviewsUIProvider";
+import ReviewsUIProvider from "../../context/ReviewsUIProvider";
 import FeaturesSection from "./components/FeaturesSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ProductDetails from "./ProductDetails";
@@ -10,8 +10,8 @@ import RecommendedProducts from "./components/RecommendedProducts";
 import { getProductBySlug } from "../../services/ProductsServices.js";
 import { Link, useParams } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
-import ProductDetailsProvider from "../../Context/ProductDetailsProvider.jsx";
-import ReviewsProvider from "../../Context/ReviewsProvider.jsx";
+import ProductDetailsProvider from "../../context/ProductDetailsProvider.jsx";
+import ReviewsProvider from "../../context/ReviewsProvider.jsx";
 
 const ProductDetailsPage = () => {
   const [productData, setProductData] = useState(null);

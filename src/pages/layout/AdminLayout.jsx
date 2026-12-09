@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import AdminHeader from "../admin/AdminHeader";
 import { Outlet, useNavigate } from "react-router-dom";
-import ProductsTableControl from "../admin/Context/ProductsTableControl";
+import ProductsTableControl from "../admin/context/ProductsTableControl";
 import AdminSidebar from "../admin/AdminSidebar";
 import { useAuthContext } from "@/context/AuthContext";
 
