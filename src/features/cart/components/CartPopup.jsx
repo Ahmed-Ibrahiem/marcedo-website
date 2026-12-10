@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import ItemOfCart from "./item-of-cart/ItemOfCart";
+import ItemOfCart from "./ItemOfCart";
 import { FaXmark } from "react-icons/fa6";
-import { useCartContext } from "@/context/CartMenuContext";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 const Cart_popup = () => {
   const { isOpenCart, cartItemsData, setIsOpenCart, SubtotalItemsPrice } =

@@ -1,5 +1,5 @@
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 import { useState } from "react";
-import { useCartContext } from "../../../context/CartMenuContext";
 import { FaMinus, FaPlus, FaTrashAlt } from "react-icons/fa";
 import Skeleton from "react-loading-skeleton";
 

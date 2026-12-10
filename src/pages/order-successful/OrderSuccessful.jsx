@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { FaCheck, FaClock, FaLocationDot, FaStore } from "react-icons/fa6";
-import { useCartContext } from "../../context/CartMenuContext";
 import { getOrderById } from "../../services/OrderServices";
 import SummaryOrders from "./SummaryOrders";
 import OrderItems from "./OrderItems";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 // Page displayed after a successful order placement
 const OrderSuccessful = () => {

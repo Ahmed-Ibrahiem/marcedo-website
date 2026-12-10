@@ -1,4 +1,4 @@
-import Cart_popup from "@/components/cart/CartPopup";
+import Cart_popup from "@/features/cart/components/CartPopup";
 import QuickViewPopup from "@/components/layout/quick-view/QuickViewPopup";
 import UserProfilePopup from "@/components/layout/user-profile/UserProfilePopup";
 import Custom_message_toast from "@/components/ui/coming-soon/CustomMessageToast";

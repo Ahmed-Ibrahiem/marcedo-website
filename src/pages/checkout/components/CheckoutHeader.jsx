@@ -1,4 +1,4 @@
-import { useCartContext } from "@/context/CartMenuContext";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 import Logo from "../../../components/ui/logo/Logo";
 import { FaBagShopping } from "react-icons/fa6";
 

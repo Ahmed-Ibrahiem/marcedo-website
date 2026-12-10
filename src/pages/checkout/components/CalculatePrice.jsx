@@ -4,8 +4,8 @@ import {
   address_15_shopping_cost,
   address_20_shopping_cost,
 } from "../../../assets/assets";
-import { useCartContext } from "@/context/CartMenuContext";
 import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 const DEFAULT_SHIPPING = "enter your shipping address";
 

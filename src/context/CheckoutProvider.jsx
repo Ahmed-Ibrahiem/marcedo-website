@@ -6,8 +6,8 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "./AuthContext";
 import { addNewOrder } from "../services/OrderServices";
-import { useCartContext } from "@/context/CartMenuContext";
 import { CheckoutContext } from "@/context/CheckoutContext";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 /**
  * Payment form validation schema using Yup

@@ -7,7 +7,7 @@ import UserItemsView from "./components/UserItemsView";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { useCheckoutContext } from "@/context/CheckoutContext";
-import { useCartContext } from "@/context/CartMenuContext";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 const Checkout_page = () => {
   const { payment_form, onSubmit } = useCheckoutContext();

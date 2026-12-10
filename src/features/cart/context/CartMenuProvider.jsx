@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { UpdateCartItemsStorage } from "../services/UpdateLocalStorage";
 import { toast } from "react-toastify";
-import { CartContext } from "@/context/CartMenuContext";
+import { CartContext } from "@/features/cart/context/CartMenuContext";
+import { UpdateCartItemsStorage } from "@/services/UpdateLocalStorage";
 
 const CartMenuProvider = ({ children }) => {
   // Set initialvalue to favoriteItems

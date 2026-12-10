@@ -3,8 +3,8 @@ import { getProductVariants } from "../services/ProductDetailsServices";
 import { toast } from "react-toastify";
 import Success_Toast from "../components/ui/confirm-message/SuccessToast";
 import useProductVariants from "../hooks/useProductVariants";
-import { useCartContext } from "@/context/CartMenuContext";
 import { ProductDetailsContext } from "@/context/ProductDetailsContext";
+import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 const ProductDetailsProvider = ({ productData, children }) => {
   const [selectedCount, setSelectedCount] = useState(1);
