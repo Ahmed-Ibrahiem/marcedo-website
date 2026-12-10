@@ -10,7 +10,7 @@ import { getCategoryBySlug } from "./CategoriesServices";
 import {
   getProductsByBrand,
   getProductsByCategories,
-} from "./ProductsServices";
+} from "../features/products/services/ProductsServices";
 import { db } from "../lib/FirestoreConfig";
 import { getBrandNameBySlug } from "./BrandsServices";
 

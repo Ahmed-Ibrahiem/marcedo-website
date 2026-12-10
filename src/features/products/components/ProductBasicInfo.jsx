@@ -6,7 +6,7 @@ import {
   getProductCategories,
   getProductDetails,
   getProductRatings,
-} from "../../../services/ProductDetailsServices";
+} from "../services/ProductDetailsServices";
 
 const ProductBasicInfo = ({ productData }) => {
   const [details, setDetails] = useState(null);

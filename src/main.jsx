@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import "./animations/custom-animation.css";
 import { BrowserRouter } from "react-router-dom";
-import QuickViewPopupsProvider from "@/context/QuickViewPopupsProvider";
+import QuickViewPopupsProvider from "@/features/products/context/QuickViewPopupsProvider";
 import NotificationProvider from "@/context/NotificationProvider";
 import App from "@/App";
 import FavoriteProvider from "@/features/favorites/context/FavoriteMenuProvider";

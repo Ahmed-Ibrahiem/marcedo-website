@@ -8,7 +8,7 @@ import HeroSection from "../../components/home/hero-section/HeroSection";
 import PopularCategories from "../../components/home/popular-categories/PopularCategories";
 import PreOrder from "../../components/home/pre-order/PreOrder";
 import Testimonials from "../../components/home/testimonials/Testimonials";
-import { getBestSellerProducts } from "../../services/ProductsServices";
+import { getBestSellerProducts } from "../../features/products/services/ProductsServices";
 import ErrorPage from "../../components/ui/ErrorPage";
 
 const Home = () => {

@@ -7,7 +7,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../../../../lib/FirestoreConfig";
 import { getCategoriesByIds } from "../../../../services/CategoriesServices";
-import { getProductsByIdsGroup } from "../../../../services/ProductsServices";
+import { getProductsByIdsGroup } from "../../../../features/products/services/ProductsServices";
 
 /**
  * Fetches a product's data from all its Firestore collections and

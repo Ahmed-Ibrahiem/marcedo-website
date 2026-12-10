@@ -1,16 +1,16 @@
 import ReviewsUIProvider from "../../context/ReviewsUIProvider";
-import FeaturesSection from "./components/FeaturesSection";
+import FeaturesSection from "../../features/products/components/FeaturesSection";
 import ReviewsSection from "./components/ReviewsSection";
 import ProductDetails from "./ProductDetails";
-import ProductInfo from "./ProductInfo";
-import ProductMedia from "./ProductMedia";
+import ProductInfo from "../../features/products/components/ProductInfo";
+import ProductMedia from "../../features/products/components/ProductMedia";
 import { useEffect, useLayoutEffect, useState } from "react";
 import CreateReviewForm from "./components/CreateReviewForm";
-import RecommendedProducts from "./components/RecommendedProducts";
-import { getProductBySlug } from "../../services/ProductsServices.js";
+import RecommendedProducts from "../../features/products/components/RecommendedProducts";
+import { getProductBySlug } from "../../features/products/services/ProductsServices.js";
 import { Link, useParams } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
-import ProductDetailsProvider from "../../context/ProductDetailsProvider.jsx";
+import ProductDetailsProvider from "../../features/products/context/ProductDetailsProvider.jsx";
 import ReviewsProvider from "../../context/ReviewsProvider.jsx";
 
 const ProductDetailsPage = () => {

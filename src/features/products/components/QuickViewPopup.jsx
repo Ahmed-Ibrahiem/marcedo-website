@@ -1,17 +1,17 @@
 import { useEffect, useReducer, useState } from "react";
-import CreateStarsOfRating from "../../product/create-stars-of-rating/CreateStarsOfRating";
+import CreateStarsOfRating from "../../../components/ui/CreateStarsOfRating";
 import { FaMinus, FaPlus, FaXmark } from "react-icons/fa6";
 import {
   getProductBrands,
   getProductCategories,
   getProductVariants,
-} from "../../../services/ProductDetailsServices";
+} from "@/features/products/services/ProductDetailsServices";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import useProductVariants from "../../../hooks/useProductVariants";
-import { useQuickViewPopupContext } from "@/context/QuickViewPopupsContext";
-import ProductVariants from "@/pages/product-details/components/ProductVariants";
+import { useQuickViewPopupContext } from "@/features/products/context/QuickViewPopupsContext";
+import ProductVariants from "@/features/products/components/ProductVariants";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import useProductVariants from "@/features/products/hooks/useProductVariants";
 
 const initialInfo = {
   proCategories: undefined,

@@ -1,5 +1,5 @@
 import Cart_popup from "@/features/cart/components/CartPopup";
-import QuickViewPopup from "@/components/layout/quick-view/QuickViewPopup";
+import QuickViewPopup from "@/features/products/components/QuickViewPopup";
 import UserProfilePopup from "@/features/auth/components/UserProfilePopup";
 import Custom_message_toast from "@/components/ui/coming-soon/CustomMessageToast";
 import LoadingScreen from "@/components/ui/loading/LoadingScreen";

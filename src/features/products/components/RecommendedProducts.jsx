@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import CustomSwiper from "../../../components/home/custom-swiper/CustomSwiper";
 import { SwiperSlide } from "swiper/react";
-import { getRelatedProducts } from "../../../services/ProductDetailsServices";
-import ProductCard from "../../../components/product/product-item/ProductCard";
+import { getRelatedProducts } from "../services/ProductDetailsServices";
+import ProductCard from "./ProductCard";
 
 const RecommendedProducts = ({ productData }) => {
   const [relatedProducts, setRelatedProducts] = useState(null);

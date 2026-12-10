@@ -1,6 +1,6 @@
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 import React, { useEffect, useRef, useState } from "react";
-import { getProductsByName } from "../../../services/ProductsServices";
+import { getProductsByName } from "../../../features/products/services/ProductsServices";
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";

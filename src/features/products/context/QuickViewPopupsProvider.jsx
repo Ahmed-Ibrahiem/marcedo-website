@@ -1,4 +1,4 @@
-import { QuickViewPopupContext } from "@/context/QuickViewPopupsContext";
+import { QuickViewPopupContext } from "@/features/products/context/QuickViewPopupsContext";
 import { useState } from "react";
 
 const QuickViewPopupsProvider = ({ children }) => {

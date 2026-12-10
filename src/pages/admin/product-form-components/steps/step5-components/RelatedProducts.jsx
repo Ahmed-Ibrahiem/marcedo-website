@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
-import { getProductsByCategories } from "../../../../../services/ProductsServices";
+import { getProductsByCategories } from "../../../../../features/products/services/ProductsServices";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import {
   getProductReviews,
   getProductRatings,
-} from "../services/ProductDetailsServices";
+} from "../features/products/services/ProductDetailsServices";
 import { ReviewsContext } from "@/context/ReviewsContext";
 
 const ReviewsProvider = ({ productData, children }) => {

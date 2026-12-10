@@ -2,7 +2,7 @@ import { IoTrashOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { MdOutlineCalendarMonth } from "react-icons/md";
 import { formate_date } from "../../../utils/FormatDate";
-import { useQuickViewPopupContext } from "@/context/QuickViewPopupsContext";
+import { useQuickViewPopupContext } from "@/features/products/context/QuickViewPopupsContext";
 import { useFavoriteContext } from "@/features/favorites/context/FavoriteMenuContext";
 
 const FavoriteItem = ({ productData }) => {

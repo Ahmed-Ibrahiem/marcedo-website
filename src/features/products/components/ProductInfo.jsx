@@ -1,12 +1,11 @@
+import { useProductDetailsContext } from "@/features/products/context/ProductDetailsContext";
+import OurFeatures from "@/features/products/components/OurFeatures";
+import ProductActions from "@/features/products/components/ProductActions";
+import ProductBasicInfo from "@/features/products/components/ProductBasicInfo";
+import ProductShipping from "@/features/products/components/ProductShipping";
+import ProductVariants from "@/features/products/components/ProductVariants";
+import SocialMediaActions from "@/features/products/components/SocialMediaActions";
 import React from "react";
-
-import SocialMediaActions from "./components/SocialMediaActions";
-import ProductBasicInfo from "./components/ProductBasicInfo";
-import OurFeatures from "./components/OurFeatures";
-import ProductVariants from "./components/ProductVariants";
-import ProductShipping from "./components/ProductShipping";
-import ProductActions from "./components/ProductActions";
-import { useProductDetailsContext } from "../../context/ProductDetailsContext";
 
 const ProductInfo = ({ productData }) => {
   const {

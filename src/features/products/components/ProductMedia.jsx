@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import CustomSwiper from "../../components/home/custom-swiper/CustomSwiper";
+import CustomSwiper from "../../../components/home/custom-swiper/CustomSwiper";
 import { SwiperSlide } from "swiper/react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { getProductMedia } from "../../services/ProductDetailsServices";
+import { getProductMedia } from "../services/ProductDetailsServices";
 const ProductMedia = ({ productData }) => {
   const [mainIndex, setMainIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(true);

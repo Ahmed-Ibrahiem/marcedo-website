@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { getProductVariants } from "../services/ProductDetailsServices";
+import { getProductVariants } from "../features/products/services/ProductDetailsServices";
 import { toast } from "react-toastify";
 import Success_Toast from "../components/ui/confirm-message/SuccessToast";
-import useProductVariants from "../hooks/useProductVariants";
-import { ProductDetailsContext } from "@/context/ProductDetailsContext";
+import useProductVariants from "../features/products/hooks/useProductVariants";
+import { ProductDetailsContext } from "@/features/products/context/ProductDetailsContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 const ProductDetailsProvider = ({ productData, children }) => {

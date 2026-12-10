@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getProductDetails } from "../../services/ProductDetailsServices";
+import { getProductDetails } from "../../features/products/services/ProductDetailsServices";
 
 const ProductDetails = ({ productData }) => {
   const [currentContent, setCurrentContent] = useState("description");

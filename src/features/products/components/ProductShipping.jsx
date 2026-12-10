@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { LiaShippingFastSolid } from "react-icons/lia";
 import { TbPackage } from "react-icons/tb";
-import { getProductShipping } from "../../../services/ProductDetailsServices";
+import { getProductShipping } from "../services/ProductDetailsServices";
 
 const ProductShipping = ({ productData }) => {
   const [shippingInfo, setShippingInfo] = useState(null);

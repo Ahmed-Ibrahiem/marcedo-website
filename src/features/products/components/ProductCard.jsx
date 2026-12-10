@@ -5,12 +5,12 @@ import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { FaXmark } from "react-icons/fa6";
-import { getProductVariants } from "../../../services/ProductDetailsServices";
-import DropList from "../../ui/DropList";
+import { getProductVariants } from "../services/ProductDetailsServices";
+import DropList from "../../../components/ui/DropList";
 import useOutsideClick from "../../../hooks/useOutsideClick";
-import useProductVariants from "../../../hooks/useProductVariants";
-import { useFavoriteContext } from "../../../features/favorites/context/FavoriteMenuContext";
-import { useQuickViewPopupContext } from "../../../context/QuickViewPopupsContext";
+import useProductVariants from "../hooks/useProductVariants";
+import { useFavoriteContext } from "../../favorites/context/FavoriteMenuContext";
+import { useQuickViewPopupContext } from "../context/QuickViewPopupsContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 const ProductCard = ({ product, cardHeight }) => {

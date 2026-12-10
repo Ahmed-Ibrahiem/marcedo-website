@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
-import ProductCard from "../../product/product-item/ProductCard";
-import SkeletonCard from "../../product/product-item/SkeletonCard";
+import ProductCard from "../../../features/products/components/ProductCard";
+import SkeletonCard from "../../../features/products/components/SkeletonCard";
 import { useNavigate } from "react-router-dom";
 
 const containerVariants = {
