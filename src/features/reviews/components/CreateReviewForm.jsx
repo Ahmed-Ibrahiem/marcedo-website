@@ -1,11 +1,11 @@
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import ReviewStepOne from "./ReviewStepOne";
-import ReviewStepTwo from "./ReviewStepTwo";
-import ReviewStepThree from "./ReviewStepThree";
-import ReviewStepFour from "./ReviewStepFour";
-import ReviewStepFive from "./ReviewStepFive";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
+import ReviewStepOne from "@/features/reviews/components/ReviewStepOne";
+import ReviewStepTwo from "@/features/reviews/components/ReviewStepTwo";
+import ReviewStepThree from "@/features/reviews/components/ReviewStepThree";
+import ReviewStepFour from "@/features/reviews/components/ReviewStepFour";
+import ReviewStepFive from "@/features/reviews/components/ReviewStepFive";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 
 const CreateReviewForm = () => {
   const { currentStep, isOpenReviewForm } = useReviewsUIContext();

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { FaStar, FaXmark } from "react-icons/fa6";
 import { motion } from "framer-motion";
-import { useReviewsContext } from "../../../context/ReviewsContext";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
+import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 
 const ReviewStepOne = () => {
   const { productData } = useReviewsContext();

@@ -1,5 +1,5 @@
 import { FaArrowLeft } from "react-icons/fa6";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 
 const ReviewStepThree = () => {
   const { setCurrentStep } = useReviewsUIContext();

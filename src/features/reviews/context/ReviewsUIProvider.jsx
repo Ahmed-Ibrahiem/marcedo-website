@@ -1,4 +1,4 @@
-import { ReviewsUIContext } from "@/context/ReviewsUIContext";
+import { ReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 import { useState } from "react";
 
 const ReviewsUIProvider = ({ children }) => {

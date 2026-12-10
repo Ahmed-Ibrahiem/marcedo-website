@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import {
   getProductReviews,
   getProductRatings,
-} from "../features/products/services/ProductDetailsServices";
-import { ReviewsContext } from "@/context/ReviewsContext";
+} from "@/features/products/services/ProductDetailsServices";
+import { ReviewsContext } from "@/features/reviews/context/ReviewsContext";
 
 const ReviewsProvider = ({ productData, children }) => {
   const [productReviews, setProductReviews] = useState(null);

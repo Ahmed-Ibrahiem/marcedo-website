@@ -1,6 +1,6 @@
 import React from "react";
 import ReviewsGrid from "./ReviewsGrid";
-import { useReviewsContext } from "../../../context/ReviewsContext";
+import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
 
 const ReviewsContainer = () => {
   const { productReviews } = useReviewsContext();

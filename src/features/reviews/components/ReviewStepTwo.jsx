@@ -1,6 +1,6 @@
 import { FaArrowLeft, FaStar } from "react-icons/fa6";
-import { useReviewsContext } from "../../../context/ReviewsContext";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
+import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 
 const ReviewStepTwo = () => {
   const { productData } = useReviewsContext();

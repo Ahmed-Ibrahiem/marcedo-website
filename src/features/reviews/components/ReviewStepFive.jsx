@@ -1,5 +1,5 @@
 import { FiCheck } from "react-icons/fi";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 
 const ReviewStepFive = () => {
   const { setUserRated, setCurrentStep, setIsUserRated, setIsOpenReviewForm } =

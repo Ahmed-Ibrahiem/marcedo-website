@@ -1,17 +1,17 @@
-import ReviewsUIProvider from "../../context/ReviewsUIProvider";
 import FeaturesSection from "../../features/products/components/FeaturesSection";
-import ReviewsSection from "./components/ReviewsSection";
-import ProductDetails from "./ProductDetails";
+import ReviewsSection from "../../features/reviews/components/ReviewsSection";
+import ProductDetails from "../../features/products/components/ProductDetails";
 import ProductInfo from "../../features/products/components/ProductInfo";
 import ProductMedia from "../../features/products/components/ProductMedia";
 import { useEffect, useLayoutEffect, useState } from "react";
-import CreateReviewForm from "./components/CreateReviewForm";
+import CreateReviewForm from "../../features/reviews/components/CreateReviewForm";
 import RecommendedProducts from "../../features/products/components/RecommendedProducts";
 import { getProductBySlug } from "../../features/products/services/ProductsServices.js";
 import { Link, useParams } from "react-router-dom";
 import { FaAngleRight } from "react-icons/fa6";
 import ProductDetailsProvider from "../../features/products/context/ProductDetailsProvider.jsx";
-import ReviewsProvider from "../../context/ReviewsProvider.jsx";
+import ReviewsProvider from "@/features/reviews/context/ReviewsProvider";
+import ReviewsUIProvider from "@/features/reviews/context/ReviewsUIProvider";
 
 const ProductDetailsPage = () => {
   const [productData, setProductData] = useState(null);

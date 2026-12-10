@@ -1,6 +1,6 @@
+import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 import { FaStar } from "react-icons/fa";
-import { useReviewsContext } from "../../../context/ReviewsContext";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
 
 const RatingsContainer = () => {
   const { productRatings, productReviews } = useReviewsContext();

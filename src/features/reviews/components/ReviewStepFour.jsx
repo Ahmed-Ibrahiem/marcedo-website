@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { FaAngleRight, FaArrowLeft } from "react-icons/fa6";
 import { FiUpload } from "react-icons/fi";
-import { useReviewsContext } from "../../../context/ReviewsContext";
-import { useReviewsUIContext } from "../../../context/ReviewsUIContext";
+import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
+import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
 
 const ReviewStepFour = () => {
   const { productData } = useReviewsContext();
