@@ -8,7 +8,7 @@ import { signIn } from "../../services/AuthServices";
 import { RiLoader4Line } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/context/AuthContext";
-import { signInSchema } from "@/lib/schema/singInSchema";
+import { signInSchema } from "@/lib/schema/signInSchema";
 
 const SignInForm = ({ formLoading, setFormLoading }) => {
   const [show_password, set_show_password] = useState(false);
