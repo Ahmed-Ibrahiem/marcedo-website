@@ -2,7 +2,7 @@ import { FaHeart } from "react-icons/fa";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import { useCartContext } from "../../../context/CartMenuContext";
-import { useFavoriteContext } from "../../../context/FavoriteMenuContext";
+import { useFavoriteContext } from "../../../features/favorites/context/FavoriteMenuContext";
 import { useProductDetailsContext } from "../../../context/ProductDetailsContext";
 
 const ProductActions = ({ productData }) => {

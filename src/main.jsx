@@ -7,8 +7,8 @@ import Auth_provider from "@/context/AuthProvider";
 import QuickViewPopupsProvider from "@/context/QuickViewPopupsProvider";
 import CartMenuProvider from "@/context/CartMenuProvider";
 import NotificationProvider from "@/context/NotificationProvider";
-import FavoriteProvider from "@/context/FavoriteMenuProvider";
 import App from "@/App";
+import FavoriteProvider from "@/features/favorites/context/FavoriteMenuProvider";
 // import { seedAllData } from "./services/seedData.js";
 
 // seedAllData()

@@ -1,9 +1,9 @@
 import { IoTrashOutline } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { MdOutlineCalendarMonth } from "react-icons/md";
-import { formate_date } from "../../utils/FormatDate";
+import { formate_date } from "../../../utils/FormatDate";
 import { useQuickViewPopupContext } from "@/context/QuickViewPopupsContext";
-import { useFavoriteContext } from "@/context/FavoriteMenuContext";
+import { useFavoriteContext } from "@/features/favorites/context/FavoriteMenuContext";
 
 const FavoriteItem = ({ productData }) => {
   const { setIsQuickViewOpen, setProductData } = useQuickViewPopupContext();

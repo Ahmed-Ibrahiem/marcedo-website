@@ -10,7 +10,7 @@ import { getProductVariants } from "../../../services/ProductDetailsServices";
 import DropList from "../../ui/DropList";
 import useOutsideClick from "../../../hooks/useOutsideClick";
 import useProductVariants from "../../../hooks/useProductVariants";
-import { useFavoriteContext } from "../../../context/FavoriteMenuContext";
+import { useFavoriteContext } from "../../../features/favorites/context/FavoriteMenuContext";
 import { useQuickViewPopupContext } from "../../../context/QuickViewPopupsContext";
 
 const ProductCard = ({ product, cardHeight }) => {
