@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { getUserById } from "../services/UsersServices";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../lib/FirestoreConfig";
 import { AuthContext } from "./AuthContext";
+import { getUserById } from "@/services/UsersServices";
+import { auth } from "@/lib/FirestoreConfig";
 
 function getErrorMessage(code) {
   switch (code) {

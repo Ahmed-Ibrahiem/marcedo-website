@@ -1,4 +1,4 @@
-import { useAuthContext } from "@/context/AuthContext";
+import { useAuthContext } from "@/features/auth/context/AuthContext";
 import React from "react";
 import { FaRegUser } from "react-icons/fa6";
 

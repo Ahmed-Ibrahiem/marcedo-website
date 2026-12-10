@@ -3,7 +3,7 @@ import "./Header.css";
 import ResNavMenu from "../responsive-navbar-menu/ResNavMenu";
 import CartAndFavoriteBtns from "../../ui/cart-and-favorite-btns/CartAndFavoriteBtns";
 import Logo from "../../ui/logo/Logo";
-import Auth_menu_btn from "../../ui/auth-menu-btn/AuthMenuBtn";
+import Auth_menu_btn from "../../../features/auth/components/AuthMenuBtn";
 import NavbarMenu from "../navbar-menu/NavbarMenu";
 import CategoriesMenu from "../header-menus/CategoriesMenu";
 import { motion } from "framer-motion";

@@ -1,10 +1,10 @@
 import Cart_popup from "@/features/cart/components/CartPopup";
 import QuickViewPopup from "@/components/layout/quick-view/QuickViewPopup";
-import UserProfilePopup from "@/components/layout/user-profile/UserProfilePopup";
+import UserProfilePopup from "@/features/auth/components/UserProfilePopup";
 import Custom_message_toast from "@/components/ui/coming-soon/CustomMessageToast";
 import LoadingScreen from "@/components/ui/loading/LoadingScreen";
 import Scroll_button from "@/components/ui/scroll-button/ScrollButton";
-import { useAuthContext } from "@/context/AuthContext";
+import { useAuthContext } from "@/features/auth/context/AuthContext";
 import Checkout_provider from "@/context/CheckoutProvider";
 import AboutUs from "@/pages/about-us-page/AboutUs";
 import Customers from "@/pages/admin/Customers";
@@ -13,7 +13,6 @@ import OrderDetails from "@/pages/admin/OrderDetails";
 import Orders from "@/pages/admin/Orders";
 import NewProductForm from "@/pages/admin/product-form-components/NewProductForm";
 import ProductsAdmin from "@/pages/admin/ProductsAdmin";
-import Auth_popup from "@/pages/auth-popup/AuthPopup";
 import CategoriesPage from "@/pages/categories-page/CategoriesPage";
 import CategoriesProvider from "@/pages/categories-page/context/CategoriesProvider";
 import Checkout_page from "@/pages/checkout/CheckoutPage";
@@ -27,6 +26,7 @@ import ProductDetailsPage from "@/pages/product-details/ProductDetailsPage";
 import WishlistPage from "@/pages/wishlist/WishlistPage";
 import { Route, Routes } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import Auth_popup from "@/features/auth/components/AuthPopup";
 
 const App = () => {
   const { is_loading } = useAuthContext();

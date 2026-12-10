@@ -3,12 +3,12 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import "./animations/custom-animation.css";
 import { BrowserRouter } from "react-router-dom";
-import Auth_provider from "@/context/AuthProvider";
 import QuickViewPopupsProvider from "@/context/QuickViewPopupsProvider";
 import NotificationProvider from "@/context/NotificationProvider";
 import App from "@/App";
 import FavoriteProvider from "@/features/favorites/context/FavoriteMenuProvider";
 import CartMenuProvider from "@/features/cart/context/CartMenuProvider";
+import Auth_provider from "@/features/auth/context/AuthProvider";
 // import { seedAllData } from "./services/seedData.js";
 
 // seedAllData()

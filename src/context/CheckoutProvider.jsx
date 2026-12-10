@@ -4,7 +4,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { useAuthContext } from "./AuthContext";
+import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { addNewOrder } from "../services/OrderServices";
 import { CheckoutContext } from "@/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
