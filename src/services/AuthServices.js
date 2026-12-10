@@ -5,7 +5,7 @@ import {
   serverTimestamp,
   setDoc,
 } from "firebase/firestore";
-import { auth, db } from "./FirestoreConfig";
+import { auth, db } from "../lib/FirestoreConfig";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,

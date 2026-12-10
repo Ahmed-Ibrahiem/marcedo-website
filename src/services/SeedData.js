@@ -1,5 +1,5 @@
 import { collection, doc, writeBatch } from "firebase/firestore";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 import { global_attributes } from "./MockData";
 
 const seedCollection = async (collectionName, data = []) => {

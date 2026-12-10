@@ -1,14 +1,14 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { signUpSchema } from "../../lib/schema/SignUpSchema";
-import Form_errors_message from "../../components/ui/Errors/FormErrorsMessage";
+import Form_errors_message from "../../components/ui/errors/FormErrorsMessage";
 import styles from "./AuthPopup.module.css";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { RiLoader4Line } from "react-icons/ri";
 import { signUP } from "../../services/AuthServices";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/context/AuthContext";
+import { signUpSchema } from "@/lib/schema/signUpSchema";
 
 const SignUpForm = ({ formLoading, setFormLoading }) => {
   const [show_password, set_show_password] = useState(false);

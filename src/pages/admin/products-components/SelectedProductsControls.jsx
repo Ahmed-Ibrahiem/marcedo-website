@@ -1,7 +1,7 @@
 import { useProductsTableControlContext } from "@/pages/admin/context/ProductsTableContext";
 import { FaTrash } from "react-icons/fa";
 
-const SelectedProductsContorls = () => {
+const SelectedProductsControls = () => {
   const { requestDelete, selectedProductsIds } =
     useProductsTableControlContext();
   return (
@@ -47,4 +47,4 @@ before:absolute before:translate-x-[-50%] before:left-[50%] before:w-2.5 before:
 before:bg-gray-200 before:-bottom-1! before:rotate-45 opacity-0 invisible group-hover:visible
 `;
 
-export default SelectedProductsContorls;
+export default SelectedProductsControls;

@@ -1,5 +1,5 @@
 import { useCheckoutContext } from "@/context/CheckoutContext";
-import Form_errors_message from "../../../components/ui/Errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
 import style from "../css/AddressBox.module.css";
 
 const FullName = () => {

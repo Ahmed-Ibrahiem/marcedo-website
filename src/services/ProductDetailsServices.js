@@ -6,7 +6,7 @@ import {
   query,
   where,
 } from "firebase/firestore";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 
 export const getProductMedia = async (product_id) => {
   const docRef = doc(collection(db, "product-media"), String(product_id));

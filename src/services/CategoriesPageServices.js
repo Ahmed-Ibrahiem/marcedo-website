@@ -11,7 +11,7 @@ import {
   getProductsByBrand,
   getProductsByCategories,
 } from "./ProductsServices";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 import { getBrandNameBySlug } from "./BrandsServices";
 
 // Create function to chunk the products to the maximium limit of query number (becouse in operator has max limit "30")

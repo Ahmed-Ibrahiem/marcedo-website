@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { loginWithGoogle } from "../../services/AuthServices";
 import styles from "./AuthPopup.module.css";
 import { RiLoader4Line } from "react-icons/ri";
-import Form_errors_message from "../../components/ui/Errors/FormErrorsMessage";
+import Form_errors_message from "../../components/ui/errors/FormErrorsMessage";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/context/AuthContext";
 

@@ -7,7 +7,7 @@ import {
   setDoc,
   where,
 } from "firebase/firestore";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 import { uploadImageToCloudinary } from "./CloudinaryServices";
 
 export const getCategoryName = async (categoryIds) => {

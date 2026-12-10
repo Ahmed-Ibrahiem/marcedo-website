@@ -1,5 +1,5 @@
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 
 export const getAllProductsStocks = async () => {
   const collRef = collection(db, "product-stock");

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Form_errors_message from "../../../components/ui/Errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
 import { FaAngleRight } from "react-icons/fa6";
 import { useCheckoutContext } from "@/context/CheckoutContext";
 

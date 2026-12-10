@@ -1,5 +1,5 @@
 import { addDoc, collection, doc, getDoc, getDocs } from "firebase/firestore";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 
 // Get All Users In Collection
 export const getUsers = async () => {

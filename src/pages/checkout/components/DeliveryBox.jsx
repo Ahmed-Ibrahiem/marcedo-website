@@ -1,5 +1,5 @@
 import { FaTruck } from "react-icons/fa6";
-import Form_errors_message from "../../../components/ui/Errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
 import style from "../css/DeliveryBox.module.css";
 import { FaHome } from "react-icons/fa";
 import { useCheckoutContext } from "@/context/CheckoutContext";

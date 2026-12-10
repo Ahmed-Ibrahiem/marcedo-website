@@ -5,7 +5,7 @@ import {
   serverTimestamp,
   writeBatch,
 } from "firebase/firestore";
-import { db } from "../../../../services/FirestoreConfig";
+import { db } from "../../../../lib/FirestoreConfig";
 import { getCategoriesByIds } from "../../../../services/CategoriesServices";
 import { getProductsByIdsGroup } from "../../../../services/ProductsServices";
 

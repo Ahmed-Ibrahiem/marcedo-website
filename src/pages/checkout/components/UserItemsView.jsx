@@ -3,7 +3,7 @@ import style from "../css/UserItemsView.module.css";
 import CalculatePrice from "./CalculatePrice";
 import Item from "./Item";
 import { discount_codes } from "../../../assets/assets";
-import Form_errors_message from "../../../components/ui/Errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
 import { useCartContext } from "@/context/CartMenuContext";
 import { useCheckoutContext } from "@/context/CheckoutContext";
 

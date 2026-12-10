@@ -383,7 +383,7 @@ export const media = [
   },
 ];
 import { collection, getDocs } from "firebase/firestore";
-import { db } from "./FirestoreConfig";
+import { db } from "../lib/FirestoreConfig";
 
 export const getProdcutsPricing = async () => {
   const collRef = collection(db, "product-variants");

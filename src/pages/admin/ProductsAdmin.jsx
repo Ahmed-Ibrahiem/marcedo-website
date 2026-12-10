@@ -10,7 +10,7 @@ import ProductsTable from "./products-components/ProductsTable";
 import TableControlsBtns from "./products-components/TableControlsBtns";
 import ProductsGrid from "./products-components/ProductsGrid";
 import { useProductsTableControlContext } from "./context/ProductsTableContext";
-import SelectedProductsContorls from "./products-components/SelectedProductsContorls";
+import SelectedProductsControls from "./products-components/SelectedProductsControls";
 import { getAllCategoriesMap } from "../../services/CategoriesServices";
 import { getAllProductsStocksMap } from "../../services/StocksServices";
 import { deleteProducts } from "./product-form-components/services/productFormServices";
@@ -229,7 +229,7 @@ const ProductsAdmin = () => {
           )}
 
           {/* Products Selected Actions */}
-          {selectedProductsIds.length > 0 && <SelectedProductsContorls />}
+          {selectedProductsIds.length > 0 && <SelectedProductsControls />}
         </div>
       </section>
 
