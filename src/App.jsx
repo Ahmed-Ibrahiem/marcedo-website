@@ -5,7 +5,7 @@ import Custom_message_toast from "@/components/ui/coming-soon/CustomMessageToast
 import LoadingScreen from "@/components/ui/loading/LoadingScreen";
 import Scroll_button from "@/components/ui/ScrollButton";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
-import Checkout_provider from "@/context/CheckoutProvider";
+import Checkout_provider from "@/features/checkout/context/CheckoutProvider";
 import AboutUs from "@/pages/about-us-page/AboutUs";
 import Customers from "@/pages/admin/Customers";
 import Dashboard from "@/pages/admin/Dashboard";

@@ -1,7 +1,7 @@
 import { FaTruck } from "react-icons/fa6";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { FaHome } from "react-icons/fa";
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 
 const DeliveryBox = () => {
   // Destructure register and errors directly from the payment form in checkout Context

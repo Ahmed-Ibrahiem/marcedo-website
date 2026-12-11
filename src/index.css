@@ -566,3 +566,9 @@ input[type="number"] {
     width: 100%;
   }
 }
+
+
+.Toastify__toast{
+  padding: 0  !important;
+  background-color: var(--color-orange-lite) !important;
+}

@@ -1,10 +1,10 @@
 import { useState } from "react";
 import CalculatePrice from "./CalculatePrice";
-import Item from "./Item";
 import { discount_codes } from "../../../assets/assets";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import CheckoutItem from "./Item";
 
 const UserItemsView = () => {
   // Get cart items from cart Context
@@ -41,7 +41,7 @@ const UserItemsView = () => {
       <div className="flex max-h-70 flex-col gap-5 overflow-auto px-1.25 py-2.5">
         {Object.values(cartItemsData).map((data) => {
           return (
-            <Item
+            <CheckoutItem
               key={data.variants ? data.variants.id : data.id}
               data={data}
             />

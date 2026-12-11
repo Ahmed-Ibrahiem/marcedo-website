@@ -5,8 +5,8 @@ import * as yup from "yup";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
-import { addNewOrder } from "../services/OrderServices";
-import { CheckoutContext } from "@/context/CheckoutContext";
+import { createOrder } from "@/features/checkout/services/checkoutServices";
+import { CheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 /**
@@ -220,7 +220,7 @@ const Checkout_provider = ({ children }) => {
     };
 
     try {
-      const orderId = await addNewOrder(order, user);
+      const orderId = await createOrder(order, user);
 
       navigate(`/order-success?orderId=${orderId}`);
       payment_form.reset();

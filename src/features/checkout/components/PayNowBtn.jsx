@@ -1,4 +1,4 @@
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 
 const PayNowBtn = () => {
   const {

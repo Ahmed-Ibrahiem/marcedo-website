@@ -1,4 +1,4 @@
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 

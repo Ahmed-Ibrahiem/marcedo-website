@@ -1,4 +1,4 @@
-const Item = ({ data }) => {
+const CheckoutItem = ({ data }) => {
   return (
     <div className="flex-between gap-5 w-full">
       <div className="flex-start gap-5 w-full">
@@ -41,4 +41,4 @@ const Item = ({ data }) => {
   );
 };
 
-export default Item;
+export default CheckoutItem;

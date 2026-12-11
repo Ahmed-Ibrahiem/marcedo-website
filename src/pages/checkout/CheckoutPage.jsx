@@ -1,12 +1,12 @@
-import Checkout_form from "./components/CheckoutForm";
-import Checkout_header from "./components/CheckoutHeader";
-import Payment_type from "./components/PaymentType";
-import Pay_now_btn from "./components/PayNowBtn";
-import UserItemsView from "./components/UserItemsView";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import UserItemsView from "@/features/checkout/components/UserItemsView";
+import CheckoutHeader from "@/features/checkout/components/CheckoutHeader";
+import CheckoutForm from "@/features/checkout/components/CheckoutForm";
+import PaymentType from "@/features/checkout/components/PaymentType";
+import PayNowBtn from "@/features/checkout/components/PayNowBtn";
 
 // ---------------------------------------------------------------------------
 // Styles for elements that live inside child components (header, form, etc.).
@@ -15,10 +15,7 @@ import { useCartContext } from "@/features/cart/context/CartMenuContext";
 // ---------------------------------------------------------------------------
 
 // .logo
-const logo_styles = [
-  "[&_.logo>div]:w-[35px]",
-  "[&_.logo_h2]:text-[20px]",
-];
+const logo_styles = ["[&_.logo>div]:w-[35px]", "[&_.logo_h2]:text-[20px]"];
 
 // .container
 const container_styles = ["[&_.container]:max-w-[1026px]"];
@@ -106,7 +103,7 @@ const Checkout_page = () => {
     return (
       <>
         <div className={checkout_area}>
-          <Checkout_header />
+          <CheckoutHeader />
           <div className="flex flex-wrap grow">
             {/* .payment_part */}
             <main className={column_base}>
@@ -116,9 +113,9 @@ const Checkout_page = () => {
                 onSubmit={handleSubmit(onSubmit)}
                 className="w-118.75 self-end flex flex-col max-[1084px]:w-full"
               >
-                <Checkout_form />
-                <Payment_type />
-                <Pay_now_btn />
+                <CheckoutForm />
+                <PaymentType />
+                <PayNowBtn />
               </form>
             </main>
 

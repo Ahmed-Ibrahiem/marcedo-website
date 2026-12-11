@@ -1,4 +1,4 @@
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import CreditCardForm from "./CreditCardForm";
 import image from "/assets/images/credit_card.svg";
 import { useWatch } from "react-hook-form";

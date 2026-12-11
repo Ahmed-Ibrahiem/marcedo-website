@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { FaAngleRight } from "react-icons/fa6";
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 
 const CountryBox = () => {
   // Track whether the country dropdown menu is open or closed

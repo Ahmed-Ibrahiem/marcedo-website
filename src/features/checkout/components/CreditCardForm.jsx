@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
-import { useCheckoutContext } from "@/context/CheckoutContext";
+import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 
 const CreditCardForm = () => {
   const { payment_form } = useCheckoutContext();

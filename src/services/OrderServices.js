@@ -4,30 +4,10 @@ import {
   getDoc,
   getDocs,
   query,
-  serverTimestamp,
-  setDoc,
   updateDoc,
   where,
 } from "firebase/firestore";
 import { db } from "../lib/FirestoreConfig";
-
-export const addNewOrder = async (data) => {
-  const ordersColl = collection(db, "orders");
-  const orderData = {
-    ...data,
-    created_at: serverTimestamp(),
-    updated_at: serverTimestamp(),
-    timeline: {
-      pending: serverTimestamp(),
-    },
-  };
-
-  const docRef = doc(ordersColl);
-
-  await setDoc(docRef, { ...orderData, id: docRef.id });
-
-  return docRef.id;
-};
 
 export const getOrderById = async (id) => {
   const order = await getDoc(doc(db, "orders", id));
