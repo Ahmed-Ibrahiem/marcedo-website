@@ -20,7 +20,7 @@ const PayNowBtn = () => {
               cursor: "not-allowed",
             }
       }
-      className="pay_now"
+      className="pay_now py-2.5 rounded-sm"
     >
       {isSubmitting ? "loading.." : " Pay Now"}
     </button>

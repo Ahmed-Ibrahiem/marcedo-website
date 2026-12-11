@@ -1,5 +1,5 @@
 import React from "react";
-import ProductCard from "../../../features/products/components/ProductCard";
+import ProductCard from "../../products/components/ProductCard";
 import { FaBoxOpen } from "react-icons/fa6";
 
 const ProductsGridOfCategories = ({

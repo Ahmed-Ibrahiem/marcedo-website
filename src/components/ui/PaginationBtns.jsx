@@ -6,11 +6,16 @@ const btnStyle = `
 w-7.5 h-7.5 rounded-sm border border-border flex-center text-black-lite
 `;
 
-const PaginationBtns = ({ sortedProducts, setDisplayProducts }) => {
+const PaginationBtns = ({
+  sortedProducts,
+  setDisplayProducts,
+  defaultRowsNumber = 5,
+
+}) => {
   const dorpDownListRef = useRef(null);
   const [dropDown, setDropDown] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [rowsNumber, setRowsNumber] = useState(5);
+  const [rowsNumber, setRowsNumber] = useState(defaultRowsNumber);
 
   const totalPages = useMemo(() => {
     if (!sortedProducts || sortedProducts.length === 0) return 1;
@@ -123,7 +128,7 @@ const PaginationBtns = ({ sortedProducts, setDisplayProducts }) => {
           {dropDown && (
             <div
               className="absolute left-0 bottom-full flex-center-col cursor-pointer
-         bg-white p-1.5 rounded-sm w-full border border-border shadow-[0_0_3px_var(--color-gray-50)]"
+                       bg-white p-1.5 rounded-sm w-full border border-border shadow-[0_0_3px_var(--color-gray-50)]"
             >
               {[5, 10, 20, 50].map((number) => (
                 <span

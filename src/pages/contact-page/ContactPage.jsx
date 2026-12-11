@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import Our_banner from "../../components/ui/our-banner/OurBanner";
+import Our_banner from "../../components/ui/OurBanner";
 import style from "./ContactPage.module.css";
 import { motion } from "framer-motion";
 import {

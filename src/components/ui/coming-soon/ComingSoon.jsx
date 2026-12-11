@@ -1,11 +1,17 @@
 import { Link } from "react-router-dom";
-import style from "./ComingSoon.module.css";
 
 const Coming_soon = () => {
   return (
-    <div className={style.container}>
-      <img src="/assets/images/coming_soon.png" alt="" />
-      <Link className={style.go_back} to={"/home"}>
+    <div className="mt-12.5 flex w-full flex-col items-center justify-center gap-75">
+      <img
+        className="w-125 max-w-[90%]"
+        src="/assets/images/coming_soon.png"
+        alt=""
+      />
+      <Link
+        className="rounded-lg border-[3px] border-orange bg-white px-7.5 py-2.5 text-xl text-black hover:bg-orange hover:text-white"
+        to={"/home"}
+      >
         Home Page
       </Link>
     </div>

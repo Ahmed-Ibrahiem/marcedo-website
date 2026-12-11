@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import Auth_menu_btn from "../../../features/auth/components/AuthMenuBtn";
-import CartAndFavoriteBtns from "../../ui/cart-and-favorite-btns/CartAndFavoriteBtns";
+import CartAndFavoriteBtns from "../../ui/CartAndFavoriteBtns";
 import React from "react";
 import { nav_bar_data } from "../../../data/data";
 

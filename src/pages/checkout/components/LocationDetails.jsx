@@ -1,6 +1,5 @@
 import { useCheckoutContext } from "@/context/CheckoutContext";
-import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
-import style from "../css/AddressBox.module.css";
+import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 
 const LocationDetails = () => {
   // Get the payment form instance from checkout Context
@@ -13,11 +12,12 @@ const LocationDetails = () => {
   } = payment_form;
 
   return (
-    <div className={style.more_info}>
+    // .more_info → full width responsive grid (auto-fill, min 150px per column)
+    <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2.5">
       {/* City input field */}
-      <div className={`${style.city_box}`}>
+      <div className="w-auto">
         <input
-          className="box"
+          className="box w-full max-w-full"
           type="text"
           placeholder="City"
           {...register("address_info.city")}
@@ -29,9 +29,9 @@ const LocationDetails = () => {
       </div>
 
       {/* State input field */}
-      <div className={`${style.state_box}`}>
+      <div className="w-auto">
         <input
-          className="box"
+          className="box w-full max-w-full"
           type="text"
           placeholder="State"
           {...register("address_info.state")}
@@ -43,9 +43,9 @@ const LocationDetails = () => {
       </div>
 
       {/* Zip Code input field — registered as a number value */}
-      <div className={`${style.zip_code_box}`}>
+      <div className="w-auto">
         <input
-          className="box"
+          className="box w-full max-w-full"
           type="number"
           placeholder="Zip code"
           {...register("address_info.zip_code", { valueAsNumber: true })} // Parse input as number instead of string

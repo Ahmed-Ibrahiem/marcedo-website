@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { FaAngleUp } from "react-icons/fa6";
 import React from "react";
-import { popular_categories } from "../../../../data/data";
+import { popular_categories } from "../../../data/data";
 
 const CategoriesSeciton = () => {
   const [is_menu_open, set_is_menu_open] = useState(false);

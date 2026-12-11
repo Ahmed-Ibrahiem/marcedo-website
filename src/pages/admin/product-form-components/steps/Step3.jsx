@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useFormContext, useWatch } from "react-hook-form";
-import { getAttributesByCategoriesId } from "../../../../services/CategoriesPageServices";
+import { getAttributesByCategoriesId } from "../../../../features/categories/services/CategoriesPageServices";
 import { FaXmark } from "react-icons/fa6";
 import { FaPercent } from "react-icons/fa";
 import Skeleton from "react-loading-skeleton";

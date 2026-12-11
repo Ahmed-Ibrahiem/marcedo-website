@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import style from "./ComingSoon.module.css";
 import { useNotificationContext } from "@/context/NotificationContext";
 
 const Custom_message_toast = () => {
@@ -7,7 +6,8 @@ const Custom_message_toast = () => {
 
   return (
     there_is_message && (
-      <div className={style.message_container}>
+      // .message_container
+      <div className="fixed top-0 left-0 z-5000 flex w-full flex-col gap-5 p-5">
         {all_message.map((message, index) => {
           return <Message key={index} message={message} />;
         })}
@@ -18,14 +18,19 @@ const Custom_message_toast = () => {
 
 const Message = ({ message }) => {
   return (
-    <div className={style.message}>
+    <div className="fade-in flex w-full content-center justify-center gap-3.75 bg-gray-light p-2.5 text-center text-lg font-medium">
       <h3>
         {message && message.title
           ? message.title
           : "This Feature Will Comming Soon"}
       </h3>
       {message && message.link && (
-        <Link to={message.link.url}>{message.link.name}</Link>
+        <Link
+          className="text-base text-orange underline decoration-orange"
+          to={message.link.url}
+        >
+          {message.link.name}
+        </Link>
       )}
     </div>
   );

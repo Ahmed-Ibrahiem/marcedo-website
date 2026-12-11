@@ -1,8 +1,24 @@
 import { useCheckoutContext } from "@/context/CheckoutContext";
-import style from "../css/PaymentType.module.css";
 import CreditCardForm from "./CreditCardForm";
 import image from "/assets/images/credit_card.svg";
 import { useWatch } from "react-hook-form";
+
+// Shared classes for every option row (was `.payment_options section`)
+const option_base = "flex items-center gap-2.5 border p-5 cursor-pointer";
+
+// Border color changes when the option is active (was `section.active`)
+const option_border = (active) =>
+  active
+    ? "border-[color:var(--orange-color)]"
+    : "border-[color:var(--border-color)]";
+
+// Label color changes when the option is active (was `section.active > label`)
+const option_label = (active) =>
+  `text-sm cursor-pointer ${
+    active
+      ? "text-[color:var(--black-color)]"
+      : "text-[color:var(--gray-color)]"
+  }`;
 
 const PaymentType = () => {
   // Get the payment form instance from checkout Context
@@ -17,6 +33,10 @@ const PaymentType = () => {
     control: payment_form.control,
   });
 
+  const is_card = payment_type == "credit_card";
+  const is_cod = payment_type == "cash_on_delivery";
+  const is_visa = payment_type == "visa";
+
   // Handler — updates the payment_type field and triggers validation immediately
   const update_payment_type = (value) => {
     setValue("payment_type", value, {
@@ -26,18 +46,20 @@ const PaymentType = () => {
   };
 
   return (
-    <div className={style.payment_type}>
+    <div className="w-full mb-7.5">
       {/* Section header */}
-      <div className={style.title}>
-        <h2>Payment</h2>
-        <p>All transactions are secure and encrypted.</p>
+      <div className="mb-5">
+        <h2 className="text-[20px] font-normal mb-2.5">Payment</h2>
+        <p className="text-sm text-gray">
+          All transactions are secure and encrypted.
+        </p>
       </div>
 
-      <div className={style.payment_options}>
+      <div>
         {/* Credit Card option — highlights when selected */}
         <section
           onClick={() => update_payment_type("credit_card")}
-          className={`${style.credit_card} ${payment_type == "credit_card" ? style.active : ""}`}
+          className={`${option_base} ${option_border(is_card)} relative rounded-t-[10px]`}
         >
           <input
             type="radio"
@@ -46,13 +68,21 @@ const PaymentType = () => {
             value="credit_card"
             {...register("payment_type")}
           />
-          <label htmlFor="credit_card">Credit card</label>
-          <img src={image} className={style.payment_image} loading="lazy" />
+          <label htmlFor="credit_card" className={option_label(is_card)}>
+            Credit card
+          </label>
+          <img
+            src={image}
+            className="w-8.75 absolute top-1/2 right-5 -translate-y-1/2"
+            loading="lazy"
+          />
         </section>
 
-        {/* Credit card form — only visible when credit_card option is selected */}
+        {/* Credit card form — collapsed by default, expands when credit_card is selected */}
         <section
-          className={`${style.CreditCardForm} ${payment_type == "credit_card" ? style.show_credit_form : ""}`}
+          className={`flex items-center gap-2.5 border border-y-0 border-border p-0 overflow-hidden transition-all duration-400 ease-out ${
+            is_card ? "max-h-75" : "max-h-0"
+          }`}
         >
           <CreditCardForm />
         </section>
@@ -60,7 +90,7 @@ const PaymentType = () => {
         {/* Cash on Delivery option — highlights when selected */}
         <section
           onClick={() => update_payment_type("cash_on_delivery")}
-          className={`${style.cash_on_delivery} ${payment_type == "cash_on_delivery" ? style.active : ""}`}
+          className={`${option_base} ${option_border(is_cod)}`}
         >
           <input
             type="radio"
@@ -69,13 +99,15 @@ const PaymentType = () => {
             value="cash_on_delivery"
             {...register("payment_type")}
           />
-          <label htmlFor="cash_on_delivery">Cash on Delivery (COD)</label>
+          <label htmlFor="cash_on_delivery" className={option_label(is_cod)}>
+            Cash on Delivery (COD)
+          </label>
         </section>
 
         {/* Visa option — highlights when selected */}
         <section
           onClick={() => update_payment_type("visa")}
-          className={`${style.visa} ${payment_type == "visa" ? style.active : ""}`}
+          className={`${option_base} ${option_border(is_visa)} rounded-b-[10px]`}
         >
           <input
             type="radio"
@@ -84,7 +116,9 @@ const PaymentType = () => {
             value="visa"
             {...register("payment_type")}
           />
-          <label htmlFor="visa">Visa</label>
+          <label htmlFor="visa" className={option_label(is_visa)}>
+            Visa
+          </label>
         </section>
       </div>
     </div>

@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaCartShopping, FaHeart } from "react-icons/fa6";
-import { useFavoriteContext } from "../../../features/favorites/context/FavoriteMenuContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import { useFavoriteContext } from "@/features/favorites/context/FavoriteMenuContext";
 
 const CartAndFavoriteBtns = () => {
   const { setIsOpenCart, cartItemsData } = useCartContext();

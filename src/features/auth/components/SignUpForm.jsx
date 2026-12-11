@@ -1,7 +1,7 @@
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { RiLoader4Line } from "react-icons/ri";
 import { signUP } from "@/features/auth/services/AuthServices";

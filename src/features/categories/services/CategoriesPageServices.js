@@ -6,13 +6,13 @@ import {
   query,
   where,
 } from "firebase/firestore";
-import { getCategoryBySlug } from "./CategoriesServices";
+import { getCategoryBySlug } from "@/features/categories/services/CategoriesServices";
 import {
   getProductsByBrand,
   getProductsByCategories,
-} from "../features/products/services/ProductsServices";
-import { db } from "../lib/FirestoreConfig";
-import { getBrandNameBySlug } from "./BrandsServices";
+} from "../../products/services/ProductsServices";
+import { db } from "../../../lib/FirestoreConfig";
+import { getBrandNameBySlug } from "../../../services/BrandsServices";
 
 // Create function to chunk the products to the maximium limit of query number (becouse in operator has max limit "30")
 // const chunkArray = (array, size) => {

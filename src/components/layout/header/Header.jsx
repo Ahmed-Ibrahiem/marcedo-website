@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import "./Header.css";
 import ResNavMenu from "../responsive-navbar-menu/ResNavMenu";
-import CartAndFavoriteBtns from "../../ui/cart-and-favorite-btns/CartAndFavoriteBtns";
-import Logo from "../../ui/logo/Logo";
+import CartAndFavoriteBtns from "../../ui/CartAndFavoriteBtns";
+import Logo from "../../ui/Logo";
 import Auth_menu_btn from "../../../features/auth/components/AuthMenuBtn";
 import NavbarMenu from "../navbar-menu/NavbarMenu";
 import CategoriesMenu from "../header-menus/CategoriesMenu";

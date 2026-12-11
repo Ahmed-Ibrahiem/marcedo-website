@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FaAngleRight, FaAngleUp } from "react-icons/fa6";
-import { useCategoriesContext } from "../../context/CategoriesContext";
+import { useCategoriesContext } from "../context/CategoriesContext";
 
 const PriceSection = () => {
   const { categoriesPageInfo, setActiveFilters, activeFilters } =

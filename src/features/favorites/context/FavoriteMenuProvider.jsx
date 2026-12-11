@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { UpdateFavoriteStorage } from "../../../services/UpdateLocalStorage.js";
 import { toast } from "react-toastify";
-import Success_Toast from "../../../components/ui/confirm-message/SuccessToast.jsx";
+import Success_Toast from "../../../components/ui/SuccessToast.jsx";
 import { FavoriteContext } from "@/features/favorites/context/FavoriteMenuContext.js";
 
 const FavoriteProvider = ({ children }) => {

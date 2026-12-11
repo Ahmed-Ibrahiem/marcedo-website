@@ -3,8 +3,8 @@ import { useParams } from "react-router-dom";
 import {
   getCategoriesPageInfo,
   getFilterProducts,
-} from "../../../services/CategoriesPageServices";
-import { CategoriesContext } from "./CategoriesContext";
+} from "../services/CategoriesPageServices";
+import { CategoriesContext } from "@/features/categories/context/CategoriesContext";
 
 const CategoriesProvider = ({ children }) => {
   const { categorySlug } = useParams();

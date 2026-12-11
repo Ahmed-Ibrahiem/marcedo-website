@@ -1,9 +1,8 @@
 import { useState } from "react";
-import style from "../css/UserItemsView.module.css";
 import CalculatePrice from "./CalculatePrice";
 import Item from "./Item";
 import { discount_codes } from "../../../assets/assets";
-import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { useCheckoutContext } from "@/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
@@ -36,9 +35,10 @@ const UserItemsView = () => {
   };
 
   return (
-    <div className={style.items_area}>
+    // .items_area — sticky sidebar on desktop, normal full-width block at <= 1025px
+    <div className="sticky top-5 left-0 flex w-118.75 flex-col self-start max-[1025px]:relative max-[1025px]:top-0 max-[1025px]:h-fit max-[1025px]:w-full">
       {/* Render each cart item using the Item component */}
-      <div className={style.items_grid}>
+      <div className="flex max-h-70 flex-col gap-5 overflow-auto px-1.25 py-2.5">
         {Object.values(cartItemsData).map((data) => {
           return (
             <Item
@@ -50,8 +50,10 @@ const UserItemsView = () => {
       </div>
 
       {/* Discount code input section */}
-      <div className={`${style.discount_code}`}>
+      <div className="relative my-6 flex flex-wrap items-center gap-5">
         <input
+          className="grow rounded-sm border border-border bg-white px-5 py-2.5 text-base outline-1
+           outline-transparent focus:border-blue focus:outline-blue"
           disabled={Boolean(discount_info)} // Disable input if a valid discount is already applied
           type="text"
           placeholder="Discount code or gift card"
@@ -77,7 +79,11 @@ const UserItemsView = () => {
         <button
           type="button"
           disabled={Boolean(discount_info)} // Disable if discount already applied
-          className={`${style.apply} ${discount_info ? style.disabled : ""}`}
+          className={`rounded-[5px] border-none p-2.5 text-base outline-none ${
+            discount_info
+              ? "cursor-auto bg-gray-light text-gray"
+              : "cursor-pointer bg-blue-600! text-white"
+          }`}
           onClick={handleApplyDiscount}
         >
           Apply
@@ -85,7 +91,10 @@ const UserItemsView = () => {
 
         {/* Show error message if user clicked Apply with an invalid code */}
         {!discount_info && is_invalid_code && (
-          <Form_errors_message message={"Invalid Code"} />
+          <Form_errors_message
+            message={"Invalid Code"}
+            style={"absolute -bottom-5 left-0"}
+          />
         )}
       </div>
 

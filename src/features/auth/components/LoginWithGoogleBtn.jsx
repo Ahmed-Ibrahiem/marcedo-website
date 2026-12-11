@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { loginWithGoogle } from "@/features/auth/services/AuthServices";
 import { RiLoader4Line } from "react-icons/ri";
-import Form_errors_message from "../../../components/ui/errors/FormErrorsMessage";
+import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 

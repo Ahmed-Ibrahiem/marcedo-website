@@ -14,7 +14,7 @@ import { FaPrint } from "react-icons/fa6";
 import DropDownList from "./components/DropDownList";
 import { serverTimestamp } from "firebase/firestore";
 import { toast } from "react-toastify";
-import Success_Toast from "../../components/ui/confirm-message/SuccessToast";
+import Success_Toast from "../../components/ui/SuccessToast";
 
 const statusList = [
   { id: "pending", name: "pending" },

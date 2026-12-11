@@ -1,5 +1,5 @@
 import { useLayoutEffect } from "react";
-import Our_banner from "../../components/ui/our-banner/OurBanner";
+import Our_banner from "../../components/ui/OurBanner";
 import FavoriteItem from "../../features/favorites/components/FavoriteItem";
 import { FaRegHeart } from "react-icons/fa";
 import { Link } from "react-router-dom";

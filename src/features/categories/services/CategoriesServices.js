@@ -7,8 +7,8 @@ import {
   setDoc,
   where,
 } from "firebase/firestore";
-import { db } from "../lib/FirestoreConfig";
-import { uploadImageToCloudinary } from "./CloudinaryServices";
+import { db } from "../../../lib/FirestoreConfig";
+import { uploadImageToCloudinary } from "../../../services/CloudinaryServices";
 
 export const getCategoryName = async (categoryIds) => {
   const q = query(collection(db, "categories"), where("id", "in", categoryIds));

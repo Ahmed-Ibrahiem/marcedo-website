@@ -11,7 +11,7 @@ import TableControlsBtns from "./products-components/TableControlsBtns";
 import ProductsGrid from "./products-components/ProductsGrid";
 import { useProductsTableControlContext } from "./context/ProductsTableContext";
 import SelectedProductsControls from "./products-components/SelectedProductsControls";
-import { getAllCategoriesMap } from "../../services/CategoriesServices";
+import { getAllCategoriesMap } from "../../features/categories/services/CategoriesServices";
 import { getAllProductsStocksMap } from "../../services/StocksServices";
 import { deleteProducts } from "./product-form-components/services/productFormServices";
 import ConfirmDeletePopup from "../../components/ui/ConfirmDeletePopup";

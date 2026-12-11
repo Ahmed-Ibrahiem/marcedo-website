@@ -1,4 +1,4 @@
-import { getAllCategories } from "../services/CategoriesServices";
+import { getAllCategories } from "../features/categories/services/CategoriesServices";
 import { getAllBrands } from "../services/ProductsDashboardServices";
 import * as XLSX from "xlsx";
 

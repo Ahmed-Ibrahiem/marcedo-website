@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --orange-color: #FF5A1F;
-  --orange-lite-color: #FFE8DF;
+  --orange-color: #ff5a1f;
+  --orange-lite-color: #ffe8df;
   --white-color: #fff;
   --black-color: #25262a;
   --black-lite-color: #32333b;
-  --green-color: #22C55E;
+  --green-color: #22c55e;
   --green-lite-color: #67fffa;
   --loading-color: orange;
-  --blue-color: #3B82F6;
+  --blue-color: #3b82f6;
   --gray-color: #818183;
   --gold-color: #ffd102;
-  --gray-light-color: #E5E7EB;
+  --gray-light-color: #e5e7eb;
   --main-color: #4b4b4b;
   --one-color: #d5d8e2;
   --two-color: #e15e43;
   --three-color: #25262a;
-  --border-color: #E5E7EB;
+  --border-color: #e5e7eb;
   --gray-color-100: #111;
   --gray-color-200: #222;
   --gray-color-300: #333;
@@ -64,15 +64,15 @@
   --color-two: #e15e43;
   --color-three: #25262a;
   --color-border: var(--border-color);
-  --color-bg: #F7F7F8;
+  --color-bg: #f7f7f8;
   --color-muted: "#6B7280";
   --color-warning: "#F59E0B";
   --color-danger: "#EF4444";
   --color-purple: "#A855F7";
-  --color-hover-bg: #F3F4F6;
-  --color-pending: #A855F7;
-  --color-processing: #F59E0B;
-  --color-delivered: #22C55E;
+  --color-hover-bg: #f3f4f6;
+  --color-pending: #a855f7;
+  --color-processing: #f59e0b;
+  --color-delivered: #22c55e;
   --color-cancelled: #da0101;
 
   --breakpoint-xs: 480px;
@@ -82,10 +82,41 @@
   --breakpoint-xl: 1080px;
   --breakpoint-2xl: 1280px;
   --breakpoint-3xl: 1440px;
+
+  --animate-fade-in: fade-in 3s ease-out both;
+
+  @keyframes fade-in {
+    0% {
+      display: flex;
+      transform: translateY(-30px);
+      opacity: 0;
+      padding: 10px;
+      height: 45px;
+    }
+    15% {
+      transform: translateY(0);
+      opacity: 1;
+      padding: 10px;
+      height: 45px;
+    }
+    90% {
+      transform: translateY(0);
+      opacity: 1;
+      padding: 10px;
+      height: 45px;
+    }
+    100% {
+      opacity: 0;
+      display: none;
+      padding: 0 10px;
+      height: 0;
+      overflow: hidden;
+    }
+  }
 }
 
 @utility container {
- @apply mx-auto px-2.5
+  @apply mx-auto px-2.5;
 }
 
 @utility flex-center {
@@ -209,7 +240,7 @@
   position: relative;
   min-width: 1.3125rem;
   min-height: 1.3125rem;
-  border-radius: calc(infinity * 1px);
+  border-radius: calc(infinity* 1px);
   border: 1px solid var(--color-gray-400);
   appearance: none;
 
@@ -219,7 +250,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    border-radius: calc(infinity * 1px);
+    border-radius: calc(infinity* 1px);
     transition-duration: 300ms;
     width: 80%;
     height: 80%;
@@ -274,7 +305,7 @@
   position: relative;
   min-width: 1.3125rem;
   min-height: 1.3125rem;
-  border-radius: calc(infinity * 1px);
+  border-radius: calc(infinity* 1px);
   border: 1px solid var(--color-gray-400);
   appearance: none;
 
@@ -284,7 +315,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    border-radius: calc(infinity * 1px);
+    border-radius: calc(infinity* 1px);
     transition-duration: 300ms;
     width: 80%;
     height: 80%;
@@ -373,7 +404,7 @@
   appearance: none;
   width: 3.75rem;
   height: 1.5rem;
-  border-radius: calc(infinity * 1px);
+  border-radius: calc(infinity* 1px);
   background-color: color-mix(in oklab, var(--color-gray-400) 70%, transparent);
   cursor: pointer;
   position: relative;
@@ -472,27 +503,27 @@ input[type="number"] {
 }
 
 .checkbox::after {
-  content: '\f00c';
+  content: "\f00c";
   position: absolute;
-  font-family: 'Font Awesome 7 Free';
+  font-family: "Font Awesome 7 Free";
   font-weight: 900;
   border-radius: 3px;
-  background-color: var(--orange-color) ;
-  width: calc(100% + 1px) ;
-  height: calc(100% + 1px) ;
-  scale: 0 ;
-  rotate: 360deg ;
-  transition: 0.3s linear ;
-  font-size: 12px ;
-  color: var(--white-color) ;
-  display: flex ;
-  align-items: center ;
-  justify-content: center ;
+  background-color: var(--orange-color);
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  scale: 0;
+  rotate: 360deg;
+  transition: 0.3s linear;
+  font-size: 12px;
+  color: var(--white-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .checkbox:checked::after {
-  scale: 1 ;
-  rotate: 0deg ;
+  scale: 1;
+  rotate: 0deg;
 }
 
 .feature_Product .swiper {
@@ -503,13 +534,13 @@ input[type="number"] {
   bottom: -0px !important;
 }
 
-.feature_Product .swiper-pagination>span {
+.feature_Product .swiper-pagination > span {
   color: var(--gray-color);
   border-radius: 10px;
   font-weight: var(--bold-font);
 }
 
-.feature_Product .swiper-pagination>span.swiper-pagination-current {
+.feature_Product .swiper-pagination > span.swiper-pagination-current {
   color: var(--orange-color);
 }
 
@@ -522,12 +553,12 @@ input[type="number"] {
   body * {
     visibility: hidden;
   }
-  
+
   .invoice-section,
   .invoice-section * {
     visibility: visible;
   }
-  
+
   .invoice-section {
     position: absolute;
     top: 0;

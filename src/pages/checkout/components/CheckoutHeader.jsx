@@ -1,5 +1,5 @@
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
-import Logo from "../../../components/ui/logo/Logo";
+import Logo from "../../../components/ui/Logo";
 import { FaBagShopping } from "react-icons/fa6";
 
 const CheckoutHeader = () => {

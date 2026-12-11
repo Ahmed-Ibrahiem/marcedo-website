@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from "react";
 import Counter_template from "./components/counter-component/CounterTemplate";
-import Our_banner from "../../components/ui/our-banner/OurBanner";
+import Our_banner from "../../components/ui/OurBanner";
 import Our_video_component from "./components/our-video-component/OurVideoComponent";
 import style from "./AboutUs.module.css";
 import Skeleton from "react-loading-skeleton";

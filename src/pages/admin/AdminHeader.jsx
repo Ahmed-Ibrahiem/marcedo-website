@@ -1,5 +1,5 @@
 import React from "react";
-import Logo from "../../components/ui/logo/Logo";
+import Logo from "../../components/ui/Logo";
 import { FaAngleDown, FaBell } from "react-icons/fa6";
 
 const AdminHeader = () => {

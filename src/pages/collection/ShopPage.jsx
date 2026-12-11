@@ -1,9 +1,7 @@
-import Our_banner from "../../components/ui/our-banner/OurBanner";
+import Our_banner from "../../components/ui/OurBanner";
 import style from "./ShopPage.module.css";
-import Bubbles from "../../components/ui/bubbles/Bubbles";
 import { Collections_grid } from "./components/CollectionsGrid";
 import { useLayoutEffect } from "react";
-import PaginationProvider from "../../context/PaginationProvider";
 
 const Shop_page = () => {
   useLayoutEffect(() => {
@@ -18,10 +16,7 @@ const Shop_page = () => {
             title: "Shop",
           }}
         />
-        <PaginationProvider>
-          <Collections_grid />
-          <Bubbles />
-        </PaginationProvider>
+        <Collections_grid />
       </div>
     </div>
   );

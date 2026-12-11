@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import SectionWrapper from "./SectionWrapper";
 import { LuCheck, LuCopy, LuReceipt } from "react-icons/lu";
 import { toast } from "react-toastify";
-import Success_Toast from "../../../../components/ui/confirm-message/SuccessToast";
+import Success_Toast from "../../../../components/ui/SuccessToast";
 
 const OrderSummary = ({ pricing, orderId, wantsEmailUpdates }) => {
   const [copied, setCopied] = useState(false);

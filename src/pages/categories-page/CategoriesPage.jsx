@@ -1,11 +1,11 @@
 import { useLayoutEffect } from "react";
-import Our_banner from "../../components/ui/our-banner/OurBanner";
+import Our_banner from "../../components/ui/OurBanner";
 import { Link } from "react-router-dom";
 import LoadingScreen from "../../components/ui/loading/LoadingScreen";
-import CategoriesSideBar from "./components/categories-side-bar/CategoriesSideBar";
-import CategoriesContent from "./components/categories-content/CategoriesContent";
+import CategoriesSideBar from "../../features/categories/components/CategoriesSideBar";
+import CategoriesContent from "../../features/categories/components/CategoriesContent";
 import { FaBoxOpen } from "react-icons/fa6";
-import { useCategoriesContext } from "./context/CategoriesContext";
+import { useCategoriesContext } from "../../features/categories/context/CategoriesContext";
 
 const CategoriesPage = () => {
   const { isLoading, isError, categoriesPageInfo } = useCategoriesContext();

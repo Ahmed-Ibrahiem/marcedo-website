@@ -5,18 +5,15 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
 import { RiArrowRightUpLongLine } from "react-icons/ri";
-import { usePavigationContext } from "@/context/PaginationContext";
 import ErrorPage from "@/components/ui/ErrorPage";
 import { FaBoxOpen } from "react-icons/fa6";
-import { getAllCategories } from "@/services/CategoriesServices";
+import { getAllCategories } from "@/features/categories/services/CategoriesServices";
 import LoadingScreen from "@/components/ui/loading/LoadingScreen";
+import PaginationBtns from "@/components/ui/PaginationBtns";
 
 export const Collections_grid = () => {
-  const [loaded, setLoaded] = useState(false);
-
-  // Destructure functions and data from pagination Context
-  const { set_pagination_data, display_data, set_number_of_items_in_package } =
-    usePavigationContext();
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [displayData, setDisplayData] = useState([]);
 
   // State to store all collections data
   const [all_collections, set_all_collections] = useState([]);
@@ -55,18 +52,6 @@ export const Collections_grid = () => {
     get_data();
   }, []);
 
-  // Effect runs when collections data changes
-  useEffect(() => {
-    // If no data exists, stop execution
-    if (all_collections.length <= 0) return;
-
-    // Set the pagination data using all collections
-    set_pagination_data(all_collections);
-
-    // Define how many items to show per page
-    set_number_of_items_in_package(9);
-  }, [all_collections, set_pagination_data, set_number_of_items_in_package]);
-
   if (loading) {
     return <LoadingScreen />;
   }
@@ -93,51 +78,59 @@ export const Collections_grid = () => {
 
   if (all_collections.length > 0) {
     return (
-      <motion.div className={style.collections_grid}>
-        {/* Render collections only if display data exists */}
-        {display_data &&
-          display_data.map((data) => {
-            return (
-              <motion.div
-                initial={{ opacity: 0, y: -30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ amount: 0.3, once: true }}
-                key={data.id}
-                className="group/card"
-              >
-                <Link
-                  to={`/categories/${data.slug}`}
-                  className={style.collection}
+      <>
+        <motion.div className={style.collections_grid}>
+          {/* Render collections only if display data exists */}
+          {displayData &&
+            displayData.map((data) => {
+              return (
+                <motion.div
+                  initial={{ opacity: 0, y: -30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ amount: 0.3, once: true }}
+                  key={data.id}
+                  className="group/card"
                 >
-                  {/* Collection image */}
-                  {!loaded && (
-                    <div className={style.skeletonImage}>
-                      <Skeleton height="100%" width="100%" />
+                  <Link
+                    to={`/categories/${data.slug}`}
+                    className={style.collection}
+                  >
+                    {/* Collection image */}
+                    {!imageLoaded && (
+                      <div className={style.skeletonImage}>
+                        <Skeleton height="100%" width="100%" />
+                      </div>
+                    )}
+                    <div className="flex-center">
+                      <img
+                        loading="lazy"
+                        className="group-hover/card:scale-115"
+                        onLoad={() => setImageLoaded(true)}
+                        src={data.icon}
+                        alt={`This Image Of ${data.name}`}
+                        style={{ opacity: imageLoaded ? 1 : 0 }}
+                      />
                     </div>
-                  )}
-                  <div className="flex-center">
-                    <img
-                      loading="lazy"
-                      className="group-hover/card:scale-115"
-                      onLoad={() => setLoaded(true)}
-                      src={data.icon}
-                      alt={`This Image Of ${data.name}`}
-                      style={{ opacity: loaded ? 1 : 0 }}
-                    />
-                  </div>
 
-                  {/* Collection title */}
-                  <span className={style.title}>{data.name}</span>
+                    {/* Collection title */}
+                    <span className={style.title}>{data.name}</span>
 
-                  {/* Action button with hover effect */}
-                  <button className="action hover:text-white!">
-                    <RiArrowRightUpLongLine size={25} />
-                  </button>
-                </Link>
-              </motion.div>
-            );
-          })}
-      </motion.div>
+                    {/* Action button with hover effect */}
+                    <button className="action hover:text-white!">
+                      <RiArrowRightUpLongLine size={25} />
+                    </button>
+                  </Link>
+                </motion.div>
+              );
+            })}
+        </motion.div>
+
+        <PaginationBtns
+          setDisplayProducts={setDisplayData}
+          sortedProducts={all_collections}
+          defaultRowsNumber={9}
+        />
+      </>
     );
   }
 };

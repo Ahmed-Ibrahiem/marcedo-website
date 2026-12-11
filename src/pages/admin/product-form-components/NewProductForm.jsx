@@ -7,7 +7,7 @@ import Step2 from "./steps/Step2";
 import AddNewBrandPopup from "./components/AddNewBrandPopup";
 import NewCategoryPopup from "../components/category-form/NewCategoryPopup";
 import { getAllBrands } from "../../../services/BrandsServices";
-import { getAllCategories } from "../../../services/CategoriesServices";
+import { getAllCategories } from "../../../features/categories/services/CategoriesServices";
 import { FormProvider, useForm } from "react-hook-form";
 import {
   step1Schema,
@@ -22,7 +22,7 @@ import Step4 from "./steps/Step4.jsx";
 import Step5 from "./steps/Step5.jsx";
 import { toast } from "react-toastify";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
-import Success_Toast from "../../../components/ui/confirm-message/SuccessToast.jsx";
+import Success_Toast from "../../../components/ui/SuccessToast.jsx";
 import { useParams } from "react-router-dom";
 import {
   getProductForEdit,

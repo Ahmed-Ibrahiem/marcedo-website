@@ -6,7 +6,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
-import Success_Toast from "../../../../../components/ui/confirm-message/SuccessToast";
+import Success_Toast from "../../../../../components/ui/SuccessToast";
 
 const RelatedProducts = () => {
   const [products, setProducts] = useState([]);

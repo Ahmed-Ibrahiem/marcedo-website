@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import CategoriesHead from "./CategoriesHead";
-import ProductsGridOfCategories from "../ProductsGridOfCategories";
-import PaginationBtns from "./PaginationBtns";
-import { sortProducts } from "../../../../services/CategoriesPageServices";
-import { useCategoriesContext } from "../../context/CategoriesContext";
+import ProductsGridOfCategories from "./ProductsGridOfCategories";
+import { sortProducts } from "../services/CategoriesPageServices";
+import { useCategoriesContext } from "../context/CategoriesContext";
+import CategoriesHead from "@/features/categories/components/CategoriesHead";
+import PaginationBtns from "@/components/ui/PaginationBtns";
 
 const CategoriesContent = () => {
   const { filteredProducts, setActiveFilters, categoriesPageInfo } =
@@ -37,7 +37,6 @@ const CategoriesContent = () => {
 
       <PaginationBtns
         sortedProducts={sortedProducts}
-        gridMode={gridMode}
         setDisplayProducts={setDisplayProducts}
       />
     </div>
