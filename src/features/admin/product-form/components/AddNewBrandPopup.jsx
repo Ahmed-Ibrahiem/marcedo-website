@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import ErrorMessageForm from "../../../../components/ui/ErrorMessageForm";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import ConfirmAdded from "../../../../components/ui/ConfirmAdded";
-import { addNewBrand } from "../../../../services/BrandsServices";
+import { addNewBrand } from "../../shared/services/BrandsServices";
 
 const AddNewBrandPopup = ({ allBrands, setAllBrands, setOpenBrandPopup }) => {
   const [loading, setLoading] = useState(false);

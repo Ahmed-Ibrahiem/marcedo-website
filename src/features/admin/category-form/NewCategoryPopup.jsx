@@ -8,7 +8,7 @@ import {
   addNewCategory,
   getlevelOneOfCategories,
   getLevelTwoByCategoryId,
-} from "../../categories/services/CategoriesServices";
+} from "../../products-listing/services/CategoriesServices";
 import DropDownList from "../shared/components/DropDownList";
 import { motion } from "framer-motion";
 import { GiCheckMark } from "react-icons/gi";

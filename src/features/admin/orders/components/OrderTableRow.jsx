@@ -57,7 +57,7 @@ const OrderTableRow = ({ order }) => {
         <div className="w-full flex justify-end">
           <Link
             to={`/admin/orders/order/${order.id}`}
-            className="w-8 h-8 block rounded-sm border border-border flex-center shadow-sm text-lg text-gray! hover:text-black!"
+            className="w-8 h-8 rounded-sm border border-border flex-center flex! shadow-sm text-lg text-gray! hover:text-black!"
           >
             <FaRegEye />
           </Link>

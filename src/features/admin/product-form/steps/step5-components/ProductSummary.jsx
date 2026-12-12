@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
-import { getCategoryPath } from "../../../../../features/categories/services/CategoriesServices";
+import { getCategoryPath } from "../../../../../features/products-listing/services/CategoriesServices";
 import { FaAngleRight, FaPencil } from "react-icons/fa6";
-import { getBrandNameByBrandId } from "../../../../../services/BrandsServices";
+import { getBrandNameByBrandId } from "../../../shared/services/BrandsServices";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";

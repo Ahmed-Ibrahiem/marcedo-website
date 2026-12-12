@@ -1,7 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { LuLoaderCircle } from "react-icons/lu";
 import { useParams } from "react-router-dom";
-import { getOrderById, updateOrder } from "../../services/OrderServices";
+import {
+  getOrderById,
+  updateOrder,
+} from "../../features/admin/orders/services/OrderServices";
 import { MdErrorOutline } from "react-icons/md";
 import CustomerInfo from "../../features/admin/orders/order-details/components/CustomerInfo";
 import DeliveryInfo from "../../features/admin/orders/order-details/components/DeliveryInfo";

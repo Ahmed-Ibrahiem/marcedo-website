@@ -13,10 +13,10 @@ import OrderDetails from "@/pages/admin/OrderDetails";
 import Orders from "@/pages/admin/Orders";
 import NewProductForm from "@/features/admin/product-form/NewProductForm";
 import ProductsAdmin from "@/pages/admin/ProductsAdmin";
-import CategoriesPage from "@/pages/categories-page/CategoriesPage";
-import CategoriesProvider from "@/features/categories/context/CategoriesProvider";
+import ProductsListing from "@/pages/products-listing/ProductsListing";
+import ProductsListingProvider from "@/features/products-listing/context/ProductsListingProvider";
 import Checkout_page from "@/pages/checkout/CheckoutPage";
-import Shop_page from "@/pages/collection/ShopPage";
+import ShopPage from "@/pages/shop/ShopPage";
 import Contact_page from "@/pages/contact-page/ContactPage";
 import Home from "@/pages/home/Home.jsx";
 import AdminLayout from "@/pages/layout/AdminLayout";
@@ -53,21 +53,21 @@ const App = () => {
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/about-us" element={<AboutUs />} />
           <Route path="/contact-us" element={<Contact_page />} />
-          <Route path="/shop" element={<Shop_page />} />
+          <Route path="/shop" element={<ShopPage />} />
           <Route
             path="/categories/:categorySlug"
             element={
-              <CategoriesProvider>
-                <CategoriesPage />
-              </CategoriesProvider>
+              <ProductsListingProvider>
+                <ProductsListing />
+              </ProductsListingProvider>
             }
           />
           <Route
             path="/shop/:categorySlug"
             element={
-              <CategoriesProvider>
-                <CategoriesPage />
-              </CategoriesProvider>
+              <ProductsListingProvider>
+                <ProductsListing />
+              </ProductsListingProvider>
             }
           />
 

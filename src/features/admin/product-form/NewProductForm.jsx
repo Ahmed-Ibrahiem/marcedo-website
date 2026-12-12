@@ -6,7 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import Step2 from "./steps/Step2";
 import AddNewBrandPopup from "./components/AddNewBrandPopup";
 import NewCategoryPopup from "@/features/admin/category-form/NewCategoryPopup";
-import { getAllBrands } from "@/services/BrandsServices";
+import { getAllBrands } from "@/features/admin/shared/services/BrandsServices";
 import { FormProvider, useForm } from "react-hook-form";
 import {
   step1Schema,
@@ -30,7 +30,7 @@ import {
 } from "./services/productFormServices.js";
 import { uploadImageToCloudinary } from "@/services/CloudinaryServices.js";
 import UploadProgressBar from "@/components/ui/UploadProgressBar.jsx";
-import { getAllCategories } from "@/features/categories/services/CategoriesServices";
+import { getAllCategories } from "@/features/products-listing/services/CategoriesServices";
 
 const variants = {
   hidden: {

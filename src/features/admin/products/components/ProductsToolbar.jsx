@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { FaMagnifyingGlass, FaListUl } from "react-icons/fa6";
-import { getAllBrands } from "@/services/ProductsDashboardServices";
+import { getAllBrands } from "@/features/admin/products/services/ProductsDashboardServices";
 import DropDownList from "@/features/admin/shared/components/DropDownList";
 import { CiFilter, CiGrid41 } from "react-icons/ci";
-import { getAllCategories } from "@/features/categories/services/CategoriesServices";
+import { getAllCategories } from "@/features/products-listing/services/CategoriesServices";
 
 const status = [
   { name: "Active", id: true },

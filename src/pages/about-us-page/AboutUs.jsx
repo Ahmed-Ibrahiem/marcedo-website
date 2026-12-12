@@ -1,8 +1,7 @@
 import { useLayoutEffect, useState } from "react";
-import Counter_template from "./components/counter-component/CounterTemplate";
+import Counter_template from "../../features/about-us/CounterTemplate";
 import Our_banner from "../../components/ui/OurBanner";
-import Our_video_component from "./components/our-video-component/OurVideoComponent";
-import style from "./AboutUs.module.css";
+import Our_video_component from "../../features/about-us/OurVideoComponent";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
@@ -41,7 +40,7 @@ const AboutUs = () => {
   return (
     <div className="about_us_area">
       <div className="container">
-        <div className={style.page_container}>
+        <div className="w-[90%] mx-auto">
           {/* Start Banner  */}
           <Our_banner page_data={{ title: "About Us" }} />
 
@@ -50,17 +49,20 @@ const AboutUs = () => {
             initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ amount: 0.3, once: true }}
-            className={style.intro}
+            className="relative my-25"
           >
+            {/* Skeleton covers the whole intro until the image loads */}
             {!imageLoaded && (
-              <div style={{ width: "100%", height: "100%" }}>
+              <div className="absolute top-0 left-0 w-full h-full">
                 <Skeleton width="100%" height="100%" />
               </div>
             )}
             <img
               src="/assets/banner2.png"
               onLoad={() => setImageLoaded(true)}
-              style={{ opacity: imageLoaded ? 1 : 0 }}
+              className={`block max-w-full h-auto ${
+                imageLoaded ? "opacity-100" : "opacity-0"
+              }`}
               loading="lazy"
               alt=""
             />
@@ -71,7 +73,7 @@ const AboutUs = () => {
             initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ amount: 0.3, once: true }}
-            className={style.text}
+            className="mx-5 my-20 text-center text-sm leading-[1.6] text-(--gray-color)"
           >
             Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis est
             aut, rem consequatur quod eos nam incidunt exercitationem
@@ -88,22 +90,31 @@ const AboutUs = () => {
           <Counter_template counter_data={counter_data} />
         </div>
       </div>
+
       {/* Start Video Section */}
       <motion.div
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ amount: 0.3, once: true }}
-        className={style.video_section}
+        className="group relative flex-center-col w-full h-137.5 my-25 overflow-hidden bg-black"
       >
+        {/* Poster image (zooms a bit on hover) */}
         <img
           src="/assets/modern1.jpg"
-          className={style.poster}
+          className="absolute -top-30 left-1/2 -translate-x-1/2 min-w-full object-cover transition-all duration-500 ease-in-out group-hover:min-w-[110%]"
           alt=""
           loading="lazy"
         />
-        <button onClick={() => set_start_video(true)}>
+
+        {/* Play button */}
+        <button
+          type="button"
+          onClick={() => set_start_video(true)}
+          className="relative z-10 flex-center w-25 h-25 rounded-full border-[3px] border-(--white-color) bg-transparent text-[35px] text-(--white-color) cursor-pointer hover:text-(--orange-color) hover:border-(--orange-color)"
+        >
           <FaPlay />
         </button>
+
         {start_video && (
           <Our_video_component
             video_url={

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { CartContext } from "@/features/cart/context/CartMenuContext";
 import { UpdateCartItemsStorage } from "@/services/UpdateLocalStorage";
@@ -102,9 +102,9 @@ const CartMenuProvider = ({ children }) => {
   };
 
   // Clear All Items From Card
-  const clearCartItems = () => {
-    setCartItemsData({});
-  };
+  const clearCartItems = useCallback(() => {
+    setCartItemsData((prev) => (Object.keys(prev).length === 0 ? prev : {}));
+  }, []);
 
   // Update Local Storage When cartItems Has Change
   useEffect(() => {

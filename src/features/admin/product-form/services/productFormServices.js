@@ -6,7 +6,7 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { db } from "../../../../lib/FirestoreConfig";
-import { getCategoriesByIds } from "../../../../features/categories/services/CategoriesServices";
+import { getCategoriesByIds } from "../../../../features/products-listing/services/CategoriesServices";
 import { getProductsByIdsGroup } from "../../../../features/products/services/ProductsServices";
 
 /**

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getOrders } from "@/services/OrderServices";
+import { getOrders } from "@/features/admin/orders/services/OrderServices";
 import OrdersStats from "@/features/admin/orders/components/OrdersStats";
 import OrdersTable from "@/features/admin/orders/components/OrdersTable";
 import { LuLoaderCircle } from "react-icons/lu";

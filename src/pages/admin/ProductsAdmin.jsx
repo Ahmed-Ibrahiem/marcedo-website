@@ -4,14 +4,14 @@ import ProductStatsCards from "@/features/admin/products/components/ProductStats
 import {
   getAllBrandsMap,
   getProductsWithPaginations,
-} from "@/services/ProductsDashboardServices";
+} from "@/features/admin/products/services/ProductsDashboardServices";
 import { useProductsTableControlContext } from "@/features/admin/products/context/ProductsTableContext";
-import { getAllCategoriesMap } from "@/features/categories/services/CategoriesServices";
-import { getAllProductsStocksMap } from "@/services/StocksServices";
+import { getAllCategoriesMap } from "@/features/products-listing/services/CategoriesServices";
+import { getAllProductsStocksMap } from "@/features/admin/products/services/StocksServices";
 import ConfirmDeletePopup from "@/components/ui/ConfirmDeletePopup";
 import SuccessPopup from "@/components/ui/SuccessPopup";
 import { toast } from "react-toastify";
-import { exportAllProductsToExcel } from "@/utils/ExcelExport";
+import { exportAllProductsToExcel } from "@/features/admin/products/services/ProductsDashboardServices";
 import ProductsToolbar from "@/features/admin/products/components/ProductsToolbar";
 import ProductsTable from "@/features/admin/products/components/ProductsTable";
 import SelectedProductsControls from "@/features/admin/products/components/SelectedProductsControls";

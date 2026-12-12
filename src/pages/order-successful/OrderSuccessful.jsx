@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { FaCheck, FaClock, FaLocationDot, FaStore } from "react-icons/fa6";
-import { getOrderById } from "../../services/OrderServices";
-import SummaryOrders from "./SummaryOrders";
-import OrderItems from "./OrderItems";
+import { getOrderById } from "../../features/admin/orders/services/OrderServices";
+import SummaryOrders from "../../features/order-successful/components/SummaryOrders";
+import OrderItems from "../../features/order-successful/components/OrderItems";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
 // Page displayed after a successful order placement
@@ -21,26 +21,27 @@ const OrderSuccessful = () => {
     window.scrollTo({ top: 0 });
   }, []);
 
+  // Clear the cart once when the page mounts
   useEffect(() => {
-    // first clear cart
     clearCartItems();
+  }, [clearCartItems]);
 
+  useEffect(() => {
     if (!orderId) {
       navigate("/");
+      return; // stop here, otherwise getOrderById(null) still runs
     }
 
     const getOrder = async () => {
       try {
-        const order = await getOrderById(orderId);
-
-        setOrder(order);
+        setOrder(await getOrderById(orderId));
       } catch (error) {
-        console.error("Order Successfull Errors:", error);
+        console.error("Order Successful Errors:", error);
       }
     };
 
     getOrder();
-  }, [clearCartItems, navigate, orderId]);
+  }, [navigate, orderId]);
 
   // Render nothing while order data is loading
   // if (!order) return null;

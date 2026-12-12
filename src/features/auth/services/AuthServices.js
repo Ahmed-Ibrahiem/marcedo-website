@@ -70,3 +70,15 @@ export const loginWithGoogle = async () => {
 };
 
 export const logOut = () => signOut(auth);
+
+export const getUserById = async (id) => {
+  const userRef = doc(db, "users", id);
+
+  const userSnapShot = await getDoc(userRef);
+
+  if (!userSnapShot.exists()) {
+    return null;
+  }
+
+  return userSnapShot.data();
+};

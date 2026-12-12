@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { FiShoppingBag } from "react-icons/fi";
 import { HiOutlineCube, HiOutlineUserGroup } from "react-icons/hi";
 import { MdOutlineLocalOffer } from "react-icons/md";
-import { getProductsStats } from "../../../../services/ProductsDashboardServices";
+import { getProductsStats } from "../services/ProductsDashboardServices";
 import StatsCards from "@/features/admin/dashboard/components/StatsCards";
 
 const cardsStyle = [
