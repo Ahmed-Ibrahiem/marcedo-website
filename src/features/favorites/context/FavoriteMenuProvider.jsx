@@ -1,50 +1,46 @@
 import { useEffect, useState } from "react";
-import { UpdateFavoriteStorage } from "../../../services/UpdateLocalStorage.js";
 import { toast } from "react-toastify";
-import Success_Toast from "../../../components/ui/SuccessToast.jsx";
-import { FavoriteContext } from "@/features/favorites/context/FavoriteMenuContext.js";
+import { UpdateFavoriteStorage } from "@/services/UpdateLocalStorage";
+import SuccessToast from "@/components/ui/SuccessToast";
+import { FavoriteContext } from "@/features/favorites/context/FavoriteMenuContext";
+import { readStorage } from "@/utils/readStorage";
 
 const FavoriteProvider = ({ children }) => {
-  // Set initialvalue to favoriteItems
-  const initialValue = localStorage.FavoriteStorage
-    ? //  If storage favorites in local storage is already exist set the favoriteItems value is storage data
-      JSON.parse(localStorage.FavoriteStorage)
-    : // If storage favorites in local storage is not exist or empty then set the favoriteItems value is []
-      [];
-  const [favoriteItems, setFavoriteItems] = useState(initialValue);
+  // Lazy initializer: reads from localStorage once, and falls back to [] safely
+  const [favoriteItems, setFavoriteItems] = useState(() =>
+    readStorage("FavoriteStorage", []),
+  );
 
   // Create function to remove the favorite product from favoriteItems menu
   const removeFromFavorites = (data) => {
     setFavoriteItems((prev) => prev.filter((item) => item.id !== data.id));
   };
 
-  // Create function to add the favorite product from favoriteItems menu
+  // Create function to add the favorite product to favoriteItems menu
   const addToFavorites = (data) => {
     setFavoriteItems((prev) => [...prev, data]);
   };
 
-  // Create functin to handle the adding and removing prograss in the favoriteItems menu
+  // Handle adding and removing a product in the favoriteItems menu
   const handleFavoriteItems = (data) => {
-    // Check if the product id is not includes in favoriteItem menu then add his id in favoriteItem menu
+    // If the product is not in the favorites yet, add it
     const item = favoriteItems.find((pro) => pro.id === data.id);
     if (!item) {
       addToFavorites(data);
       toast(
-        <Success_Toast message={"The product has been added to wishlist "} />,
+        <SuccessToast message={"The product has been added to wishlist "} />,
       );
     }
-    // Check if the product id is includes in favoriteItem menu then remove his id from favoriteItem menu
+    // If the product is already in the favorites, remove it
     else {
       removeFromFavorites(data);
       toast(
-        <Success_Toast
-          message={"The Product Has Been Deleted From Wishlist"}
-        />,
+        <SuccessToast message={"The Product Has Been Deleted From Wishlist"} />,
       );
     }
   };
 
-  // Update Local Storage When favoriteItems Has Change
+  // Update Local Storage when favoriteItems has changed
   useEffect(() => {
     UpdateFavoriteStorage(favoriteItems);
   }, [favoriteItems]);
@@ -55,11 +51,9 @@ const FavoriteProvider = ({ children }) => {
   };
 
   return (
-    <>
-      <FavoriteContext.Provider value={value}>
-        {children}
-      </FavoriteContext.Provider>
-    </>
+    <FavoriteContext.Provider value={value}>
+      {children}
+    </FavoriteContext.Provider>
   );
 };
 

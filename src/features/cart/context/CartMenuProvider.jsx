@@ -1,21 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "react-toastify";
 import { CartContext } from "@/features/cart/context/CartMenuContext";
 import { UpdateCartItemsStorage } from "@/services/UpdateLocalStorage";
+import { readStorage } from "@/utils/readStorage";
 
 const CartMenuProvider = ({ children }) => {
-  // Set initialvalue to favoriteItems
-  let initialValue = {};
-  //  If storage favorites in local storage is already exist set the favoriteItems value is storage data
-  try {
-    initialValue = JSON.parse(localStorage.CartItemsStorage) || {};
-  } catch (err) {
-    console.log(err);
-  }
-  // If storage favorites in local storage is not exist or empty then set the favoriteItems value is []
+  // Lazy initializer: reads from localStorage once, and falls back to {} safely
+  const [cartItemsData, setCartItemsData] = useState(() =>
+    readStorage("CartItemsStorage", {}),
+  );
 
-  const [cartItemsData, setCartItemsData] = useState(initialValue);
-  // Adjust the cartBtn Prograss
+  // Adjust the cart button progress
   const [isOpenCart, setIsOpenCart] = useState(false);
   const [exchangeRate, setExchangeRate] = useState(1);
 
@@ -46,83 +40,83 @@ const CartMenuProvider = ({ children }) => {
     return totalPrice.toFixed(2);
   }, [cartItemsData, exchangeRate]);
 
-  // Create Function to add the number of items
-  const addItem = (data, count = 1) => {
-    if (data.variants) {
-      const variants_id = data.variants.id;
-      setCartItemsData((prev) => {
-        return {
-          ...prev,
-          [variants_id]: {
-            ...data,
-            quantity: prev[variants_id]
-              ? prev[variants_id].quantity + count
-              : count,
-          },
-        };
-      });
-    } else {
-      setCartItemsData((prev) => {
-        return {
-          ...prev,
-          [data.id]: {
-            ...data,
-            quantity: prev[data.id] ? prev[data.id].quantity + count : count,
-          },
-        };
-      });
-    }
+  // Add an item (or increase its quantity) in the cart
+  const addItem = useCallback((data, count = 1) => {
+    const itemId = data.variants ? data.variants.id : data.id;
+
+    setCartItemsData((prev) => ({
+      ...prev,
+      [itemId]: {
+        ...data,
+        quantity: prev[itemId] ? prev[itemId].quantity + count : count,
+      },
+    }));
 
     setIsOpenCart(true);
-  };
+  }, []);
 
-  const decrementItemCount = (data) => {
-    if (!data.variants) return toast.error("The Operation Dosn't Complate ");
-    const variants_id = data.variants.id;
+  // Decrease the quantity of a variant item (never below 1)
+  const decrementItemCount = useCallback((data) => {
+    const itemId = data.variants ? data.variants.id : data.id;
 
-    if (cartItemsData[variants_id].quantity > 1)
-      setCartItemsData((prev) => ({
+    setCartItemsData((prev) => {
+      // Guard against a missing item or a quantity that is already 1
+      if (!prev[itemId] || prev[itemId].quantity <= 1) return prev;
+
+      return {
         ...prev,
-        [variants_id]: {
+        [itemId]: {
           ...data,
-          quantity: prev[variants_id].quantity - 1,
+          quantity: prev[itemId].quantity - 1,
         },
-      }));
-  };
+      };
+    });
+  }, []);
 
-  // Create function to remove the product id has already exist from cartItems
-  const removeItem = (data) => {
-    const data_id = data.variants ? data.variants.id : data.id;
+  // Remove a product from the cart
+  const removeItem = useCallback((data) => {
+    const dataId = data.variants ? data.variants.id : data.id;
 
     setCartItemsData((prev) => {
       const nextCart = { ...prev };
-      delete nextCart[data_id];
+      delete nextCart[dataId];
       return nextCart;
     });
-  };
+  }, []);
 
-  // Clear All Items From Card
+  // Clear all items from the cart.
+  // Returns the same state if it is already empty, so React skips the re-render
   const clearCartItems = useCallback(() => {
     setCartItemsData((prev) => (Object.keys(prev).length === 0 ? prev : {}));
   }, []);
 
-  // Update Local Storage When cartItems Has Change
+  // Update local storage when cart items have changed
   useEffect(() => {
-    // Update the cartItems Storage in Local Storage
     UpdateCartItemsStorage(cartItemsData);
   }, [cartItemsData]);
 
-  const value = {
-    isOpenCart,
-    setIsOpenCart,
-    cartItemsData,
-    removeItem,
-    SubtotalItemsPrice,
-    setCartItemsData,
-    clearCartItems,
-    addItem,
-    decrementItemCount,
-  };
+  const value = useMemo(
+    () => ({
+      isOpenCart,
+      setIsOpenCart,
+      cartItemsData,
+      removeItem,
+      SubtotalItemsPrice,
+      setCartItemsData,
+      clearCartItems,
+      addItem,
+      decrementItemCount,
+    }),
+    [
+      isOpenCart,
+      cartItemsData,
+      removeItem,
+      SubtotalItemsPrice,
+      clearCartItems,
+      addItem,
+      decrementItemCount,
+    ],
+  );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
