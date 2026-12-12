@@ -1,12 +1,12 @@
 import { SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
-import "./HeroSection.css";
 import { swiper_slider_info } from "../../../assets/assets";
 import { useState } from "react";
-import HeroSingle from "../hero-single/HeroSingle";
-import CustomSwiper from "../custom-swiper/CustomSwiper";
+import HeroSingle from "./HeroSingle";
+import CustomSwiper from "../../../components/ui/CustomSwiper";
 import { motion } from "framer-motion";
+
 const HeroSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -22,11 +22,13 @@ const HeroSection = () => {
         navigation
         loop={true}
         speed={700}
-        className="hero_section"
+        // was .hero_section — `flex!` is needed because swiper's own CSS sets display:block
+        className="relative mt-5 flex! gap-5"
       >
         {swiper_slider_info.map((slider, index) => {
           return (
-            <SwiperSlide key={index}>
+            // was the global `.swiper-slide { padding: 10px }`
+            <SwiperSlide key={index} className="p-2.5">
               <HeroSingle
                 index={index}
                 activeIndex={activeIndex}

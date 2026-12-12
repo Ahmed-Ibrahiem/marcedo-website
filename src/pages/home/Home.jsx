@@ -1,15 +1,15 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import BestSeller from "../../components/home/best-seller/BestSeller";
-import Brands from "../../components/home/brands/Brands";
-import { Collection } from "../../components/home/collection/Collection";
-import Deals from "../../components/home/deals/Deals";
-import FeaturedProducts from "../../components/home/featured-products/FeaturedProducts";
-import HeroSection from "../../components/home/hero-section/HeroSection";
-import PopularCategories from "../../components/home/popular-categories/PopularCategories";
-import PreOrder from "../../components/home/pre-order/PreOrder";
-import Testimonials from "../../components/home/testimonials/Testimonials";
-import { getBestSellerProducts } from "../../features/products/services/ProductsServices";
-import ErrorPage from "../../components/ui/ErrorPage";
+import BestSeller from "@/features/home/components/BestSeller";
+import Brands from "@/features/home/components/Brands";
+import { Collection } from "@/features/home/components/Collection";
+import Deals from "@/features/home/components/Deals";
+import FeaturedProducts from "@/features/home/components/FeaturedProducts";
+import HeroSection from "@/features/home/components/HeroSection";
+import PopularCategories from "@/features/home/components/PopularCategories";
+import PreOrder from "@/features/home/components/PreOrder";
+import Testimonials from "@/features/home/components/Testimonials";
+import { getBestSellerProducts } from "@/features/products/services/ProductsServices";
+import ErrorPage from "@/components/ui/ErrorPage";
 
 const Home = () => {
   const [bestSellerProducts, setBestSellerProducts] = useState(null);

@@ -1,9 +1,9 @@
 import { assets } from "../../../assets/assets.js";
-import CustomSwiper from "../custom-swiper/CustomSwiper.jsx";
+import CustomSwiper from "../../../components/ui/CustomSwiper.jsx";
 import { SwiperSlide } from "swiper/react";
 import { motion } from "framer-motion";
-import ProductCard from "../../../features/products/components/ProductCard.jsx";
-import SkeletonCard from "../../../features/products/components/SkeletonCard.jsx";
+import ProductCard from "../../products/components/ProductCard.jsx";
+import SkeletonCard from "../../products/components/SkeletonCard.jsx";
 
 const FeaturedProducts = ({ bestSellerProducts, isLoading }) => {
   return (

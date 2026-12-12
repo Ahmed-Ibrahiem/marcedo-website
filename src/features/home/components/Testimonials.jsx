@@ -1,7 +1,6 @@
 import { SwiperSlide } from "swiper/react";
-import CustomSwiper from "../custom-swiper/CustomSwiper.jsx";
-import TestimonialCard from "../selling-speakers/TestimonialCard.jsx";
-import "./Testimonials.css";
+import CustomSwiper from "../../../components/ui/CustomSwiper.jsx";
+import TestimonialCard from "./TestimonialCard.jsx";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -34,12 +33,14 @@ const Testimonials = () => {
   }, [data_url]);
 
   return (
-    <div className="testimonials">
+    <div className="mt-12.5 w-full">
+      {/* "container" is the global layout class */}
       <div className="container">
         <motion.h1
           initial={{ x: -50, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1, transition: { delay: 0.2 } }}
           viewport={{ amount: 0.5, once: true }}
+          className="mb-7.5 text-(length:--font-32) font-(--bold-font)"
         >
           Best Selling Speakers
         </motion.h1>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import CustomSwiper from "../../../components/home/custom-swiper/CustomSwiper";
+import CustomSwiper from "../../../components/ui/CustomSwiper";
 import { SwiperSlide } from "swiper/react";
 import { getRelatedProducts } from "../services/ProductDetailsServices";
 import ProductCard from "./ProductCard";

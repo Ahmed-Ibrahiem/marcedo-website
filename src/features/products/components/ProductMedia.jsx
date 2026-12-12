@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import CustomSwiper from "../../../components/home/custom-swiper/CustomSwiper";
+import CustomSwiper from "../../../components/ui/CustomSwiper";
 import { SwiperSlide } from "swiper/react";
 import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import Skeleton from "react-loading-skeleton";
