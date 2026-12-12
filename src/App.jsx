@@ -11,7 +11,7 @@ import Customers from "@/pages/admin/Customers";
 import Dashboard from "@/pages/admin/Dashboard";
 import OrderDetails from "@/pages/admin/OrderDetails";
 import Orders from "@/pages/admin/Orders";
-import NewProductForm from "@/pages/admin/product-form-components/NewProductForm";
+import NewProductForm from "@/features/admin/product-form/NewProductForm";
 import ProductsAdmin from "@/pages/admin/ProductsAdmin";
 import CategoriesPage from "@/pages/categories-page/CategoriesPage";
 import CategoriesProvider from "@/features/categories/context/CategoriesProvider";

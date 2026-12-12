@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import AdminHeader from "../admin/AdminHeader";
+import AdminHeader from "../../features/admin/layout/AdminHeader";
 import { Outlet, useNavigate } from "react-router-dom";
-import ProductsTableControl from "../admin/context/ProductsTableControl";
-import AdminSidebar from "../admin/AdminSidebar";
+import ProductsTableControl from "../../features/admin/products/context/ProductsTableControl";
+import AdminSidebar from "../../features/admin/layout/AdminSidebar";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 
 const AdminLayout = () => {

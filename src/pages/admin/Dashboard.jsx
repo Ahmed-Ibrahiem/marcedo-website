@@ -1,10 +1,10 @@
-import SalesOverview from "./components/statistics-area/SalesOverview.jsx";
-import OrderOverview from "./components/statistics-area/OrderOverview.jsx";
-import LowStockProducts from "./components/statistics-area/LowStockProducts.jsx";
-import RecentOrder from "./components/quick-info/RecentOrder.jsx";
-import TopSellingProducts from "./components/quick-info/TopSellingProducts.jsx";
-import NewCustomers from "./components/quick-info/NewCustomers.jsx";
-import DashboardStats from "./components/DashboardStats.jsx";
+import SalesOverview from "../../features/admin/dashboard/components/SalesOverview.jsx";
+import OrderOverview from "../../features/admin/dashboard/components/OrderOverview.jsx";
+import LowStockProducts from "../../features/admin/dashboard/components/LowStockProducts.jsx";
+import RecentOrder from "../../features/admin/dashboard/components/RecentOrder.jsx";
+import TopSellingProducts from "../../features/admin/dashboard/components/TopSellingProducts.jsx";
+import NewCustomers from "../../features/admin/dashboard/components/NewCustomers.jsx";
+import DashboardStats from "@/features/admin/dashboard/components/DashboardStats.jsx";
 
 const Dashboard = () => {
 

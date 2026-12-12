@@ -1,23 +1,23 @@
 import { useCallback, useEffect, useReducer, useState } from "react";
-import ProductAdminHead from "./components/ProductAdminHead";
-import ProductStatsCards from "./components/ProductStatsCards";
+import ProductAdminHead from "@/features/admin/products/components/ProductAdminHead";
+import ProductStatsCards from "@/features/admin/products/components/ProductStatsCards";
 import {
   getAllBrandsMap,
   getProductsWithPaginations,
-} from "../../services/ProductsDashboardServices";
-import ProductsToolbar from "./products-components/ProductsToolbar";
-import ProductsTable from "./products-components/ProductsTable";
-import TableControlsBtns from "./products-components/TableControlsBtns";
-import ProductsGrid from "./products-components/ProductsGrid";
-import { useProductsTableControlContext } from "./context/ProductsTableContext";
-import SelectedProductsControls from "./products-components/SelectedProductsControls";
-import { getAllCategoriesMap } from "../../features/categories/services/CategoriesServices";
-import { getAllProductsStocksMap } from "../../services/StocksServices";
-import { deleteProducts } from "./product-form-components/services/productFormServices";
-import ConfirmDeletePopup from "../../components/ui/ConfirmDeletePopup";
-import SuccessPopup from "../../components/ui/SuccessPopup";
+} from "@/services/ProductsDashboardServices";
+import { useProductsTableControlContext } from "@/features/admin/products/context/ProductsTableContext";
+import { getAllCategoriesMap } from "@/features/categories/services/CategoriesServices";
+import { getAllProductsStocksMap } from "@/services/StocksServices";
+import ConfirmDeletePopup from "@/components/ui/ConfirmDeletePopup";
+import SuccessPopup from "@/components/ui/SuccessPopup";
 import { toast } from "react-toastify";
 import { exportAllProductsToExcel } from "@/utils/ExcelExport";
+import ProductsToolbar from "@/features/admin/products/components/ProductsToolbar";
+import ProductsTable from "@/features/admin/products/components/ProductsTable";
+import SelectedProductsControls from "@/features/admin/products/components/SelectedProductsControls";
+import TableControlsBtns from "@/features/admin/products/components/TableControlsBtns";
+import ProductsGrid from "@/features/admin/products/components/ProductsGrid";
+import { deleteProducts } from "@/features/admin/product-form/services/productFormServices";
 
 const initailFilter = {
   categories: { name: "All Categories", id: "all-categories" },
