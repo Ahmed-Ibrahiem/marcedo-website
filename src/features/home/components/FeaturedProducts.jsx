@@ -1,4 +1,3 @@
-import { assets } from "../../../assets/assets.js";
 import CustomSwiper from "../../../components/ui/CustomSwiper.jsx";
 import { SwiperSlide } from "swiper/react";
 import { motion } from "framer-motion";
@@ -30,7 +29,7 @@ const FeaturedProducts = ({ bestSellerProducts, isLoading }) => {
           </div>
           <img
             className="w-110 mt-17.5"
-            src={assets.featur_product}
+            src="https://res.cloudinary.com/dsqaber42/image/upload/v1797159847/feature_product_image_hxbrh6.png"
             loading="lazy"
             alt=""
           />

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 import { useCheckoutContext } from "../context/CheckoutContext";
+import { suggestionsAddresses } from "@/data/data";
 
 const SuggestionsPart = () => {
   // --- State Management ---
   const [is_user_closed_menu, set_is_user_closed_menu] = useState(false); // Flag to manually hide the suggestion dropdown
-  const { payment_form, suggestions } = useCheckoutContext();
+  const { payment_form } = useCheckoutContext();
   const {
     register,
     watch,
@@ -19,13 +20,15 @@ const SuggestionsPart = () => {
   // Get The suggestion that will display depend on address input
   const suggestions_display = useMemo(() => {
     if (address_input.trim() == "") return [];
-    const all_suggestions = [...suggestions.map((word) => word.toLowerCase())];
+    const all_suggestions = [
+      ...suggestionsAddresses.map((word) => word.toLowerCase()),
+    ];
     const suggestion_filter = all_suggestions.filter((word) =>
       word.includes(address_input.toLowerCase()),
     );
 
     return suggestion_filter;
-  }, [address_input, suggestions]);
+  }, [address_input]);
 
   // Derived state to determine if the suggestion dropdown should be visible
   let suggest_open =

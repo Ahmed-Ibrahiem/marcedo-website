@@ -47,7 +47,6 @@ const HeroSingle = ({ activeIndex, index, slider }) => {
         <img
           className="max-w-full object-contain"
           src={slider.img}
-          alt=""
           loading="lazy"
         />
       </div>

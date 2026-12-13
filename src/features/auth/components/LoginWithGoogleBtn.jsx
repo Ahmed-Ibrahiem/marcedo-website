@@ -4,6 +4,7 @@ import { RiLoader4Line } from "react-icons/ri";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
+import { FcGoogle } from "react-icons/fc";
 
 const LoginWithGoogleBtn = ({ formLoading, setFormLoading }) => {
   const [loading, setLoading] = useState(false);
@@ -46,11 +47,7 @@ const LoginWithGoogleBtn = ({ formLoading, setFormLoading }) => {
       >
         {loading && <RiLoader4Line size={20} className="animate-spin" />}
         <span>Continue with Google</span>
-        <img
-          src="/assets/images/google.png"
-          className="w-7 h-7 object-contain"
-          alt=""
-        />
+        <FcGoogle className="size-7"/>
       </button>
       {error && <Form_errors_message message={error} />}
     </>

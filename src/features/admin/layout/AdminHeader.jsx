@@ -18,7 +18,7 @@ const AdminHeader = () => {
           <button className="flex items-center gap-2.5 text-xs hover:bg-hover-bg! cursor-pointer p-1.5! rounded-sm">
             <div className="w-10 h-10 rounded-full overflow-hidden flex-center ">
               <img
-                src="/assets/users/user 1.png"
+                src="https://res.cloudinary.com/dsqaber42/image/upload/v1797164894/user_9_m1am1r.png"
                 className="max-w-full"
                 alt=""
                 loading="lazy"

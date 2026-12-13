@@ -8,7 +8,6 @@ import { useCartContext } from "@/features/cart/context/CartMenuContext";
 const ProductActions = ({ productData }) => {
   const { addProductToCart, selectedCount, setSelectedCount } =
     useProductDetailsContext();
-
   const { handleFavoriteItems, favoriteItems } = useFavoriteContext();
   const { setIsOpenCart } = useCartContext();
   return (
@@ -18,8 +17,7 @@ const ProductActions = ({ productData }) => {
           <button
             className="hover:text-orange"
             onClick={() => {
-              if (selectedCount < productData.stock)
-                setSelectedCount((prev) => prev + 1);
+              setSelectedCount((prev) => prev + 1);
             }}
           >
             <FiPlus />

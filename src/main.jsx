@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import "./animations/custom-animation.css";
 import { BrowserRouter } from "react-router-dom";
 import QuickViewPopupsProvider from "@/features/products/context/QuickViewPopupsProvider";
 import NotificationProvider from "@/context/NotificationProvider";

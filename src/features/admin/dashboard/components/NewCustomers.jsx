@@ -7,21 +7,24 @@ const NewCustomers = () => {
       name: "Ahmed Tarek",
       date: "May 19, 2024",
       totalOrders: 2,
-      avatar: "/assets/users/user 4.png",
+      avatar:
+        "https://res.cloudinary.com/dsqaber42/image/upload/v1797164908/user_7_iqpslf.png",
     },
     {
       id: 2,
       name: "Menna Elsayed",
       date: "May 19, 2024",
       totalOrders: 1,
-      avatar: "/assets/users/user 15.png",
+      avatar:
+        "https://res.cloudinary.com/dsqaber42/image/upload/v1797164901/user_11_ehqrf0.png",
     },
     {
       id: 3,
       name: "Khaled Ibrahim",
       date: "May 18, 2024",
       totalOrders: 3,
-      avatar: "/assets/users/user 3.png",
+      avatar:
+        "https://res.cloudinary.com/dsqaber42/image/upload/v1797164907/user_6_sowk39.png",
     },
   ];
 

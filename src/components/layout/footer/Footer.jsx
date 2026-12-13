@@ -1,5 +1,4 @@
 import "./Footer.css";
-import { assets } from "../../../assets/assets.js";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -9,7 +8,6 @@ import {
   FaMessage,
   FaLocationDot,
   FaWhatsapp,
-  FaRegEnvelope,
   FaXTwitter,
   FaInstagram,
   FaEnvelope,
@@ -44,7 +42,11 @@ const Footer = () => {
       <div className="foot">
         <div className="logo-container">
           <div className="logo">
-            <img src={assets.logo_img} alt="" loading="lazy" />
+            <img
+              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png"
+              alt=""
+              loading="lazy"
+            />
             <p>
               Mercado - <span>Online Shopping</span>
             </p>

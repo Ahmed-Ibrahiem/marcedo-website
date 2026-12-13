@@ -40,11 +40,18 @@ const ProductDetailsProvider = ({ productData, children }) => {
     const variants = getSelectedVariants();
     if (!productData) return;
 
+    const stock = variants ? variants.stock : productData.stock;
+
+    if (stock < selectedCount) {
+      toast(<p>The currently available quantity {stock}</p>);
+      return;
+    }
+
     const data = { ...productData, variants };
 
     addItem(data, selectedCount);
 
-    toast.success(<Success_Toast message={"The Products Has Been Added"} />);
+    toast(<Success_Toast message={"The Products Has Been Added"} />);
 
     setSelectedCount(1);
   };

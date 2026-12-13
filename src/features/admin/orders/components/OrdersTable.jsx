@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import OrderTableHead from "./OrderTableHead";
 import OrdersGrid from "./OrdersGrid";
-import { assets } from "@/assets/assets";
 import { FaFilter } from "react-icons/fa6";
 import TableControlsBtns from "@/features/admin/products/components/TableControlsBtns";
 
@@ -55,7 +54,7 @@ const OrdersTable = ({ orders }) => {
       ) : (
         <div className="grow w-full flex-center-col gap-2">
           <img
-            src={assets.emptyBox}
+            src="https://res.cloudinary.com/dsqaber42/image/upload/v1787694240/22dba3b5-f90e-41d3-affd-d7e08864f82f_mlfuho.png"
             className="max-w-50 max-h-50 object-contain"
             alt="empty orders"
           />

@@ -5,7 +5,7 @@ const Coming_soon = () => {
     <div className="mt-12.5 flex w-full flex-col items-center justify-center gap-75">
       <img
         className="w-125 max-w-[90%]"
-        src="/assets/images/coming_soon.png"
+        src="https://res.cloudinary.com/dsqaber42/image/upload/v1797163993/coming_soon_nemxpn.png"
         alt=""
       />
       <Link

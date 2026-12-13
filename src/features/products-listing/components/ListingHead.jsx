@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { display_image } from "../../../assets/assets";
 import { FaFilter } from "react-icons/fa6";
 import { useProductsListingContext } from "../context/ProductsListingContext";
+import { displayImages } from "@/data/data";
 
 const ListingHead = ({
   gridMode,
@@ -87,7 +87,7 @@ const ListingHead = ({
 
       {/* Display options - hidden on <= 768px */}
       <div className="w-fit flex items-center gap-5 max-[765px]:hidden">
-        {display_image.map((btn) => (
+        {displayImages.map((btn) => (
           <button
             key={btn.count}
             onClick={() => setGridMode(btn.count)}

@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { assets } from "../../assets/assets";
 
 const Logo = ({ logoStyle }) => {
   return (
@@ -9,7 +8,7 @@ const Logo = ({ logoStyle }) => {
     >
       <div className="w-12">
         <img
-          src={assets.logo_img}
+          src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png"
           alt=""
           loading="lazy"
           className="max-w-full object-contain"

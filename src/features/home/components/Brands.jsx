@@ -56,7 +56,7 @@ const Brands = () => {
             className="relative w-102.5 min-w-70 max-w-full h-65 p-5 rounded-[15px] overflow-hidden bg-(--one-color)"
           >
             <img
-              src="/assets/images/brand_one.png"
+              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160040/brand_one_tbptct.png"
               loading="lazy"
               alt=""
               className="absolute bottom-0 -right-0.5 z-0 h-full max-h-full max-md:max-h-[70%]! object-contain"
@@ -83,7 +83,7 @@ const Brands = () => {
             className="relative w-102.5 min-w-70 max-w-full h-65 p-5 rounded-[15px] overflow-hidden bg-(--two-color)"
           >
             <img
-              src="/assets/images/brand_two.png"
+              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160047/brand_two_pvslbd.png"
               loading="lazy"
               alt=""
               className="absolute bottom-0 -right-0.5 z-0 h-full max-h-full max-md:max-h-[70%]! object-contain"
@@ -110,13 +110,13 @@ const Brands = () => {
             className="relative w-102.5 min-w-70 max-w-full h-65 p-5 rounded-[15px] overflow-hidden bg-(--three-color)"
           >
             <img
-              src="/assets/images/brand_three1.png"
+              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160084/brand_three1_yhqbjv.png"
               alt=""
               loading="lazy"
               className="absolute top-0 right-0 z-0 object-contain max-md:max-h-[50%]!"
             />
             <img
-              src="/assets/images/brand_three2.png"
+              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160083/brand_three2_jrgwce.png"
               alt=""
               loading="lazy"
               className="absolute bottom-0 right-0 z-0 object-contain max-md:max-h-[50%]!"

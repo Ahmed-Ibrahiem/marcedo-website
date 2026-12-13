@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { useWatch } from "react-hook-form";
-import {
-  address_15_shopping_cost,
-  address_20_shopping_cost,
-} from "../../../assets/assets";
+
 import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import {
+  address15ShoppingCost,
+  address20ShoppingCost,
+  suggestionsAddresses,
+} from "@/data/data";
 
 const DEFAULT_SHIPPING = "enter your shipping address";
 
@@ -17,7 +19,7 @@ const CalculatePrice = () => {
   const [shopping, set_shopping] = useState(DEFAULT_SHIPPING);
 
   // Get payment form, address suggestions, shopping_cost setter, total, and discount info from checkout Context
-  const { payment_form, suggestions, set_shipping_cost, total, discount_info } =
+  const { payment_form, set_shipping_cost, total, discount_info } =
     useCheckoutContext();
 
   // Watch the address field in real-time using react-hook-form
@@ -36,12 +38,12 @@ const CalculatePrice = () => {
       set_shipping_cost(0);
     } else if (
       // Address matches 15% shopping_cost zone OR is not in the suggestions list (unknown address)
-      address_15_shopping_cost.includes(normalizedAddress) ||
-      !suggestions.includes(normalizedAddress)
+      address15ShoppingCost.includes(normalizedAddress) ||
+      !suggestionsAddresses.includes(normalizedAddress)
     ) {
       set_shipping_cost(15);
       set_shopping("$15");
-    } else if (address_20_shopping_cost.includes(normalizedAddress)) {
+    } else if (address20ShoppingCost.includes(normalizedAddress)) {
       // Address matches 20% shopping_cost zone
       set_shipping_cost(20);
       set_shopping("$20");
@@ -49,7 +51,7 @@ const CalculatePrice = () => {
       // Address is valid and not in any shopping_cost zone — free shipping
       set_shopping("Free");
     }
-  }, [shopping_address, set_shipping_cost, suggestions]);
+  }, [shopping_address, set_shipping_cost]);
 
   return (
     <div className="flex flex-col gap-2.5 [&>div]:flex [&>div]:flex-wrap [&>div]:items-center [&>div]:justify-between [&>div]:gap-5 [&>div]:text-sm [&>div]:leading-5">

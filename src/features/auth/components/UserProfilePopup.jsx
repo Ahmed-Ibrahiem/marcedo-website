@@ -1,4 +1,4 @@
-import { FaXmark } from "react-icons/fa6";
+import { FaUserTie, FaXmark } from "react-icons/fa6";
 import { FaRegUser, FaSignOutAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
@@ -41,7 +41,7 @@ const UserProfilePopup = () => {
                 </div>
               ) : (
                 <div className="flex-center hidden! md:flex! w-12 md:w-20 h-12 md:h-20 rounded-full bg-gray-light text-orange text-xl">
-                  <FaRegUser size={30} />
+                  {user.role === 'admin' ? <FaUserTie size={30} /> : <FaRegUser size={30} />}
                 </div>
               )}
               <h3 className="line-clamp-1 block">{user.email}</h3>

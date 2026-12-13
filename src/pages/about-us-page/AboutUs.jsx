@@ -58,7 +58,7 @@ const AboutUs = () => {
               </div>
             )}
             <img
-              src="/assets/banner2.png"
+              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797161696/banner2_rhpkkl.png"
               onLoad={() => setImageLoaded(true)}
               className={`block max-w-full h-auto ${
                 imageLoaded ? "opacity-100" : "opacity-0"
@@ -100,7 +100,7 @@ const AboutUs = () => {
       >
         {/* Poster image (zooms a bit on hover) */}
         <img
-          src="/assets/modern1.jpg"
+          src="https://res.cloudinary.com/dsqaber42/image/upload/v1797161684/modern1_pfivye.jpg"
           className="absolute -top-30 left-1/2 -translate-x-1/2 min-w-full object-cover transition-all duration-500 ease-in-out group-hover:min-w-[110%]"
           alt=""
           loading="lazy"

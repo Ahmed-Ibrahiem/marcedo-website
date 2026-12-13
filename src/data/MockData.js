@@ -3255,7 +3255,8 @@ export const reviews = [
     created_at: "2026-01-15T14:30:00Z",
     rating: 5,
     user_id: "user_101_1",
-    user_image: "/assets/users/user-female-1.png",
+    user_image:
+      "https://res.cloudinary.com/dsqaber42/image/upload/v1797164890/user_12_zlguls.png",
     comment:
       "This dress exceeded my expectations! The denim is soft but sturdy, and the tie detail adds a nice touch. Fits perfectly.",
     type: "global",
@@ -3270,7 +3271,8 @@ export const reviews = [
     created_at: "2026-01-10T09:15:00Z",
     rating: 4,
     user_id: "user_101_2",
-    user_image: "/assets/users/user-male-1.png",
+    user_image:
+      "https://res.cloudinary.com/dsqaber42/image/upload/v1797164906/user_5_sss2xm.png",
     comment:
       "Good dress for the price. The camel color looks exactly as shown. Shipping was fast.",
     type: "global",
@@ -3285,7 +3287,8 @@ export const reviews = [
     created_at: "2026-01-05T18:45:00Z",
     rating: 5,
     user_id: "user_101_3",
-    user_image: "/assets/users/user-female-2.png",
+    user_image:
+      "https://res.cloudinary.com/dsqaber42/image/upload/v1797164899/user_16_jnffkg.png",
     comment:
       "Absolutely gorgeous! Wore it to a brunch and received so many compliments. Will buy more colors.",
     type: "global",
@@ -3301,7 +3304,8 @@ export const reviews = [
     created_at: "2026-01-14T12:00:00Z",
     rating: 5,
     user_id: "user_102_1",
-    user_image: "/assets/users/user-female-3.png",
+    user_image:
+      "https://res.cloudinary.com/dsqaber42/image/upload/v1797164897/user_18_l9bjpb.png",
     comment:
       "So elegant and sexy! The satin feels luxurious. Perfect for date night.",
     type: "global",
@@ -3316,7 +3320,8 @@ export const reviews = [
     created_at: "2026-01-09T08:30:00Z",
     rating: 4,
     user_id: "user_102_2",
-    user_image: "/assets/users/user-male-2.png",
+    user_image:
+      "https://res.cloudinary.com/dsqaber42/image/upload/v1797164903/user_1_ublvs5.png",
     comment:
       "Nice dress but runs a bit small. Size up if you're between sizes.",
     type: "global",
@@ -5533,12 +5538,12 @@ export const categories = [
     slug: "electronics",
     parent_id: null,
     id: "cat_001",
-    icon: "/assets/collections/electronics.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161995/electronics_kt1gtq.png",
     level: 1,
     is_active: true,
   },
   {
-    icon: "/assets/collections/phones.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161998/phones_jd4bdg.png",
     id: "cat_002",
     is_active: true,
     level: 2,
@@ -5551,14 +5556,14 @@ export const categories = [
     slug: "smartwatch",
     parent_id: "cat_001",
     id: "cat_003",
-    icon: "/assets/collections/smart-watch.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797162002/smart-watch_phcnse.png",
     is_active: true,
     level: 2,
   },
   {
     level: 1,
     is_active: true,
-    icon: "/assets/collections/perfum.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797162000/perfum_sxsga3.png",
     id: "cat_004",
     parent_id: null,
     name: "Parfum",
@@ -5570,7 +5575,7 @@ export const categories = [
     slug: "bodycon-dresses",
     is_active: true,
     level: 2,
-    icon: "/assets/collections/bodycon.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161993/bodycon_mknw2n.png",
     id: "cat_bodycon",
   },
   {
@@ -5580,19 +5585,19 @@ export const categories = [
     is_active: true,
     level: 2,
     id: "cat_casual",
-    icon: "/assets/collections/casual_dresses.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161995/casual_dresses_em6wy3.png",
   },
   {
     is_active: true,
     level: 1,
     id: "cat_dresses",
-    icon: "/assets/collections/dresses.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161994/dresses_qexwlt.png",
     name: "Women Dresses",
     slug: "dresses",
     parent_id: null,
   },
   {
-    icon: "/assets/collections/women_formal.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797162014/women_formal_fca6cc.png",
     id: "cat_formal",
     is_active: true,
     level: 2,
@@ -5605,7 +5610,7 @@ export const categories = [
     parent_id: "cat_dresses",
     name: "Women Party",
     id: "cat_party",
-    icon: "/assets/collections/women_party.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797162017/women_party_nlzxid.png",
     is_active: true,
     level: 2,
   },
@@ -5613,7 +5618,7 @@ export const categories = [
     level: 2,
     is_active: true,
     id: "cat_sporty",
-    icon: "/assets/collections/women_sporty.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161988/women_sporty_dvisq6.png",
     name: "Sporty Dresses",
     slug: "sporty-dresses",
     parent_id: "cat_dresses",
@@ -5623,12 +5628,12 @@ export const categories = [
     slug: "summer-dresses",
     parent_id: "cat_dresses",
     id: "cat_summer",
-    icon: "/assets/collections/women_summer.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161998/women_summer_wbbfnu.png",
     is_active: true,
     level: 2,
   },
   {
-    icon: "/assets/collections/women_work.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161998/women_work_ks3811.png",
     id: "cat_work",
     is_active: true,
     level: 2,
@@ -5638,7 +5643,7 @@ export const categories = [
   },
   {
     id: "cat_wrap",
-    icon: "/assets/collections/women_wrap.png",
+    icon: "https://res.cloudinary.com/dsqaber42/image/upload/v1797161991/women_wrap_uaq45m.png",
     is_active: true,
     level: 2,
     name: "Wrap Dresses",
@@ -5646,6 +5651,7 @@ export const categories = [
     parent_id: "cat_dresses",
   },
 ];
+
 export const products = [
   {
     is_best_seller: false,
@@ -14597,6 +14603,7 @@ export const variants = [
     ],
   },
 ];
+
 export const shipping = [
   // Product 101
   {

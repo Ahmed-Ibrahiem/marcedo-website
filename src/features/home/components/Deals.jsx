@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { assets, deals_data } from "../../../assets/assets";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RiArrowRightUpLongLine } from "react-icons/ri";
+import { dealsData } from "@/data/data";
 
 // ---------------------------------------------------------------------------
 // Shared class fragments (kept as full literal strings so Tailwind can detect them)
@@ -45,13 +45,13 @@ const side_banner_styles = [
 // Round arrow button on the banners (.banner_icon)
 const banner_icon_styles = [
   "absolute right-0 bottom-0 z-[2] flex size-[50px] items-center justify-center",
-  "rounded-full border-2 border-[color:var(--orange-color)] bg-[color:var(--white-color)]",
+  "rounded-full border-2 border-orange bg-[color:var(--white-color)]",
   "[outline:10px_solid_var(--white-color)]",
   "hover:shadow-[inset_0_0_5px_var(--orange-color)]",
 ].join(" ");
 
 // Spec rows (.product_brand / .product_os / ...)
-const spec_row = `flex items-center gap-5 text-[length:var(--font-18)] max-[950px]:text-[length:var(--font-16)] ${regular}`;
+const spec_row = `flex items-center gap-5 text-lg max-[950px]:text-[length:var(--font-16)] ${regular}`;
 
 const specs = [
   ["Brand Name:", "Apple"],
@@ -122,7 +122,7 @@ const Deals = () => {
   ];
 
   return (
-    <div className="mt-[50px] w-full">
+    <div className="mt-12.5 w-full">
       <div className="container flex flex-wrap gap-5">
         {/* Main deal card section */}
         <motion.div
@@ -138,30 +138,30 @@ const Deals = () => {
           viewport={{ amount: 0.2, once: true }}
           className="relative flex max-h-full w-[max(65%,600px)] grow flex-col gap-5"
         >
-          <h2 className="w-full rounded-[15px] bg-[color:var(--orange-lite-color)] p-[15px] pl-[30px] text-[length:var(--font-20)] font-semibold">
+          <h2 className="w-full rounded-xl bg-orange-lite p-3.75 pl-7.5 text-xl font-semibold">
             Deals Of The Day
           </h2>
           <div className="relative">
             <div
-              className={`flex h-[530px] w-full gap-5 rounded-[15px] border-2 px-[15px] py-10 ${gray_border} [mask:radial-gradient(80px_at_bottom_right,#0000_98%,#000)] max-[750px]:h-full max-[750px]:flex-wrap max-[750px]:gap-[30px]`}
+              className={`flex h-132.5 w-full gap-5 rounded-xl border-2 px-3.75 py-10 ${gray_border} [mask:radial-gradient(80px_at_bottom_right,#0000_98%,#000)] max-[750px]:h-full max-[750px]:flex-wrap max-[750px]:gap-7.5`}
             >
               {/* Thumbnail gallery — clicking a thumbnail switches the main image */}
               <div className="flex flex-col gap-5">
-                {deals_data.variants.map((variable, index) => {
+                {dealsData.variants.map((variable, index) => {
                   const active = currentImgColor == variable.color;
                   return (
                     <button
-                      className={`flex size-[100px] items-center justify-center rounded-[10px] border-2 max-[950px]:size-[80px] ${
+                      className={`flex size-25 items-center justify-center rounded-[10px] border-2 max-[950px]:size-20 ${
                         active
-                          ? "border-[color:var(--border-color)] bg-[color:var(--border-color)]"
+                          ? "border-border bg-border"
                           : `${gray_border} bg-transparent`
                       }`}
                       key={index}
                       onClick={() => setCurrentImgColor(variable.color)}
                     >
-                      {/* w-[200px] came from `.deals_section img`; it is capped by max-w */}
+                      {/* w-50 came from `.deals_section img`; it is capped by max-w */}
                       <img
-                        className="w-[200px] max-h-[90px] max-w-[90px] object-contain max-[950px]:max-h-[70px] max-[950px]:max-w-[70px]"
+                        className="w-50 max-h-22.5 max-w-22.5 object-contain max-[950px]:max-h-17.5 max-[950px]:max-w-17.5"
                         src={variable.image}
                         alt=""
                         loading="lazy"
@@ -172,21 +172,19 @@ const Deals = () => {
               </div>
 
               {/* Main product image — only the selected color variant is visible */}
-              <div className="relative flex w-[270px] max-w-[280px] items-center justify-center max-[950px]:min-w-[200px] max-[750px]:max-w-[200px] max-[750px]:min-w-[150px]">
-                {render_main_images(deals_data.variants, currentImgColor)}
+              <div className="relative flex w-67.5 max-w-70 items-center justify-center max-[950px]:min-w-50 max-[750px]:max-w-50 max-[750px]:min-w-37.5">
+                {render_main_images(dealsData.variants, currentImgColor)}
               </div>
 
               {/* Product info and specs */}
-              <div className="flex flex-col gap-[15px] max-[950px]:min-w-[320px] max-[750px]:max-w-[250px] max-[750px]:min-w-[250px]">
-                <h3
-                  className={`mb-2.5 text-[length:var(--font-20)] max-[950px]:text-[length:var(--font-18)] ${bold}`}
-                >
+              <div className="flex flex-col gap-3.75 max-[950px]:min-w-[320px] max-[750px]:max-w-62.5 max-[750px]:min-w-62.5">
+                <h3 className={`mb-2.5 text-xl max-[950px]:text-lg ${bold}`}>
                   Apple iPhone 15 (128G) - Black
                 </h3>
-                <div className="flex items-center gap-2.5 text-[length:var(--font-20)] max-[950px]:text-[length:var(--font-18)]">
-                  <span className={`text-[color:var(--orange-color)] ${bold}`}>
+                <div className="flex items-center gap-2.5 text-xl max-[950px]:text-lg">
+                  <span className={`text-orange ${bold}`}>
                     <span
-                      className={`text-[length:var(--font-14)] text-[color:var(--black-color)] max-[950px]:text-[length:var(--font-13)] ${regular}`}
+                      className={`text-sm text-black max-[950px]:text-[13px] ${regular}`}
                     >
                       EGP
                     </span>{" "}
@@ -203,18 +201,18 @@ const Deals = () => {
 
                 {/* Countdown timer showing remaining time for the deal */}
                 <div
-                  className={`mt-5 flex items-center gap-[15px] border-b pb-[15px] max-[950px]:flex-col max-[950px]:items-start ${gray_border}`}
+                  className={`mt-5 flex items-center gap-3.75 border-b pb-3.75 max-[950px]:flex-col max-[950px]:items-start ${gray_border}`}
                 >
                   <span
-                    className={`w-[130px] text-[length:var(--font-14)] leading-[1.5] uppercase max-[950px]:w-full ${bold}`}
+                    className={`w-32.5 text-sm leading-normal uppercase max-[950px]:w-full ${bold}`}
                   >
                     hurry up! promotion will expires in
                   </span>
-                  <div className="flex items-center gap-[15px]">
+                  <div className="flex items-center gap-3.75">
                     {timer_parts.map(({ value, unit }) => (
                       <span
                         key={unit}
-                        className={`h-[45px] w-[60px] rounded-[10px] border-2 text-center text-[length:var(--font-18)] leading-[2.4] max-[950px]:h-[40px] max-[950px]:w-[50px] max-[950px]:text-[length:var(--font-16)] max-[950px]:leading-[2.3] ${gray_border} ${bold}`}
+                        className={`h-11.25 w-15 rounded-[10px] border-2 text-center text-lg leading-[2.4] max-[950px]:h-10 max-[950px]:w-12.5 max-[950px]:text-[16px] max-[950px]:leading-[2.3] ${gray_border} ${bold}`}
                       >
                         {value}
                         {unit}
@@ -227,18 +225,13 @@ const Deals = () => {
                 <div className="flex flex-col gap-2.5">
                   <div className="flex h-2.5 w-full items-center overflow-hidden rounded-[20px] bg-[#ededed]">
                     <span
-                      className="h-full bg-[color:var(--orange-color)]"
+                      className="h-full bg-orange"
                       style={{ width: `${(24 / 50) * 100}%` }}
                     ></span>
                   </div>
                 </div>
-                <p
-                  className={`flex items-center gap-2.5 text-[length:var(--font-14)] ${bold}`}
-                >
-                  <span className="text-[color:var(--orange-color)]">
-                    Sold:
-                  </span>{" "}
-                  24 / 50
+                <p className={`flex items-center gap-2.5 text-sm ${bold}`}>
+                  <span className="text-orange">Sold:</span> 24 / 50
                 </p>
               </div>
             </div>
@@ -248,7 +241,7 @@ const Deals = () => {
           {/* Button to navigate to the full product details page */}
           <Link
             to={`/product_detials/`}
-            className="absolute right-0 bottom-0 flex size-[50px] cursor-pointer items-center justify-center rounded-full bg-[color:var(--orange-color)] text-white! hover:shadow-[0_0_5px_var(--orange-color)]"
+            className="absolute right-0 bottom-0 flex size-12.5 cursor-pointer items-center justify-center rounded-full bg-orange text-white! hover:shadow-[0_0_5px_var(--orange-color)]"
           >
             <RiArrowRightUpLongLine size={30} />
           </Link>
@@ -266,13 +259,13 @@ const Deals = () => {
             transition: { ease: "linear", duration: 0.5 },
           }}
           viewport={{ amount: 0.2, once: true }}
-          className="flex max-h-[600px] w-[30%] min-w-[400px] grow flex-col justify-between gap-5 max-[1275px]:max-h-[250px] max-[1275px]:min-w-[48%] max-[1275px]:flex-row max-[950px]:max-h-[500px] max-[950px]:flex-col"
+          className="flex max-h-150 w-[30%] min-w-100 grow flex-col justify-between gap-5 max-[1275px]:max-h-62.5 max-[1275px]:min-w-[48%] max-[1275px]:flex-row max-[950px]:max-h-[500px] max-[950px]:flex-col"
         >
           <div className={side_banner_styles}>
-            <div className="relative flex h-full items-center justify-center overflow-hidden rounded-[15px]">
+            <div className="relative flex h-full items-center justify-center overflow-hidden rounded-xl">
               <img
                 loading="lazy"
-                src={assets.deals_side_banner1}
+                src="https://res.cloudinary.com/dsqaber42/image/upload/v1797157805/deals_side_banner1_uzpnbe.jpg"
                 alt=""
                 className="h-full w-full object-cover"
               />
@@ -282,9 +275,9 @@ const Deals = () => {
             </Link>
           </div>
           <div className={side_banner_styles}>
-            <div className="relative flex h-full items-center justify-center overflow-hidden rounded-[15px]">
+            <div className="relative flex h-full items-center justify-center overflow-hidden rounded-xl">
               <img
-                src={assets.deals_side_banner2}
+                src="https://res.cloudinary.com/dsqaber42/image/upload/v1797157806/deals_side_banner2_sxd61o.jpg"
                 alt=""
                 className="h-full w-full object-cover"
                 loading="lazy"
@@ -309,10 +302,10 @@ const render_main_images = (variants, current_color) =>
         loading="lazy"
         src={variable.image}
         key={index}
-        className={`w-full max-w-full object-contain [transition:var(--slow-transition)] ${
+        className={`w-full max-w-full object-contain duration-700! ${
           active
-            ? "relative [transform:scale(1)_rotateY(0)] opacity-100"
-            : "absolute [transform:scale(0)_rotateY(360deg)] opacity-0"
+            ? "relative transform-[scale(1)_rotateY(0)] opacity-100"
+            : "absolute transform-[scale(0)_rotateY(360deg)] opacity-0"
         }`}
       />
     );

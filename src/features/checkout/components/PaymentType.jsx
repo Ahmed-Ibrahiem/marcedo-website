@@ -1,6 +1,5 @@
 import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import CreditCardForm from "./CreditCardForm";
-import image from "/assets/images/credit_card.svg";
 import { useWatch } from "react-hook-form";
 
 // Shared classes for every option row (was `.payment_options section`)
@@ -72,7 +71,7 @@ const PaymentType = () => {
             Credit card
           </label>
           <img
-            src={image}
+            src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160588/credit_card_sfxwtp.svg"
             className="w-8.75 absolute top-1/2 right-5 -translate-y-1/2"
             loading="lazy"
           />

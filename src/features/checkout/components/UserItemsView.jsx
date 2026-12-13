@@ -1,10 +1,10 @@
 import { useState } from "react";
 import CalculatePrice from "./CalculatePrice";
-import { discount_codes } from "../../../assets/assets";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 import CheckoutItem from "./Item";
+import { discountCodes } from "@/data/data";
 
 const UserItemsView = () => {
   // Get cart items from cart Context
@@ -21,7 +21,7 @@ const UserItemsView = () => {
 
   const handleApplyDiscount = () => {
     const normalizedCode = discount_code.trim();
-    const matchedDiscount = discount_codes.find(
+    const matchedDiscount = discountCodes.find(
       (dis) => dis.code === normalizedCode,
     );
 

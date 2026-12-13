@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { createOrder } from "@/features/checkout/services/checkoutServices";
@@ -78,26 +77,9 @@ const payment_schema = (isLoggedIn) =>
  * shipping costs, discounts, and order submission
  **/
 const Checkout_provider = ({ children }) => {
-  const [suggestions, set_suggestinos] = useState([]);
   const { cartItemsData, SubtotalItemsPrice } = useCartContext();
   const { user } = useAuthContext();
   const navigate = useNavigate();
-
-  /**
-   * Effect hook to fetch address suggestions from JSON file
-   * Converts all suggestions to lowercase for case-insensitive matching
-   **/
-  useEffect(() => {
-    const get_data = async () => {
-      const req = await axios.get("/Address.json");
-      if (req.status === 200) {
-        const res = req.data;
-        const data = res.map((word) => word.toLowerCase());
-        set_suggestinos(data);
-      }
-    };
-    get_data();
-  }, []);
 
   /**
    * Initialize React Hook Form with payment schema validation
@@ -235,7 +217,6 @@ const Checkout_provider = ({ children }) => {
    **/
   const value = {
     payment_form,
-    suggestions,
     onSubmit,
     shipping_cost,
     set_shipping_cost,

@@ -1,6 +1,6 @@
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import React from "react";
-import { FaRegUser } from "react-icons/fa6";
+import { FaRegUser, FaUserTie } from "react-icons/fa";
 
 const Auth_menu_btn = () => {
   const { setProfileOpen, set_auth_open, user } = useAuthContext();
@@ -12,11 +12,7 @@ const Auth_menu_btn = () => {
           className="flex-center gap-2.5 cursor-pointer"
           onClick={() => set_auth_open((prev) => !prev)}
         >
-          <img
-            src={"/assets/images/account.png"}
-            loading="lazy"
-            className="w-6.25"
-          />
+          <FaRegUser className="text-orange size-7 md:size-8" />
           <div className="text-sm text-gray hidden! lg:block!">
             <span>Sign In</span>
             <p>Account</p>
@@ -35,6 +31,8 @@ const Auth_menu_btn = () => {
               <div className="img_box">
                 <img src={user.avatar} loading="lazy" />
               </div>
+            ) : user.role === "admin" ? (
+              <FaUserTie size={20} />
             ) : (
               <FaRegUser size={20} />
             )}
