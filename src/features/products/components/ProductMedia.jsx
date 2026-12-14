@@ -5,6 +5,7 @@ import { FaAngleLeft, FaAngleRight } from "react-icons/fa";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { getProductMedia } from "../services/ProductDetailsServices";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 const ProductMedia = ({ productData }) => {
   const [mainIndex, setMainIndex] = useState(0);
   const [imageLoaded, setImageLoaded] = useState(true);
@@ -42,7 +43,7 @@ const ProductMedia = ({ productData }) => {
             />
           )}
           <img
-            src={productsMedia?.gallery[mainIndex]}
+            src={optimizeCloudinaryUrl(productsMedia?.gallery[mainIndex], 500)}
             onLoad={() => setImageLoaded(false)}
             loading="lazy"
             className={`max-w-[90%] max-h-80 md:max-h-100 lg:max-h-100  opacity-100!`}
@@ -52,7 +53,7 @@ const ProductMedia = ({ productData }) => {
         {/* Start Gallay product */}
         <div className="mx-auto relative flex items-center justify-center max-w-full 2xl:w-full group mt-2.5">
           {/* Prev btn */}
-          {productsMedia?.gallery?.length >= 4 && (
+          {productsMedia?.gallery?.length > 4 && (
             <button
               className={`${scrollBtnStyle} -left-3.5 `}
               onClick={() => swiperRef.current.slidePrev()}
@@ -68,7 +69,7 @@ const ProductMedia = ({ productData }) => {
                 swiperRef.current = swiper;
               }}
               navigation={true}
-              loop={true}
+              loop={productsMedia?.gallery?.length > 5}
               slidesPerView={4}
               breakpoints={{
                 300: {
@@ -123,7 +124,7 @@ const ProductMedia = ({ productData }) => {
           )}
 
           {/* Next btn */}
-          {productsMedia?.gallery?.length >= 4 && (
+          {productsMedia?.gallery?.length > 4 && (
             <button
               className={`${scrollBtnStyle} -right-3.5`}
               onClick={() => swiperRef.current.slideNext()}
@@ -168,7 +169,7 @@ const ImageStyle = ({ src, imageStyle }) => {
       )}
       <img
         loading="lazy"
-        src={src}
+        src={optimizeCloudinaryUrl(src, 500)}
         onLoad={() => setLoaded(false)}
         className={imageStyle}
         style={{ opacity: loaded ? 0 : 1 }}

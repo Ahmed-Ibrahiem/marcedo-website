@@ -1,4 +1,5 @@
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import { useState } from "react";
 import { FaMinus, FaPlus, FaTrashAlt } from "react-icons/fa";
 import Skeleton from "react-loading-skeleton";
@@ -17,7 +18,7 @@ const ItemOfCart = ({ item_data }) => {
             className="max-w-[80%] max-h-[90%] object-contain"
             loading="lazy"
             onLoad={() => setLoaded(false)}
-            src={item_data.thumbnail}
+            src={optimizeCloudinaryUrl(item_data.thumbnail, 500)}
             alt={`The Image Of Product ${item_data.id}`}
           />
         )}

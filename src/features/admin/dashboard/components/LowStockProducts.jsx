@@ -1,3 +1,4 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import React from "react";
 
 const LowStockProducts = () => {
@@ -41,7 +42,7 @@ const LowStockProducts = () => {
             >
               <div className="img-box w-10 h-10 rounded-sm flex-center overflow-hidden bg-gray-light">
                 <img
-                  src={pro.image}
+                  src={optimizeCloudinaryUrl(pro.image, 500)}
                   className="max-w-[85%] "
                   alt=""
                   loading="lazy"

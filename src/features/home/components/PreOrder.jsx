@@ -1,3 +1,4 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import { motion } from "framer-motion";
 
 const PreOrder = () => {
@@ -28,7 +29,10 @@ const PreOrder = () => {
         {/* Image */}
         <div className="relative w-41.25 max-[1200px]:w-33.75 max-[1050px]:w-75 max-[1050px]:row-[1/4] max-[1050px]:col-[2/3] max-[1050px]:text-center">
           <img
-            src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160282/gaming_monitor_qm2v5v.png"
+            src={optimizeCloudinaryUrl(
+              "https://res.cloudinary.com/dsqaber42/image/upload/v1797160282/gaming_monitor_qm2v5v.png",
+              500,
+            )}
             loading="lazy"
             className="relative max-w-full object-contain drop-shadow-[0_0_25px_#67fffaa3]"
           />

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { popular_categories } from "../../../data/data";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const boxVeriants = {
   hidden: {
@@ -63,7 +64,7 @@ const PopularCategories = () => {
                 >
                   <div>
                     <img
-                      src={category.img}
+                      src={optimizeCloudinaryUrl(category.img, 500)}
                       alt=""
                       loading="lazy"
                       className="max-w-12.5 mr-5 object-contain"

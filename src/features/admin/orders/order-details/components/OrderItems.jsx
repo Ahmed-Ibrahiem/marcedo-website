@@ -1,3 +1,4 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import SectionWrapper from "./SectionWrapper";
 import { BsCart3 } from "react-icons/bs";
 
@@ -26,7 +27,7 @@ const OrderItems = ({ items, totalPrice }) => {
                   <div className="flex-start items-start! gap-1.5">
                     <div className="min-w-15 max-w-15 max-h-15 w-15 h-15 min-h-15 rounded-sm bg-gray-100 flex-center">
                       <img
-                        src={item.thumbnail}
+                        src={optimizeCloudinaryUrl(item.thumbnail, 500)}
                         className="max-w-[80%] max-h-[80%]"
                         alt=""
                       />

@@ -1,6 +1,7 @@
 import { useCheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import CreditCardForm from "./CreditCardForm";
 import { useWatch } from "react-hook-form";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 // Shared classes for every option row (was `.payment_options section`)
 const option_base = "flex items-center gap-2.5 border p-5 cursor-pointer";
@@ -71,7 +72,10 @@ const PaymentType = () => {
             Credit card
           </label>
           <img
-            src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160588/credit_card_sfxwtp.svg"
+            src={optimizeCloudinaryUrl(
+              "https://res.cloudinary.com/dsqaber42/image/upload/v1797160588/credit_card_sfxwtp.svg",
+              500,
+            )}
             className="w-8.75 absolute top-1/2 right-5 -translate-y-1/2"
             loading="lazy"
           />

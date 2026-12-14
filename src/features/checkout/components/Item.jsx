@@ -1,3 +1,5 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
+
 const CheckoutItem = ({ data }) => {
   return (
     <div className="flex-between gap-5 w-full">
@@ -5,7 +7,7 @@ const CheckoutItem = ({ data }) => {
         {/* Thumbnail with quantity badge */}
         <div className="relative flex-center shrink-0 w-15 h-15 md:w-18.75 md:h-18.75 border border-[#ccc] bg-white rounded-[10px]">
           <img
-            src={data.thumbnail}
+            src={optimizeCloudinaryUrl(data.thumbnail, 500)}
             alt=""
             loading="lazy"
             className="max-w-[90%] max-h-[90%]"

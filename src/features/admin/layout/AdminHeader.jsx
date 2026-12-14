@@ -1,6 +1,7 @@
 import React from "react";
 import Logo from "../../../components/ui/Logo";
 import { FaAngleDown, FaBell } from "react-icons/fa6";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const AdminHeader = () => {
   return (
@@ -18,7 +19,10 @@ const AdminHeader = () => {
           <button className="flex items-center gap-2.5 text-xs hover:bg-hover-bg! cursor-pointer p-1.5! rounded-sm">
             <div className="w-10 h-10 rounded-full overflow-hidden flex-center ">
               <img
-                src="https://res.cloudinary.com/dsqaber42/image/upload/v1797164894/user_9_m1am1r.png"
+                src={optimizeCloudinaryUrl(
+                  "https://res.cloudinary.com/dsqaber42/image/upload/v1797164894/user_9_m1am1r.png",
+                  500,
+                )}
                 className="max-w-full"
                 alt=""
                 loading="lazy"

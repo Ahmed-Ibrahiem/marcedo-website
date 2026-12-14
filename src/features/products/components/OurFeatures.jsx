@@ -1,3 +1,4 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import React from "react";
 
 const OurFeatures = () => {
@@ -9,7 +10,10 @@ const OurFeatures = () => {
       <img
         loading="lazy"
         className="max-w-[80%] 2xl:max-w-full"
-        src="/assets/images/policy-detailpage.avif"
+        src={optimizeCloudinaryUrl(
+          "https://res.cloudinary.com/dsqaber42/image/upload/v1797226921/policy-detailpage_yfu89c.avif",
+          500,
+        )}
         alt=""
       />
     </div>

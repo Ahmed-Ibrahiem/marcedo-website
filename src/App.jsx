@@ -1,40 +1,55 @@
+import { lazy, Suspense } from "react";
+import { Route, Routes } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+
+// Shared UI that must be available on every page (kept static)
 import Cart_popup from "@/features/cart/components/CartPopup";
 import QuickViewPopup from "@/features/products/components/QuickViewPopup";
 import UserProfilePopup from "@/features/auth/components/UserProfilePopup";
+import Auth_popup from "@/features/auth/components/AuthPopup";
 import Custom_message_toast from "@/components/ui/coming-soon/CustomMessageToast";
 import LoadingScreen from "@/components/ui/loading/LoadingScreen";
 import Scroll_button from "@/components/ui/ScrollButton";
-import { useAuthContext } from "@/features/auth/context/AuthContext";
-import Checkout_provider from "@/features/checkout/context/CheckoutProvider";
-import AboutUs from "@/pages/about-us-page/AboutUs";
-import Customers from "@/pages/admin/Customers";
-import Dashboard from "@/pages/admin/Dashboard";
-import OrderDetails from "@/pages/admin/OrderDetails";
-import Orders from "@/pages/admin/Orders";
-import NewProductForm from "@/features/admin/product-form/NewProductForm";
-import ProductsAdmin from "@/pages/admin/ProductsAdmin";
-import ProductsListing from "@/pages/products-listing/ProductsListing";
-import ProductsListingProvider from "@/features/products-listing/context/ProductsListingProvider";
-import Checkout_page from "@/pages/checkout/CheckoutPage";
-import ShopPage from "@/pages/shop/ShopPage";
-import Contact_page from "@/pages/contact-page/ContactPage";
-import Home from "@/pages/home/Home.jsx";
-import AdminLayout from "@/pages/layout/AdminLayout";
 import MainLayout from "@/pages/layout/MainLayout";
-import OrderSuccessfull from "@/pages/order-successful/OrderSuccessful";
-import ProductDetailsPage from "@/pages/product-details/ProductDetailsPage";
-import WishlistPage from "@/pages/wishlist/WishlistPage";
-import { Route, Routes } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import Auth_popup from "@/features/auth/components/AuthPopup";
+import Checkout_provider from "@/features/checkout/context/CheckoutProvider";
+import ProductsListingProvider from "@/features/products-listing/context/ProductsListingProvider";
+
+// Public pages: each one becomes its own chunk
+const Home = lazy(() => import("@/pages/home/Home"));
+const ShopPage = lazy(() => import("@/pages/shop/ShopPage"));
+const ProductDetailsPage = lazy(
+  () => import("@/pages/product-details/ProductDetailsPage"),
+);
+const ProductsListing = lazy(
+  () => import("@/pages/products-listing/ProductsListing"),
+);
+const AboutUs = lazy(() => import("@/pages/about-us-page/AboutUs"));
+const Contact_page = lazy(() => import("@/pages/contact-page/ContactPage"));
+const WishlistPage = lazy(() => import("@/pages/wishlist/WishlistPage"));
+const OrderSuccessfull = lazy(
+  () => import("@/pages/order-successful/OrderSuccessful"),
+);
+const Checkout_page = lazy(() => import("@/pages/checkout/CheckoutPage"));
+
+// Admin pages: never downloaded for normal visitors
+const AdminLayout = lazy(() => import("@/pages/layout/AdminLayout"));
+const Dashboard = lazy(() => import("@/pages/admin/Dashboard"));
+const Orders = lazy(() => import("@/pages/admin/Orders"));
+const OrderDetails = lazy(() => import("@/pages/admin/OrderDetails"));
+const ProductsAdmin = lazy(() => import("@/pages/admin/ProductsAdmin"));
+const Customers = lazy(() => import("@/pages/admin/Customers"));
+const NewProductForm = lazy(
+  () => import("@/features/admin/product-form/NewProductForm"),
+);
+
+// Listing page wrapped once so both routes share the same element
+const listingElement = (
+  <ProductsListingProvider>
+    <ProductsListing />
+  </ProductsListingProvider>
+);
 
 const App = () => {
-  const { is_loading } = useAuthContext();
-
-  if (is_loading) {
-    return <LoadingScreen />;
-  }
-
   return (
     <div className="app">
       <ToastContainer position="top-right" autoClose={3000} />
@@ -42,60 +57,53 @@ const App = () => {
       <Custom_message_toast />
       <QuickViewPopup />
 
-      <Routes>
-        <Route element={<MainLayout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/home" element={<Home />} />
+      {/* Suspense shows the fallback while a lazy page chunk is downloading */}
+      <Suspense fallback={<LoadingScreen />}>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/home" element={<Home />} />
+            <Route
+              path="/product_detials/:productSlug"
+              element={<ProductDetailsPage />}
+            />
+            <Route path="/wishlist" element={<WishlistPage />} />
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/contact-us" element={<Contact_page />} />
+            <Route path="/shop" element={<ShopPage />} />
+            <Route path="/categories/:categorySlug" element={listingElement} />
+            <Route path="/shop/:categorySlug" element={listingElement} />
+            <Route path="/order-success" element={<OrderSuccessfull />} />
+          </Route>
+
+          {/* AdminLayout itself waits for auth and checks the admin role */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="orders" element={<Orders />} />
+            <Route path="products" element={<ProductsAdmin />} />
+            <Route
+              path="products/add_new_product"
+              element={<NewProductForm />}
+            />
+            <Route
+              path="products/add_new_product/:product_id"
+              element={<NewProductForm />}
+            />
+            <Route path="customers" element={<Customers />} />
+            <Route path="orders/order/:orderId" element={<OrderDetails />} />
+          </Route>
+
           <Route
-            path="/product_detials/:productSlug"
-            element={<ProductDetailsPage />}
-          />
-          <Route path="/wishlist" element={<WishlistPage />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/contact-us" element={<Contact_page />} />
-          <Route path="/shop" element={<ShopPage />} />
-          <Route
-            path="/categories/:categorySlug"
+            path="/checkout"
             element={
-              <ProductsListingProvider>
-                <ProductsListing />
-              </ProductsListingProvider>
+              <Checkout_provider>
+                <Checkout_page />
+              </Checkout_provider>
             }
           />
-          <Route
-            path="/shop/:categorySlug"
-            element={
-              <ProductsListingProvider>
-                <ProductsListing />
-              </ProductsListingProvider>
-            }
-          />
-
-          <Route path="/order-success" element={<OrderSuccessfull />} />
-        </Route>
-
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="orders" element={<Orders />} />
-          <Route path="products" element={<ProductsAdmin />} />
-          <Route path="products/add_new_product" element={<NewProductForm />} />
-          <Route
-            path="products/add_new_product/:product_id"
-            element={<NewProductForm />}
-          />
-          <Route path="customers" element={<Customers />} />
-          <Route path="orders/order/:orderId" element={<OrderDetails />} />
-        </Route>
-        <Route
-          path="/checkout"
-          element={
-            <Checkout_provider>
-              <Checkout_page />
-            </Checkout_provider>
-          }
-        />
-      </Routes>
+        </Routes>
+      </Suspense>
 
       <Scroll_button />
       <Cart_popup />

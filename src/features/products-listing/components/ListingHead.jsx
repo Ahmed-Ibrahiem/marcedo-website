@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { FaFilter } from "react-icons/fa6";
 import { useProductsListingContext } from "../context/ProductsListingContext";
 import { displayImages } from "@/data/data";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ListingHead = ({
   gridMode,
@@ -97,7 +98,11 @@ const ListingHead = ({
               ${gridMode === btn.count ? "opacity-100" : "opacity-25"}
             `}
           >
-            <img src={btn.image} alt="" loading="lazy" />
+            <img
+              src={optimizeCloudinaryUrl(btn.image, 500)}
+              alt=""
+              loading="lazy"
+            />
           </button>
         ))}
       </div>

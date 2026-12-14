@@ -3,6 +3,7 @@ import { FaStar, FaXmark } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
 import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ReviewStepOne = () => {
   const { productData } = useReviewsContext();
@@ -42,7 +43,7 @@ const ReviewStepOne = () => {
       <div className="flex-center-col gap-5">
         <div className="image-box w-30 md:w-40 h-30 md:h-40 rounded-lg bg-gray-300 flex-center">
           <img
-            src={productData.thumbnail}
+            src={optimizeCloudinaryUrl(productData.thumbnail, 500)}
             alt=""
             className="max-w-[80%] max-h-[80%]!"
             loading="lazy"

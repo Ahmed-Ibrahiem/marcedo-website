@@ -1,3 +1,4 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import React from "react";
 
 const NewCustomers = () => {
@@ -54,7 +55,7 @@ const NewCustomers = () => {
                   <td className="px-2.5 py-1.5 flex items-center gap-5 font-bold">
                     <div className="w-7 h-7 bg-gray-light flex-center rounded-full overflow-hidden">
                       <img
-                        src={user.avatar}
+                        src={optimizeCloudinaryUrl(user.avatar , 500)}
                         className="max-h-full"
                         alt=""
                         loading="lazy"

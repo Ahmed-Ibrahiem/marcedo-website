@@ -3,6 +3,7 @@ import { SwiperSlide } from "swiper/react";
 import { motion } from "framer-motion";
 import ProductCard from "../../products/components/ProductCard.jsx";
 import SkeletonCard from "../../products/components/SkeletonCard.jsx";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices.js";
 
 const FeaturedProducts = ({ bestSellerProducts, isLoading }) => {
   return (
@@ -29,7 +30,10 @@ const FeaturedProducts = ({ bestSellerProducts, isLoading }) => {
           </div>
           <img
             className="w-110 mt-17.5"
-            src="https://res.cloudinary.com/dsqaber42/image/upload/v1797159847/feature_product_image_hxbrh6.png"
+            src={optimizeCloudinaryUrl(
+              "https://res.cloudinary.com/dsqaber42/image/upload/v1797159847/feature_product_image_hxbrh6.png",
+              500,
+            )}
             loading="lazy"
             alt=""
           />

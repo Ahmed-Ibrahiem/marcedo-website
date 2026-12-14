@@ -12,6 +12,7 @@ import useProductVariants from "../hooks/useProductVariants";
 import { useFavoriteContext } from "../../favorites/context/FavoriteMenuContext";
 import { useQuickViewPopupContext } from "../context/QuickViewPopupsContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ProductCard = ({ product, cardHeight }) => {
   const { handleFavoriteItems, favoriteItems } = useFavoriteContext();
@@ -87,7 +88,7 @@ const ProductCard = ({ product, cardHeight }) => {
               style={{ opacity: imageLoaded ? 1 : 0 }}
               loading="lazy"
               onLoad={() => setImageLoaded(true)}
-              src={product.thumbnail}
+              src={optimizeCloudinaryUrl(product.thumbnail , 500)}
             />
           </Link>
 

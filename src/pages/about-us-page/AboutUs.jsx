@@ -6,6 +6,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
 import { FaPlay } from "react-icons/fa6";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const AboutUs = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -58,7 +59,10 @@ const AboutUs = () => {
               </div>
             )}
             <img
-              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797161696/banner2_rhpkkl.png"
+              src={optimizeCloudinaryUrl(
+                "https://res.cloudinary.com/dsqaber42/image/upload/v1797161696/banner2_rhpkkl.png",
+                800,
+              )}
               onLoad={() => setImageLoaded(true)}
               className={`block max-w-full h-auto ${
                 imageLoaded ? "opacity-100" : "opacity-0"
@@ -100,7 +104,10 @@ const AboutUs = () => {
       >
         {/* Poster image (zooms a bit on hover) */}
         <img
-          src="https://res.cloudinary.com/dsqaber42/image/upload/v1797161684/modern1_pfivye.jpg"
+          src={optimizeCloudinaryUrl(
+            "https://res.cloudinary.com/dsqaber42/image/upload/v1797161684/modern1_pfivye.jpg",
+            800,
+          )}
           className="absolute -top-30 left-1/2 -translate-x-1/2 min-w-full object-cover transition-all duration-500 ease-in-out group-hover:min-w-[110%]"
           alt=""
           loading="lazy"

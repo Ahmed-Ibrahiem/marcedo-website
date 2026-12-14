@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { GoArrowUpRight } from "react-icons/go";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const collections = [
   {
@@ -230,9 +231,11 @@ export const Collection = () => {
 
                   <div className="img-box max-h-65  md:h-full  md:max-h-130 md:w-[60%] md:min-w-[60%] overflow-hidden flex-center">
                     <img
-                      src={item.thumbnail}
+                      src={optimizeCloudinaryUrl(item.thumbnail, 900)}
                       className="max-w-full max-h-full"
-                      alt=""
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 </div>

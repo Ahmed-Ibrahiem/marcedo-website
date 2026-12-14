@@ -12,6 +12,7 @@ import { useQuickViewPopupContext } from "@/features/products/context/QuickViewP
 import ProductVariants from "@/features/products/components/ProductVariants";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 import useProductVariants from "@/features/products/hooks/useProductVariants";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const initialInfo = {
   proCategories: undefined,
@@ -105,7 +106,7 @@ const QuickViewPopup = () => {
             {/* image */}
             <div className="img-box w-full min-h-75 rounded-sm overflow-hidden flex-center bg-gray-200 ">
               <img
-                src={productData.thumbnail}
+                src={optimizeCloudinaryUrl(productData.thumbnail, 500)}
                 alt=""
                 className="max-w-[80%] max-h-[90%]"
               />

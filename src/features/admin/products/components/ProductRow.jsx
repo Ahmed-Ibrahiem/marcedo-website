@@ -4,6 +4,7 @@ import { CiEdit } from "react-icons/ci";
 import { useNavigate } from "react-router-dom";
 import SelectionCheckbox from "./SelectionCheckbox";
 import { useProductsTableControlContext } from "@/features/admin/products/context/ProductsTableContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ProductRow = ({ product, brand, categories, stock }) => {
   const category = categories.reduce(
@@ -34,7 +35,7 @@ const ProductRow = ({ product, brand, categories, stock }) => {
               <img
                 loading="lazy"
                 className="max-w-[90%] max-h-[90%]"
-                src={product.thumbnail}
+                src={optimizeCloudinaryUrl(product.thumbnail, 500)}
                 alt=""
               />
             </div>

@@ -40,3 +40,24 @@ export const uploadImageToCloudinary = (file, onProgress) => {
 export const uploadMaltiIMageToCloudinary = async (files) => {
   return await Promise.all(files.map((file) => uploadImageToCloudinary(file)));
 };
+
+export function optimizeCloudinaryUrl(url, width = 800) {
+  if (!url || !url.includes("/image/upload/")) {
+    return url;
+  }
+
+  // لو الرابط فيه تحويلات بالفعل بعد /upload/، ما نكررهاش بشكل عشوائي
+  const [prefix, rest] = url.split("/image/upload/");
+  if (!rest) return url;
+
+  // لو أول جزء بعد /image/upload/ مش v<رقم> ومش اسم ملف مباشر، غالبًا فيه params
+  const firstSegment = rest.split("/")[0];
+  const hasExistingParams =
+    firstSegment && !/^v\d+$/.test(firstSegment) && !firstSegment.includes(".");
+
+  if (hasExistingParams) {
+    return url;
+  }
+
+  return `${prefix}/image/upload/f_auto,q_auto,w_${width}/${rest}`;
+}

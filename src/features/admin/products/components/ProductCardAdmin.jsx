@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { FaTrashCan } from "react-icons/fa6";
 import SelectionCheckbox from "./SelectionCheckbox";
 import { useProductsTableControlContext } from "@/features/admin/products/context/ProductsTableContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ProductCardAdmin = ({ productsData, brand, categories, stock }) => {
   const { handleSelectedProducts, requestDelete } =
@@ -32,7 +33,7 @@ const ProductCardAdmin = ({ productsData, brand, categories, stock }) => {
 
           <img
             loading="lazy"
-            src={productsData.thumbnail}
+            src={optimizeCloudinaryUrl(productsData.thumbnail, 500)}
             className="max-h-[90%] max-w-[90%] absolute inset-0 m-auto"
             alt=""
           />

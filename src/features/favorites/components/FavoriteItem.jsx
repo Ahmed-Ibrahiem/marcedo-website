@@ -4,6 +4,7 @@ import { MdOutlineCalendarMonth } from "react-icons/md";
 import { formate_date } from "../../../utils/FormatDate";
 import { useQuickViewPopupContext } from "@/features/products/context/QuickViewPopupsContext";
 import { useFavoriteContext } from "@/features/favorites/context/FavoriteMenuContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const FavoriteItem = ({ productData }) => {
   const { setIsQuickViewOpen, setProductData } = useQuickViewPopupContext();
@@ -23,7 +24,7 @@ const FavoriteItem = ({ productData }) => {
         <div className="img-box flex-center h-50 xs:h-25 w-full xs:w-22.5 rounded-sm bg-gray-light/60">
           <img
             loading="lazy"
-            src={productData.thumbnail}
+            src={optimizeCloudinaryUrl(productData.thumbnail, 500)}
             className="max-w-[80%] max-h-[80%]"
             alt=""
           />

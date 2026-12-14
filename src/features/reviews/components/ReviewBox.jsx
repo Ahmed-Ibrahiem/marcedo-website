@@ -4,6 +4,7 @@ import { BiLike, BiSolidLike } from "react-icons/bi";
 import { FaRegFlag, FaFlag } from "react-icons/fa6";
 import React from "react";
 import { formate_date } from "../../../utils/FormatDate";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ReviewBox = ({ review, style }) => {
   const [isReviewLike, setIsReviewLike] = useState(false);
@@ -16,7 +17,7 @@ const ReviewBox = ({ review, style }) => {
       <div className="min-w-18! w-18 min-h-18! h-18 rounded-full overflow-hidden flex-center relative">
         <img
           className="w-full object-contain "
-          src={review.user_image}
+          src={optimizeCloudinaryUrl(review.user_image, 500)}
           loading="lazy"
         />
       </div>

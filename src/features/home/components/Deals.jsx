@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { RiArrowRightUpLongLine } from "react-icons/ri";
 import { dealsData } from "@/data/data";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 // ---------------------------------------------------------------------------
 // Shared class fragments (kept as full literal strings so Tailwind can detect them)
@@ -162,7 +163,7 @@ const Deals = () => {
                       {/* w-50 came from `.deals_section img`; it is capped by max-w */}
                       <img
                         className="w-50 max-h-22.5 max-w-22.5 object-contain max-[950px]:max-h-17.5 max-[950px]:max-w-17.5"
-                        src={variable.image}
+                        src={optimizeCloudinaryUrl(variable.image, 500)}
                         alt=""
                         loading="lazy"
                       />
@@ -265,7 +266,10 @@ const Deals = () => {
             <div className="relative flex h-full items-center justify-center overflow-hidden rounded-xl">
               <img
                 loading="lazy"
-                src="https://res.cloudinary.com/dsqaber42/image/upload/v1797157805/deals_side_banner1_uzpnbe.jpg"
+                src={optimizeCloudinaryUrl(
+                  "https://res.cloudinary.com/dsqaber42/image/upload/v1797157805/deals_side_banner1_uzpnbe.jpg",
+                  500,
+                )}
                 alt=""
                 className="h-full w-full object-cover"
               />
@@ -277,8 +281,10 @@ const Deals = () => {
           <div className={side_banner_styles}>
             <div className="relative flex h-full items-center justify-center overflow-hidden rounded-xl">
               <img
-                src="https://res.cloudinary.com/dsqaber42/image/upload/v1797157806/deals_side_banner2_sxd61o.jpg"
-                alt=""
+                src={optimizeCloudinaryUrl(
+                  "https://res.cloudinary.com/dsqaber42/image/upload/v1797157806/deals_side_banner2_sxd61o.jpg",
+                  500,
+                )}
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
@@ -300,7 +306,7 @@ const render_main_images = (variants, current_color) =>
     return (
       <img
         loading="lazy"
-        src={variable.image}
+        src={optimizeCloudinaryUrl(variable.image, 500)}
         key={index}
         className={`w-full max-w-full object-contain duration-700! ${
           active

@@ -1,4 +1,5 @@
 import { useAuthContext } from "@/features/auth/context/AuthContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import React from "react";
 import { FaRegUser, FaUserTie } from "react-icons/fa";
 
@@ -29,7 +30,10 @@ const Auth_menu_btn = () => {
           >
             {user.avatar ? (
               <div className="img_box">
-                <img src={user.avatar} loading="lazy" />
+                <img
+                  src={optimizeCloudinaryUrl(user.avatar, 500)}
+                  loading="lazy"
+                />
               </div>
             ) : user.role === "admin" ? (
               <FaUserTie size={20} />

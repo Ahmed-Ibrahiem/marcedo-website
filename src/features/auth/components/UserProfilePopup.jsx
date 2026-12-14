@@ -3,6 +3,7 @@ import { FaRegUser, FaSignOutAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { logOut } from "@/features/auth/services/AuthServices";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const UserProfilePopup = () => {
   const { profileOpen, setProfileOpen, user } = useAuthContext();
@@ -37,11 +38,18 @@ const UserProfilePopup = () => {
             <div className="w-full flex-center-col gap-5 max-w-full">
               {user.avatar ? (
                 <div className="img_box">
-                  <img src={user.avatar} loading="lazy" />
+                  <img
+                    src={optimizeCloudinaryUrl(user.avatar, 500)}
+                    loading="lazy"
+                  />
                 </div>
               ) : (
                 <div className="flex-center hidden! md:flex! w-12 md:w-20 h-12 md:h-20 rounded-full bg-gray-light text-orange text-xl">
-                  {user.role === 'admin' ? <FaUserTie size={30} /> : <FaRegUser size={30} />}
+                  {user.role === "admin" ? (
+                    <FaUserTie size={30} />
+                  ) : (
+                    <FaRegUser size={30} />
+                  )}
                 </div>
               )}
               <h3 className="line-clamp-1 block">{user.email}</h3>

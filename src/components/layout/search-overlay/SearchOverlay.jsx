@@ -4,6 +4,7 @@ import { getProductsByName } from "../../../features/products/services/ProductsS
 import { Link } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const SearchOverlay = ({ isSearchOverlayOpen, setIsSearchOverlayOpen }) => {
   const [query, setQuery] = useState("");
@@ -105,7 +106,7 @@ const SearchOverlay = ({ isSearchOverlayOpen, setIsSearchOverlayOpen }) => {
                     <div className="flex-start gap-3.5">
                       <div className="w-10 h-10 rounded-sm bg-gray-200 flex-center ">
                         <img
-                          src={data.thumbnail}
+                          src={optimizeCloudinaryUrl(data.thumbnail, 500)}
                           loading="lazy"
                           className="max-w-[90%] max-h-[90%]"
                           alt=""

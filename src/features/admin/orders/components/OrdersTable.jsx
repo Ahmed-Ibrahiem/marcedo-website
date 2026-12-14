@@ -3,6 +3,7 @@ import OrderTableHead from "./OrderTableHead";
 import OrdersGrid from "./OrdersGrid";
 import { FaFilter } from "react-icons/fa6";
 import TableControlsBtns from "@/features/admin/products/components/TableControlsBtns";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const filterFunction = (orders, filterOptions, searchQuery) => {
   return orders.filter((order) => {
@@ -54,7 +55,10 @@ const OrdersTable = ({ orders }) => {
       ) : (
         <div className="grow w-full flex-center-col gap-2">
           <img
-            src="https://res.cloudinary.com/dsqaber42/image/upload/v1787694240/22dba3b5-f90e-41d3-affd-d7e08864f82f_mlfuho.png"
+            src={optimizeCloudinaryUrl(
+              "https://res.cloudinary.com/dsqaber42/image/upload/v1787694240/22dba3b5-f90e-41d3-affd-d7e08864f82f_mlfuho.png",
+              500,
+            )}
             className="max-w-50 max-h-50 object-contain"
             alt="empty orders"
           />

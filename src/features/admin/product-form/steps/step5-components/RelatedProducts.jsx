@@ -7,6 +7,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
 import Success_Toast from "../../../../../components/ui/SuccessToast";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const RelatedProducts = () => {
   const [products, setProducts] = useState([]);
@@ -89,7 +90,7 @@ const RelatedProducts = () => {
                         <div className="flex-start gap-2.5">
                           <div className="w-14 min-w-14 h-14 min-h-14 rounded-sm bg-gray-100 flex-center">
                             <img
-                              src={pro.thumbnail}
+                              src={optimizeCloudinaryUrl(pro.thumbnail, 500)}
                               loading="lazy"
                               className="max-h-[80%] max-w-[80%]"
                             />
@@ -151,7 +152,10 @@ const RelatedProducts = () => {
                             <div className="flex-start gap-2.5">
                               <div className="w-14 min-w-14 h-14 min-h-14 rounded-sm bg-gray-100 flex-center">
                                 <img
-                                  src={pro.thumbnail}
+                                  src={optimizeCloudinaryUrl(
+                                    pro.thumbnail,
+                                    500,
+                                  )}
                                   loading="lazy"
                                   className="max-h-[80%] max-w-[80%]"
                                 />

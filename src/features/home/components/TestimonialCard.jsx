@@ -2,6 +2,7 @@ import { useState } from "react";
 import CreateStarsOfRating from "../../../components/ui/CreateStarsOfRating";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const TestimonialCard = ({ testimonial_data }) => {
   const [loaded, setLoaded] = useState(false);
@@ -35,7 +36,7 @@ const TestimonialCard = ({ testimonial_data }) => {
         <img
           alt={`The Image Of User ${testimonial_data.id}`}
           loading="lazy"
-          src={testimonial_data.avatar}
+          src={optimizeCloudinaryUrl(testimonial_data.avatar, 500)}
           onLoad={() => setLoaded(true)}
           className={`w-15 h-15 rounded-full ${loaded ? "opacity-100" : "opacity-0"}`}
         />

@@ -13,6 +13,7 @@ import {
   FaEnvelope,
 } from "react-icons/fa6";
 import { FaFacebookF } from "react-icons/fa";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const Footer = () => {
   return (
@@ -43,8 +44,11 @@ const Footer = () => {
         <div className="logo-container">
           <div className="logo">
             <img
-              src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png"
-              alt=""
+              src={optimizeCloudinaryUrl(
+                "https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png",
+                500,
+              )}
+              alt="Marcedo Logo"
               loading="lazy"
             />
             <p>

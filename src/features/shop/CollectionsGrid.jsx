@@ -9,6 +9,7 @@ import { FaBoxOpen } from "react-icons/fa6";
 import { getAllCategories } from "@/features/products-listing/services/CategoriesServices";
 import LoadingScreen from "@/components/ui/loading/LoadingScreen";
 import PaginationBtns from "@/components/ui/PaginationBtns";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 export const CollectionsGrid = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -109,7 +110,7 @@ export const CollectionsGrid = () => {
                           imageLoaded ? "opacity-100" : "opacity-0"
                         }`}
                         onLoad={() => setImageLoaded(true)}
-                        src={data.icon}
+                        src={optimizeCloudinaryUrl(data.icon, 500)}
                         alt={`This Image Of ${data.name}`}
                       />
                     </div>

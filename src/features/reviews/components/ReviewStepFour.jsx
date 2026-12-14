@@ -3,6 +3,7 @@ import { FaAngleRight, FaArrowLeft } from "react-icons/fa6";
 import { FiUpload } from "react-icons/fi";
 import { useReviewsContext } from "@/features/reviews/context/ReviewsContext";
 import { useReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const ReviewStepFour = () => {
   const { productData } = useReviewsContext();
@@ -95,7 +96,7 @@ const ReviewStepFour = () => {
                   className="min-w-18 w-18 h-20 bg-gray-light border border-border rounded-sm flex-center"
                 >
                   <img
-                    src={media.src}
+                    src={optimizeCloudinaryUrl(media.src, 500)}
                     className="max-w-[90%] object-contain max-h-[90%]"
                     alt=""
                     loading="lazy"

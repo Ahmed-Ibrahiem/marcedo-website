@@ -4,6 +4,7 @@ import { PiNotePencil } from "react-icons/pi";
 import { FaCheck, FaTrash } from "react-icons/fa6";
 import { FaRegTrashAlt } from "react-icons/fa";
 import { CiEdit } from "react-icons/ci";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const OrderNotes = ({ notes, setNotes }) => {
   const [noteMode, setNoteMode] = useState(null);
@@ -48,7 +49,10 @@ const OrderNotes = ({ notes, setNotes }) => {
       {notes?.length === 0 && !noteMode && (
         <div className="grow w-full flex-center-col xl:py-5">
           <img
-            src="https://res.cloudinary.com/dsqaber42/image/upload/v1787726650/ChatGPT_Image_26_%D8%A3%D8%BA%D8%B3%D8%B7%D8%B3_2026_09_43_36_%D8%B5_snel1p.png"
+            src={optimizeCloudinaryUrl(
+              "https://res.cloudinary.com/dsqaber42/image/upload/v1787726650/ChatGPT_Image_26_%D8%A3%D8%BA%D8%B3%D8%B7%D8%B3_2026_09_43_36_%D8%B5_snel1p.png",
+              500,
+            )}
             className="max-w-20 max-h-20"
             alt=""
           />

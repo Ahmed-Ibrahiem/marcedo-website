@@ -1,8 +1,9 @@
 import React, { useRef, useState } from "react";
-import useOutsideClick from "../../../hooks/useOutsideClick";
+import useOutsideClick from "@/hooks/useOutsideClick";
 import { Link } from "react-router-dom";
 import { FaAngleDown } from "react-icons/fa6";
-import { categories_options } from "../../../data/data";
+import { categories_options } from "@/data/data";
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 
 const CategoriesMenu = () => {
   const [current_category, setCurrent_category] = useState("All Categories");
@@ -36,7 +37,11 @@ const CategoriesMenu = () => {
             >
               <p>{option.title}</p>
               {option.img && (
-                <img src={option.img} alt={option.title} loading="lazy" />
+                <img
+                  src={optimizeCloudinaryUrl(option.img, 500)}
+                  alt={option.title}
+                  loading="lazy"
+                />
               )}
             </Link>
           );

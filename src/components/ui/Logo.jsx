@@ -1,3 +1,4 @@
+import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
 import { Link } from "react-router-dom";
 
 const Logo = ({ logoStyle }) => {
@@ -8,7 +9,10 @@ const Logo = ({ logoStyle }) => {
     >
       <div className="w-12">
         <img
-          src="https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png"
+          src={optimizeCloudinaryUrl(
+            "https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png",
+            500,
+          )}
           alt=""
           loading="lazy"
           className="max-w-full object-contain"
