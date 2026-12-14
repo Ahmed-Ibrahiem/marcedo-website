@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   getProductReviews,
   getProductRatings,
@@ -27,11 +27,14 @@ const ReviewsProvider = ({ productData, children }) => {
     getRatings();
   }, [productData]);
 
-  const value = {
-    productData,
-    productReviews,
-    productRatings,
-  };
+  const value = useMemo(
+    () => ({
+      productData,
+      productReviews,
+      productRatings,
+    }),
+    [productData, productReviews, productRatings],
+  );
 
   return (
     <ReviewsContext.Provider value={value}>{children}</ReviewsContext.Provider>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
@@ -8,11 +8,6 @@ import { createOrder } from "@/features/checkout/services/checkoutServices";
 import { CheckoutContext } from "@/features/checkout/context/CheckoutContext";
 import { useCartContext } from "@/features/cart/context/CartMenuContext";
 
-/**
- * Payment form validation schema using Yup
- * Defines validation rules for all payment and delivery related fields
- * Includes conditional validation based on delivery type and payment method
- **/
 const payment_schema = (isLoggedIn) =>
   yup.object({
     email: isLoggedIn
@@ -66,25 +61,11 @@ const payment_schema = (isLoggedIn) =>
     }),
   });
 
-/**
- * Context object for checkout operations
- * Provides payment form state, suggestions, and pricing calculations
- **/
-
-/**
- * Checkout Provider Component
- * Manages the entire checkout flow including form handling, address suggestions,
- * shipping costs, discounts, and order submission
- **/
 const Checkout_provider = ({ children }) => {
   const { cartItemsData, SubtotalItemsPrice } = useCartContext();
   const { user } = useAuthContext();
   const navigate = useNavigate();
 
-  /**
-   * Initialize React Hook Form with payment schema validation
-   * Sets up form state with default values for all payment and delivery fields
-   **/
   const payment_form = useForm({
     defaultValues: {
       email: "",
@@ -115,11 +96,6 @@ const Checkout_provider = ({ children }) => {
   const [shipping_cost, set_shipping_cost] = useState(0);
   const [discount_info, set_discount_info] = useState(null);
 
-  /**
-   * Memoized total price calculation
-   * Applies discount percentage if available
-   * Combines subtotal, shipping cost, and applies discount
-   **/
   const total = useMemo(() => {
     if (!discount_info)
       return (+SubtotalItemsPrice + +shipping_cost).toFixed(1);
@@ -132,98 +108,105 @@ const Checkout_provider = ({ children }) => {
     }
   }, [shipping_cost, SubtotalItemsPrice, discount_info]);
 
-  /**
-   * Form submission handler
-   * Creates order object with all customer, delivery, payment, and pricing information
-   * Saves order to localStorage, clears cart, and navigates to success page
-   **/
+  const onSubmit = useCallback(
+    async (data) => {
+      const order = {
+        user: {
+          user_id: user?.id ?? null,
+          name: user
+            ? `${user.first_name} ${user.last_name}`
+            : data.email.split("@")[0],
+          user_email: user?.email ?? null,
+          guest_email: user ? null : data.email,
+        },
 
-  const onSubmit = async (data) => {
-    const order = {
-      user: {
-        user_id: user?.id ?? null,
-        name: user
-          ? `${user.first_name} ${user.last_name}`
-          : data.email.split("@")[0],
-        user_email: user?.email ?? null,
-        guest_email: user ? null : data.email,
-      },
+        items: [
+          ...Object.values(cartItemsData).map((item) => ({
+            variant_id: item.variants?.id ?? null,
+            product_id: item.id,
+            sku: item.variants ? item.variants.sku : item.sku,
+            name: item.name,
+            thumbnail: item.thumbnail,
+            quantity: item.quantity,
+            price: item.variants ? item.variants.price : item.current_price,
+            currency: item.variants ? item.variants.currency : item.currency,
+            attributes: item.variants ? item.variants.attributes : null,
+          })),
+        ],
 
-      items: [
-        ...Object.values(cartItemsData).map((item) => ({
-          variant_id: item.variants?.id ?? null,
-          product_id: item.id,
-          sku: item.variants ? item.variants.sku : item.sku,
-          name: item.name,
-          thumbnail: item.thumbnail,
-          quantity: item.quantity,
-          price: item.variants ? item.variants.price : item.current_price,
-          currency: item.variants ? item.variants.currency : item.currency,
-          attributes: item.variants ? item.variants.attributes : null,
-        })),
-      ],
+        wantsEmailUpdates: data.email_me,
 
-      wantsEmailUpdates: data.email_me,
+        delivery: {
+          type: data.delivery_type,
+          address:
+            data.delivery_type === "ship"
+              ? {
+                  country: data.address_info.country,
+                  firstName: data.address_info.first_name,
+                  lastName: data.address_info.last_name,
+                  address: data.address_info.address,
+                  city: data.address_info.city,
+                  state: data.address_info.state,
+                  zipCode: data.address_info.zip_code,
+                }
+              : null,
+        },
 
-      delivery: {
-        type: data.delivery_type,
-        address:
-          data.delivery_type === "ship"
-            ? {
-                country: data.address_info.country,
-                firstName: data.address_info.first_name,
-                lastName: data.address_info.last_name,
-                address: data.address_info.address,
-                city: data.address_info.city,
-                state: data.address_info.state,
-                zipCode: data.address_info.zip_code,
-              }
-            : null,
-      },
+        payment: {
+          method: data.payment_type,
+          card_last_four:
+            data.payment_type === "credit_card"
+              ? data.credit_info.card_number.slice(-4)
+              : null,
+          paid:
+            data.payment_type === "credit_card"
+              ? new Date().toISOString()
+              : "--",
+        },
 
-      payment: {
-        method: data.payment_type,
-        card_last_four:
-          data.payment_type === "credit_card"
-            ? data.credit_info.card_number.slice(-4)
-            : null,
-        paid:
-          data.payment_type === "credit_card" ? new Date().toISOString() : "--",
-      },
+        pricing: {
+          discount: discount_info ? discount_info : null,
+          shipping_cost,
+          total,
+          subtotal: SubtotalItemsPrice,
+        },
 
-      pricing: {
-        discount: discount_info ? discount_info : null,
-        shipping_cost,
-        total,
-        subtotal: SubtotalItemsPrice,
-      },
+        status: "pending",
+      };
 
-      status: "pending",
-    };
+      try {
+        const orderId = await createOrder(order, user);
 
-    try {
-      const orderId = await createOrder(order, user);
+        navigate(`/order-success?orderId=${orderId}`);
+        payment_form.reset();
+      } catch (error) {
+        console.error("Checkout Errors: ", error);
+      }
+    },
+    [
+      user,
+      cartItemsData,
+      discount_info,
+      shipping_cost,
+      total,
+      SubtotalItemsPrice,
+      navigate,
+      payment_form,
+    ],
+  );
 
-      navigate(`/order-success?orderId=${orderId}`);
-      payment_form.reset();
-    } catch (error) {
-      console.error("Checkout Errors: ", error);
-    }
-  };
-
-  /**
-   * Context value object containing all state and methods
-   * Exposed to child components through the provider
-   **/
-  const value = {
-    payment_form,
-    onSubmit,
-    shipping_cost,
-    set_shipping_cost,
-    discount_info,
-    set_discount_info,
-    total,
-  };
+  const value = useMemo(
+    () => ({
+      payment_form,
+      onSubmit,
+      shipping_cost,
+      set_shipping_cost,
+      discount_info,
+      set_discount_info,
+      total,
+    }),
+    [payment_form, onSubmit, shipping_cost, discount_info, total],
+  );
 
   return (
     <CheckoutContext.Provider value={value}>
@@ -231,10 +214,5 @@ const Checkout_provider = ({ children }) => {
     </CheckoutContext.Provider>
   );
 };
-
-/**
- * Custom hook to access checkout Context
- * Throws error if used outside of Checkout_provider
- **/
 
 export default Checkout_provider;

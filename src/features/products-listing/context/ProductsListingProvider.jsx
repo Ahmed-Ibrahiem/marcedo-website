@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   getProductsListingInfo,
@@ -88,21 +88,32 @@ const ProductsListingProvider = ({ children }) => {
     getProducts();
   }, [activeFilters, productsListingInfo]);
 
-  const value = {
-    isLoading,
-    setIsLoading,
-    isError,
-    setIsError,
-    isSidebarOpen,
-    setIsSidebarOpen,
-    productsListingInfo,
-    setProductsListingInfo,
-    activeFilters,
-    setActiveFilters,
-    handleFilterChange,
-    filteredProducts,
-    setFilteredProducts,
-  };
+  const value = useMemo(
+    () => ({
+      isLoading,
+      setIsLoading,
+      isError,
+      setIsError,
+      isSidebarOpen,
+      setIsSidebarOpen,
+      productsListingInfo,
+      setProductsListingInfo,
+      activeFilters,
+      setActiveFilters,
+      handleFilterChange,
+      filteredProducts,
+      setFilteredProducts,
+    }),
+    [
+      isLoading,
+      isError,
+      isSidebarOpen,
+      productsListingInfo,
+      activeFilters,
+      handleFilterChange,
+      filteredProducts,
+    ],
+  );
 
   return (
     <ProductsListingContext.Provider value={value}>

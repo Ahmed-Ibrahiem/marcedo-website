@@ -1,5 +1,5 @@
 import { ReviewsUIContext } from "@/features/reviews/context/ReviewsUIContext";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 const ReviewsUIProvider = ({ children }) => {
   const [userRated, setUserRated] = useState(-1);
@@ -8,23 +8,24 @@ const ReviewsUIProvider = ({ children }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [isOpenReviewForm, setIsOpenReviewForm] = useState(false);
 
+  const value = useMemo(
+    () => ({
+      userRated,
+      setUserRated,
+      isClicked,
+      setIsClicked,
+      isUserRated,
+      setIsUserRated,
+      currentStep,
+      setCurrentStep,
+      isOpenReviewForm,
+      setIsOpenReviewForm,
+    }),
+    [userRated, isClicked, isUserRated, currentStep, isOpenReviewForm],
+  );
+
   return (
-    <ReviewsUIContext.Provider
-      value={{
-        userRated,
-        setUserRated,
-        isClicked,
-        setIsClicked,
-        isUserRated,
-        setIsUserRated,
-        currentStep,
-        setCurrentStep,
-        isOpenReviewForm,
-        setIsOpenReviewForm,
-      }}
-    >
-      {children}
-    </ReviewsUIContext.Provider>
+    <ReviewsUIContext.Provider value={value}>{children}</ReviewsUIContext.Provider>
   );
 };
 

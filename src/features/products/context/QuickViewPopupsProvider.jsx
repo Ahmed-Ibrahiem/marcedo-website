@@ -1,16 +1,20 @@
 import { QuickViewPopupContext } from "@/features/products/context/QuickViewPopupsContext";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 const QuickViewPopupsProvider = ({ children }) => {
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
   const [productData, setProductData] = useState(null);
 
-  const value = {
-    isQuickViewOpen,
-    productData,
-    setIsQuickViewOpen,
-    setProductData,
-  };
+  const value = useMemo(
+    () => ({
+      isQuickViewOpen,
+      productData,
+      setIsQuickViewOpen,
+      setProductData,
+    }),
+    [isQuickViewOpen, productData],
+  );
+
   return (
     <QuickViewPopupContext.Provider value={value}>
       {children}

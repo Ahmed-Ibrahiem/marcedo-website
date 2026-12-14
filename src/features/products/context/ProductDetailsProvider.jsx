@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { getProductVariants } from "../services/ProductDetailsServices";
 import { toast } from "react-toastify";
 import Success_Toast from "../../../components/ui/SuccessToast";
@@ -36,7 +36,7 @@ const ProductDetailsProvider = ({ productData, children }) => {
     getDefaultOptions();
   }, [productVariants, getDefaultOptions]);
 
-  const addProductToCart = () => {
+  const addProductToCart = useCallback(() => {
     const variants = getSelectedVariants();
     if (!productData) return;
 
@@ -54,18 +54,30 @@ const ProductDetailsProvider = ({ productData, children }) => {
     toast(<Success_Toast message={"The Products Has Been Added"} />);
 
     setSelectedCount(1);
-  };
+  }, [getSelectedVariants, productData, selectedCount, addItem]);
 
-  const value = {
-    selectedOptions,
-    setSelectedOptions,
-    productVariants,
-    addProductToCart,
-    selectedCount,
-    setSelectedCount,
-    validOptions,
-    updateValidOptions,
-  };
+  const value = useMemo(
+    () => ({
+      selectedOptions,
+      setSelectedOptions,
+      productVariants,
+      addProductToCart,
+      selectedCount,
+      setSelectedCount,
+      validOptions,
+      updateValidOptions,
+    }),
+    [
+      selectedOptions,
+      setSelectedOptions,
+      productVariants,
+      addProductToCart,
+      selectedCount,
+      setSelectedCount,
+      validOptions,
+      updateValidOptions,
+    ],
+  );
 
   return (
     <ProductDetailsContext.Provider value={value}>
