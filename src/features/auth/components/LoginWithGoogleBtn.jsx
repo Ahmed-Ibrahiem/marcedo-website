@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { loginWithGoogle } from "@/features/auth/services/AuthServices";
 import { RiLoader4Line } from "react-icons/ri";
 import Form_errors_message from "../../../components/ui/FormErrorsMessage";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { FcGoogle } from "react-icons/fc";
 
@@ -47,7 +47,7 @@ const LoginWithGoogleBtn = ({ formLoading, setFormLoading }) => {
       >
         {loading && <RiLoader4Line size={20} className="animate-spin" />}
         <span>Continue with Google</span>
-        <FcGoogle className="size-7"/>
+        <FcGoogle className="size-7" />
       </button>
       {error && <Form_errors_message message={error} />}
     </>

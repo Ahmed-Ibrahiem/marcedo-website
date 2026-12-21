@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import SearchOverlay from "../../components/layout/search-overlay/SearchOverlay";
 import Footer from "../../components/layout/footer/Footer";
 import Header from "../../components/layout/header/Header";

@@ -1,6 +1,6 @@
 import { FaUserTie, FaXmark } from "react-icons/fa6";
 import { FaRegUser, FaSignOutAlt } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { logOut } from "@/features/auth/services/AuthServices";
 import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";

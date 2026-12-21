@@ -5,7 +5,7 @@ import Form_errors_message from "../../../components/ui/FormErrorsMessage";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { signIn } from "@/features/auth/services/AuthServices";
 import { RiLoader4Line } from "react-icons/ri";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { signInSchema } from "@/features/auth/schema/signInSchema";
 

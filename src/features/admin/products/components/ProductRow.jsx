@@ -1,7 +1,7 @@
 import { FaArrowTrendUp, FaTrashCan } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa";
 import { CiEdit } from "react-icons/ci";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import SelectionCheckbox from "./SelectionCheckbox";
 import { useProductsTableControlContext } from "@/features/admin/products/context/ProductsTableContext";
 import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";

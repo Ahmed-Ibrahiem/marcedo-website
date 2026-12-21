@@ -2,7 +2,7 @@ import { useLayoutEffect } from "react";
 import Our_banner from "../../components/ui/OurBanner";
 import FavoriteItem from "../../features/favorites/components/FavoriteItem";
 import { FaRegHeart } from "react-icons/fa";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useFavoriteContext } from "@/features/favorites/context/FavoriteMenuContext";
 
 const WishlistPage = () => {

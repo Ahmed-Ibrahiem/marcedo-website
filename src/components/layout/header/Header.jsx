@@ -21,7 +21,7 @@ const Header = ({ setIsSearchOverlayOpen, isSticky }) => {
         <motion.div
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, ease: "easeOut" }}
+          transition={{ ease: "easeOut" }}
           className="header_bottom"
         >
           <div className="container">

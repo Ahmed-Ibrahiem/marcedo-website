@@ -28,7 +28,7 @@ const Scroll_button = () => {
     <button
       type="button"
       onClick={scroll_to_top}
-      className={`fixed z-100 bottom-5 right-5 md:bottom-12.5 md:right-12.5 flex-center w-10 h-10 md:w-12.5 md:h-12.5 rounded-full text-[22px] text-(--orange-color) bg-(--orange-lite-color) border-2 border-transparent cursor-pointer hover:bg-(--white-color) hover:border-(--orange-color) ${
+      className={`duration-300 fixed z-100 bottom-5 right-5 md:bottom-12.5 md:right-12.5 flex-center w-10 h-10 md:w-12.5 md:h-12.5 rounded-full text-[22px] text-(--orange-color) bg-(--orange-lite-color) border-2 border-transparent cursor-pointer hover:bg-(--white-color) hover:border-(--orange-color) ${
         is_scroll_btn_show ? "opacity-100 visible" : "opacity-0 invisible"
       }`}
     >

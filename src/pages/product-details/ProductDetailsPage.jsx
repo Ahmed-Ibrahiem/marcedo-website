@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import CreateReviewForm from "../../features/reviews/components/CreateReviewForm";
 import RecommendedProducts from "../../features/products/components/RecommendedProducts";
 import { getProductBySlug } from "../../features/products/services/ProductsServices.js";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import { FaAngleRight } from "react-icons/fa6";
 import ProductDetailsProvider from "../../features/products/context/ProductDetailsProvider.jsx";
 import ReviewsProvider from "@/features/reviews/context/ReviewsProvider";

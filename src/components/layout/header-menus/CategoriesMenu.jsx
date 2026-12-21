@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import useOutsideClick from "@/hooks/useOutsideClick";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { FaAngleDown } from "react-icons/fa6";
 import { categories_options } from "@/data/data";
 import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";

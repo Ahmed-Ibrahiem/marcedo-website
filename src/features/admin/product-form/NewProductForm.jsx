@@ -22,7 +22,7 @@ import Step5 from "./steps/Step5.jsx";
 import { toast } from "react-toastify";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import Success_Toast from "@/components/ui/SuccessToast.jsx";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import {
   getProductForEdit,
   publishProduct,

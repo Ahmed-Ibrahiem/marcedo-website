@@ -25,7 +25,7 @@ const HeroSingle = ({ activeIndex, index, slider }) => {
         loading={loading}
         fetchPriority={fetchPriority}
         decoding={isFirstSlide ? "sync" : "async"}
-        className="absolute inset-0 -z-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 z-0 h-full w-full object-cover object-center"
       />
 
       <h2
@@ -47,7 +47,7 @@ const HeroSingle = ({ activeIndex, index, slider }) => {
       <button
         onClick={() => add_message({ title: "This Feature Will Coming Soon" })}
         data-id-product={slider.product_id}
-        className={`relative mt-3.75 cursor-pointer rounded-[10px] border-none bg-white px-6.25 py-2.5 text-lg text-orange opacity-0 font-bold hover:bg-orange hover:text-white max-[850px]:text-[16px] ${
+        className={`relative mt-3.75 cursor-pointer rounded-[10px] border-none bg-white px-6.25 py-2.5 text-lg text-orange opacity-0 font-bold hover:bg-orange hover:text-white duration-300 max-[850px]:text-[16px] ${
           active ? "animate-hero-btn" : ""
         }`}
       >

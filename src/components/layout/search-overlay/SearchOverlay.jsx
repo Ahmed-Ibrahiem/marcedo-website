@@ -1,7 +1,7 @@
 import { FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 import React, { useEffect, useRef, useState } from "react";
 import { getProductsByName } from "../../../features/products/services/ProductsServices";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";

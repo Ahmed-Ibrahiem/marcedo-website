@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router";
 import AdminHeader from "@/features/admin/layout/AdminHeader";
 import AdminSidebar from "@/features/admin/layout/AdminSidebar";
 import ProductsTableControl from "@/features/admin/products/context/ProductsTableControl";

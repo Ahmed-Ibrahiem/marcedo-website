@@ -1,6 +1,6 @@
 import { formateTimestampToDateAndTime } from "@/utils/FormatDate";
 import { FaRegEye } from "react-icons/fa6";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const OrderTableRow = ({ order }) => {
   const orderDate = formateTimestampToDateAndTime(order.created_at);

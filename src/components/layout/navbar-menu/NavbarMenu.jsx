@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import React from "react";
 import { nav_bar_data } from "../../../data/data";
 

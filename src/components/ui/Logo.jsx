@@ -1,5 +1,5 @@
 import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const Logo = ({ logoStyle }) => {
   return (
@@ -11,7 +11,7 @@ const Logo = ({ logoStyle }) => {
         <img
           src={optimizeCloudinaryUrl(
             "https://res.cloudinary.com/dsqaber42/image/upload/v1797160405/Group_2_btcq0m.png",
-            500,
+            100,
           )}
           alt=""
           loading="lazy"

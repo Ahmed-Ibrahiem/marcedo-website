@@ -61,7 +61,7 @@ const AboutUs = () => {
             <img
               src={optimizeCloudinaryUrl(
                 "https://res.cloudinary.com/dsqaber42/image/upload/v1797161696/banner2_rhpkkl.png",
-                800,
+                1500,
               )}
               onLoad={() => setImageLoaded(true)}
               className={`block max-w-full h-auto ${
@@ -106,7 +106,7 @@ const AboutUs = () => {
         <img
           src={optimizeCloudinaryUrl(
             "https://res.cloudinary.com/dsqaber42/image/upload/v1797161684/modern1_pfivye.jpg",
-            800,
+            1200,
           )}
           className="absolute -top-30 left-1/2 -translate-x-1/2 min-w-full object-cover transition-all duration-500 ease-in-out group-hover:min-w-[110%]"
           alt=""

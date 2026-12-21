@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAuthContext } from "@/features/auth/context/AuthContext";
 import { createOrder } from "@/features/checkout/services/checkoutServices";
 import { CheckoutContext } from "@/features/checkout/context/CheckoutContext";

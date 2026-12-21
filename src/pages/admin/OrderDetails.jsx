@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LuLoaderCircle } from "react-icons/lu";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import {
   getOrderById,
   updateOrder,

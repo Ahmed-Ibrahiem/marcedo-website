@@ -573,8 +573,6 @@
 }
 
 * {
-  box-sizing: border-box !important;
-  transition: var(--main-transition);
   font-family: "DM Sans", sans-serif;
   user-select: none;
   -webkit-user-drag: none;

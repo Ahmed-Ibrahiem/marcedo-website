@@ -99,9 +99,10 @@ const ListingHead = ({
             `}
           >
             <img
-              src={optimizeCloudinaryUrl(btn.image, 500)}
+              src={optimizeCloudinaryUrl(btn.image, 50)}
               alt=""
               loading="lazy"
+              className="max-h-5!"
             />
           </button>
         ))}

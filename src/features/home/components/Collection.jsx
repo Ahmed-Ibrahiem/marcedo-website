@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { GoArrowUpRight } from "react-icons/go";
@@ -220,7 +220,7 @@ export const Collection = () => {
                       </h1>
                       <p className="text-gray text-sm w-[80%]">{item.desc}</p>
                       <Link
-                        className="px-3.5 py-1.5 max-md:text-sm  md:px-5 md:py-2.5 bg-orange text-white! flex-center gap-1.5 rounded-sm border-2 border-orange hover:text-orange! hover:bg-transparent"
+                        className="duration-300 px-3.5 py-1.5 max-md:text-sm  md:px-5 md:py-2.5 bg-orange text-white! flex-center gap-1.5 rounded-sm border-2 border-orange hover:text-orange! hover:bg-transparent"
                         to={item.url}
                       >
                         <span>Shop Now</span>{" "}

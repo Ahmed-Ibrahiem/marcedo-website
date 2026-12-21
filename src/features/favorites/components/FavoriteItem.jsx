@@ -1,5 +1,5 @@
 import { IoTrashOutline } from "react-icons/io5";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { MdOutlineCalendarMonth } from "react-icons/md";
 import { formate_date } from "../../../utils/FormatDate";
 import { useQuickViewPopupContext } from "@/features/products/context/QuickViewPopupsContext";

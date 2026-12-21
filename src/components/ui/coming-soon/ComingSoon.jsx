@@ -1,5 +1,5 @@
 import { optimizeCloudinaryUrl } from "@/services/CloudinaryServices";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const Coming_soon = () => {
   return (

@@ -158,25 +158,25 @@ const Contact_page = () => {
             <div className="flex items-center gap-3.75">
               <a
                 href="##"
-                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white"
+                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white! duration-300"
               >
                 <FaFacebookF size={22} />
               </a>
               <a
                 href="##"
-                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white"
+                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white! duration-300"
               >
                 <FaInstagram size={22} />
               </a>
               <a
                 href="##"
-                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white"
+                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white! duration-300"
               >
                 <FaXTwitter size={22} />
               </a>
               <a
                 href="##"
-                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white"
+                className="flex-center w-12.5 h-12.5 rounded-full border border-(--gray-color) hover:bg-(--three-color) hover:text-white! duration-300"
               >
                 <FaYoutube size={22} />
               </a>

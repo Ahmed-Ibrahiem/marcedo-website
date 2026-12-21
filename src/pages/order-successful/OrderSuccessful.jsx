@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router";
 import { FaCheck, FaClock, FaLocationDot, FaStore } from "react-icons/fa6";
 import { getOrderById } from "../../features/admin/orders/services/OrderServices";
 import SummaryOrders from "../../features/order-successful/components/SummaryOrders";

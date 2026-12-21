@@ -1,7 +1,7 @@
 import { FaStar } from "react-icons/fa";
 import { HiMiniArrowTrendingUp } from "react-icons/hi2";
 import { CiEdit } from "react-icons/ci";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { FaTrashCan } from "react-icons/fa6";
 import SelectionCheckbox from "./SelectionCheckbox";
 import { useProductsTableControlContext } from "@/features/admin/products/context/ProductsTableContext";

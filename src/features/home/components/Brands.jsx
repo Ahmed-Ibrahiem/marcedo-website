@@ -75,7 +75,8 @@ const Brands = () => {
               onClick={() =>
                 add_message({ title: "This Page Will Coming Soon" })
               }
-              className="absolute left-5 bottom-5 px-5 py-1.25 rounded-[5px] border-2 border-transparent text-(length:--font-16) font-(--bold-font) bg-(--three-color) text-(--white-color) hover:bg-transparent hover:border-(--three-color) hover:text-(--three-color)"
+              className="absolute left-5 bottom-5 px-5 py-1.25 rounded-[5px] border-2
+               border-transparent text-(length:--font-16) font-(--bold-font) bg-(--three-color) text-(--white-color) hover:bg-transparent hover:border-(--three-color) hover:text-(--three-color) duration-300"
             >
               Shop Now
             </button>
@@ -105,7 +106,9 @@ const Brands = () => {
               onClick={() =>
                 add_message({ title: "This Page Will Coming Soon" })
               }
-              className="absolute left-5 bottom-5 px-5 py-1.25 rounded-[5px] border-2 border-transparent text-(length:--font-16) font-(--bold-font) bg-(--white-color) text-(--orange-color) hover:bg-transparent hover:border-(--white-color) hover:text-(--white-color)"
+              className="absolute left-5 bottom-5 px-5 py-1.25 rounded-[5px] border-2 border-transparent text-(length:--font-16)
+               font-(--bold-font) bg-(--white-color) text-(--orange-color) hover:bg-transparent hover:border-(--white-color)
+                hover:text-(--white-color) duration-300"
             >
               Shop Now
             </button>
@@ -144,7 +147,7 @@ const Brands = () => {
               onClick={() =>
                 add_message({ title: "This Page Will Coming Soon" })
               }
-              className="absolute left-5 bottom-5 px-5 py-1.25 rounded-[5px] border-2 border-transparent text-(length:--font-16) font-(--bold-font) bg-(--two-color) text-(--white-color) hover:bg-transparent hover:border-(--orange-color)"
+              className="duration-300 absolute left-5 bottom-5 px-5 py-1.25 rounded-[5px] border-2 border-transparent text-(length:--font-16) font-(--bold-font) bg-(--two-color) text-(--white-color) hover:bg-transparent hover:border-(--orange-color)"
             >
               Shop Now
             </button>

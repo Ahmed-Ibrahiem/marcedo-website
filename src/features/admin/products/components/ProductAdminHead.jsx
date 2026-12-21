@@ -2,7 +2,7 @@ import { MdOutlineFileDownload } from "react-icons/md";
 import { FaPlus } from "react-icons/fa";
 import { BiExport } from "react-icons/bi";
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 const ProductAdminHead = ({
   handleExportSelectedProducts,

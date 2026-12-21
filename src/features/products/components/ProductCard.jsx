@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FaRegHeart, FaStar, FaEye } from "react-icons/fa";
 import { IoCart } from "react-icons/io5";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { FaXmark } from "react-icons/fa6";
@@ -88,7 +88,7 @@ const ProductCard = ({ product, cardHeight }) => {
               style={{ opacity: imageLoaded ? 1 : 0 }}
               loading="lazy"
               onLoad={() => setImageLoaded(true)}
-              src={optimizeCloudinaryUrl(product.thumbnail , 500)}
+              src={optimizeCloudinaryUrl(product.thumbnail, 500)}
             />
           </Link>
 
@@ -256,7 +256,7 @@ product-top w-full overflow-hidden relative group/top
 `;
 
 const proImageStyle = `
-absolute inset-0 m-auto max-w-[65%] group-hover/top:max-w-[75%] object-contain h-[90%]
+absolute inset-0 m-auto max-w-[65%] group-hover/top:max-w-[75%] object-contain h-[90%] duration-300
 `;
 
 const cartBtnStyle = `
@@ -264,7 +264,7 @@ cart-btn rounded-full bg-black-lite! text-2xl flex-center text-white hover:bg-or
 outline-white! outline-solid! w-12.5 xs:w-10 h-12.5 xs:h-10 lg:w-12.5 lg:h-12.5 absolute right-0 bottom-0 z-10 add-cart-btn lg:translate-x-[50px_50px]
 group-hover/top:translate-x-[0_0] duration-500! before:-top-[27px] before:-right-[20px] 
 after:-right-[-37px] xs:after:-right-[-27.5px] lg:after:-right-[-37px]
-after:-bottom-[20px] 
+after:-bottom-[20px]
 `;
 
 const btnContainerStyle = `
