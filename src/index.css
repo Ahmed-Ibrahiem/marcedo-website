@@ -712,6 +712,14 @@ input[type="number"] {
   background-color: var(--color-orange-lite) !important;
 }
 
+.Toastify__progress-bar--bg {
+  background: #ffccba !important;
+}
+
+.Toastify__progress-bar{
+  background: var(--color-orange) !important;
+}
+
 .swiper-button-prev,
 .swiper-button-next {
   display: none !important;

@@ -9,7 +9,7 @@ const Success_Toast = ({ message }) => {
         <FaCheck size={12} />
       </div>
 
-      <p className="min-w-0 wrap-break-word">{message}</p>
+      <p className="min-w-0 max-w-[80%] wrap-break-word"> {message}</p>
     </div>
   );
 };
